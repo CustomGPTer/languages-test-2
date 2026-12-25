@@ -1,0 +1,8 @@
+de|Beweispaket|Ändern|Bearbeitete Kopie sichern|Fertig|Zurück|Deutsch|Sprache|Einstellungen
+ru|Пакет доказательств|Изменить|Сохранить копию|Готово|Назад|Русский|Язык|Настройки
+hi|सबूत पैक|बदलें|बदली कॉपी सेव करें|हो गया|वापस|हिन्दी|भाषा|सेटिंग्स
+zh-Hans|证据包|编辑|保存编辑后的副本|完成|返回|简体中文|语言|设置
+es|Paquete de pruebas|Editar|Guardar copia editada|Hecho|Atrás|Español|Idioma|Ajustes
+fr|Dossier de preuve|Modifier|Garder la copie modifiée|Terminé|Retour|Français|Langue|Réglages
+pt-BR|Pacote de provas|Editar|Salvar cópia editada|Concluir|Voltar|Português (Brasil)|Idioma|Ajustes
+en|Evidence pack|Edit|Save edited copy|Done|Back|English|Language|Settings

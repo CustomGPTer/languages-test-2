@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="setupDone" value="true" />
+    <int name="clipMinutes" value="1" />
+    <int name="storageCapGb" value="5" />
+    <string name="speedUnit">KMH</string>
+    <string name="accent">VOLT</string>
+    <string name="stampText">AB12 CDE</string>
+    <boolean name="stampCoords" value="true" />
+    <boolean name="speedWarn" value="true" />
+    <int name="speedLimit" value="55" />
+    <boolean name="updateCheck" value="false" />
+</map>
