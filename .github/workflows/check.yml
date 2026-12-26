@@ -5,6 +5,10 @@ on:
       apis: {default: '["36"]'}
       image: {default: google_apis}
       name: {default: app}
+      apps: {default: '["qvr"]'}
+      groups: {default: '["time"]'}
+      count: {default: '6'}
+      len: {default: '75'}
 permissions: {contents: write}
 jobs:
   walk:
@@ -12,13 +16,13 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: {api: "${{ fromJSON(inputs.apis) }}"}
+      matrix: {api: "${{ fromJSON(inputs.apis) }}", app: "${{ fromJSON(inputs.apps) }}", group: "${{ fromJSON(inputs.groups) }}"}
     steps:
       - uses: actions/checkout@v4
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - run: bash job/boot.sh ${{ matrix.api }} ${{ inputs.image }} && bash job/run.sh
+      - run: bash job/boot.sh ${{ matrix.api }} ${{ inputs.image }} && bash job/run.sh ${{ matrix.app }} "${{ matrix.group }}" ${{ inputs.count }} ${{ inputs.len }}
       - if: always()
         run: |
           mkdir -p out; cd out; tar czf ../res.tgz . ; cd ..; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
           rm -rf /tmp/r; mkdir /tmp/r; cd /tmp/r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
-          split -b 45M $GITHUB_WORKSPACE/res.tgz res.tgz.part-; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-${{ inputs.name }}-${{ matrix.api }}
+          split -b 45M $GITHUB_WORKSPACE/res.tgz res.tgz.part-; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-${{ inputs.name }}-${{ matrix.app }}-$(echo "${{ matrix.group }}" | cut -d" " -f1)-${{ matrix.api }}
