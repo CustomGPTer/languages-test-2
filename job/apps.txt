@@ -1,4 +1,4 @@
-antwars uk.jj.antwars 1.0.2 f68925982adf462ffae56879f49e9e6198292a9b5cf64deab7e1cb645bce84e8 https://torusapps.com/dl/antwars/1.0.2/AntWars.apk
+antwars uk.jj.antwars 1.0.3 da17da1dd0bf0a0d4b4422f27658f4ee76050c91ed43bdf2b825bd82db3b54fa https://torusapps.com/dl/antwars/1.0.3/AntWars.apk
 bomber85tv uk.jj.bomber85tv 1.0.7 21ee36486951e726717d72a50e83f91c16de1e253523f4f29b535fc5671637ac https://torusapps.com/dl/bomber85tv/1.0.7/Bomber85TV.apk
 poolmastertv uk.jj.poolmastertv 1.2.3 3583f1d82eabadf4f3a81d59ba5fc92d2aad8ac589c0ffed501dc1a06675e24c https://torusapps.com/dl/poolmastertv/1.2.3/PoolMasterTV.apk
 kingsidetv uk.jj.kingsidetv 1.0.4 230fbb823a212f748f039bd388abcfa0e87b9107299525200ff05e5b0a6e6b3e https://torusapps.com/dl/kingsidetv/1.0.4/KingsideTV.apk
@@ -17,6 +17,6 @@ snookermastertv uk.jj.snookermastertv 1.0.5 027fb103b55353437bd41bf47664992da3e8
 pubquiztv uk.jj.pubquiztv 1.0.4 a4619cc8dfaaadec0f01858b63ff292a69b907a04acfc6195d16ad95b63cfa54 https://torusapps.com/dl/pubquiztv/1.0.4/PubQuizTV.apk
 countdowntv uk.jj.countdowntv 1.0.3 3a36b6919257c5c67ecd36062e1ff8dd3a506db297f0bc3cc525ced740d91657 https://torusapps.com/dl/countdowntv/1.0.3/CountdownTV.apk
 tilewisetv uk.jj.tilewisetv 1.0.4 67bd6702b4ceeede039dd6a7abdc04988e9217a8326ad6d10931d521b99edf1d https://torusapps.com/dl/tilewisetv/1.0.4/TilewiseTV.apk
-blocksmashtv uk.jj.blocksmashtv 1.0.3 168b0a0170f746e8ca40e0e597072eae969a61432e69ef1fd42eae4a2b3da5c0 https://torusapps.com/dl/blocksmashtv/1.0.3/BlockSmashTV.apk
+blocksmashtv uk.jj.blocksmashtv 1.0.4 3753019d0024e01d991ec78454f5963e3da2ccba5ae8f3a20154ff684419cb92 https://torusapps.com/dl/blocksmashtv/1.0.4/BlockSmashTV.apk
 duckhunter84tv uk.jj.duckhunter84tv 1.0.6 65e949fa113e90c4f2d0ae0d6eadd286f9d77aca592e7d7f422bd486fcba6b6b https://torusapps.com/dl/duckhunter84tv/1.0.6/DuckHunter84TV.apk
 bandittv uk.jj.bandittv 1.0.3 c2bbbe20258f1514a7b59220f31d6ef373331c0e504c66e443fbbb6306b79b83 https://torusapps.com/dl/bandittv/1.0.3/BanditTV.apk
