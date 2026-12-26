@@ -38,10 +38,10 @@ CODE=$(adb shell cat /data/data/$P/files/room/room.json | grep -oE '"code" *: *"
 python3 phone.py $API "$CODE" 2>&1 | tail -20 | tee $O/$API-phone.txt
 adb shell dumpsys meminfo $P | grep -E "TOTAL|Graphics|Native Heap" | head -4 | tee -a $O/$API-phone.txt; adb shell top -b -n 1 | grep antwars | head -2 | tee -a $O/$API-phone.txt
 # in German and Chinese
-for L in de zh; do
+for L in de zh fr; do
   adb shell am force-stop $P; printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n<boolean name=\"seenOpening\" value=\"true\" />\n<boolean name=\"showFps\" value=\"true\" />\n<string name=\"lang\">$L</string>\n</map>\n" > a.xml
   adb push a.xml /data/data/$P/shared_prefs/antwars.xml >/dev/null; adb shell "chown \$(stat -c %u:%g /data/data/$P/files) /data/data/$P/shared_prefs/antwars.xml; chmod 660 /data/data/$P/shared_prefs/antwars.xml; restorecon /data/data/$P/shared_prefs/antwars.xml"
-  adb shell am start -n $P/.MainActivity >/dev/null; sleep 14; shot 20-$L-home; adb shell dumpsys activity activities | grep -iE "ResumedActivity" >> $O/$API-top.txt; date +%T.%N >> $O/$API-top.txt; key 23; sleep 3; adb shell dumpsys activity activities | grep -iE "ResumedActivity" >> $O/$API-top.txt; shot 21-$L-battle; key 23; sleep 16; key 23; sleep 5; shot 22-$L-play; key 4; sleep 2; shot 23-$L-guns; key 4; sleep 1; key 82; sleep 2; shot 24-$L-pause
+  adb shell am start -n $P/.MainActivity >/dev/null; sleep 14; shot 20-$L-home; PID=$(adb shell pidof $P | tr -d '\r'); (for i in 1 2 3 4 5 6; do adb shell "date +%T; top -H -b -n 1 -p $PID | head -14 | tail -8"; sleep .6; done > $O/$API-$L-threads.txt) & key 23; sleep 3.5; adb shell kill -3 $PID; sleep 1; adb shell dumpsys activity activities | grep -iE "ResumedActivity" >> $O/$API-top.txt; shot 21-$L-battle; key 23; sleep 16; key 23; sleep 5; shot 22-$L-play; key 4; sleep 2; shot 23-$L-guns; key 4; sleep 1; key 82; sleep 2; shot 24-$L-pause
 done
-adb logcat -d > $O/$API-all.txt; adb shell dumpsys activity exit-info $P > $O/$API-exit.txt 2>&1
+mkdir -p $O/anr; adb pull /data/anr $O/anr >/dev/null 2>&1; adb shell dumpsys dropbox --print data_app_anr > $O/$API-anr.txt 2>&1; adb logcat -d > $O/$API-all.txt; adb shell dumpsys activity exit-info $P > $O/$API-exit.txt 2>&1
 adb logcat -d -b crash > $O/$API-crash.txt; adb logcat -d | grep -E "antwars|AndroidRuntime" | grep -E " E | F |ANR" | head -40 > $O/$API-errors.txt; wc $O/$API-crash.txt $O/$API-errors.txt; ls $O
