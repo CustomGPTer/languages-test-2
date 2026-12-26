@@ -6,7 +6,7 @@ snakestv uk.jj.snakestv 1.0.7 d6c4294080e15e55a88d4555eebaa4a87dce353a8a3a352816
 raiders78tv uk.jj.raiders78tv 1.0.5 cd0f59dbd333c4127fc9db13127473f62d4bfae583c96093e0b19284dcf62c22 https://github.com/CustomGPTer/raiders78tv/releases/latest/download/Raiders78TV.apk
 holdemtv uk.jj.holdemtv 1.0.16 df6062770f648d1433cdb2764d104c78c5588e9554831f8ee90edd33fc9c1547 https://github.com/CustomGPTer/holdemtv/releases/latest/download/HoldemTV.apk
 torusretrotv uk.jj.torusretrotv 1.0.8 482ffb6d29b9587cf601d1afdf8c384af2fda13c550fc9963f83055713d38903 https://github.com/CustomGPTer/torusretrotv/releases/latest/download/TorusRetroTV.apk
-minigolftv uk.jj.minigolftv 1.1.1 a1d75b5d8626f0053569e924397449dbc4342fa999e6958780bef77bef69e18e https://github.com/CustomGPTer/minigolftv/releases/latest/download/MiniGolfTV.apk
+minigolftv uk.jj.minigolftv 1.1.2 e06db727f6e62cf448cb994cbac3b802559b83be76436bdc933aae8656d36be2 https://github.com/CustomGPTer/minigolftv/releases/latest/download/MiniGolfTV.apk
 triviachasetv uk.jj.triviachasetv 1.0.3 37aec31feee6a3c4465dfd41f9381a28b4e419a64931402181fcb179783aa46a https://github.com/CustomGPTer/triviachasetv/releases/latest/download/TriviaChaseTV.apk
 minefieldtv uk.jj.minefieldtv 1.0.7 57b3bd590a58900f87189a461adcbad24514792c663403f1f505964f637e54d3 https://github.com/CustomGPTer/minefieldtv/releases/latest/download/MinefieldTV.apk
 retropactv uk.jj.retropactv 1.0.3 1105adc4ca686b586358641c1363d508cc3084d59d9836b4bc9af61e397e39bb https://github.com/CustomGPTer/retropactv/releases/latest/download/RetroPacTV.apk
