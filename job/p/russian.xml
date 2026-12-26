@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="app_language">ru</string>
+    <string name="settings">{&quot;camera&quot;: &quot;0&quot;, &quot;quality&quot;: 1, &quot;minutes&quot;: 0, &quot;audio&quot;: false, &quot;segments&quot;: false, &quot;revision&quot;: 1}</string>
+</map>
