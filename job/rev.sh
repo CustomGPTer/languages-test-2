@@ -7,7 +7,7 @@ top() { A shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mR
 note() { tee -a $O/notes.txt; }
 again() { A logcat -b events -d | grep -E "wm_relaunch|wm_destroy_activity|am_relaunch|am_destroy_activity|wm_on_destroy" | grep -c "$P"; }
 go() { A shell monkey -p $P -c android.intent.category.LEANBACK_LAUNCHER 1 >/dev/null 2>&1; }
-A logcat -G 8M; A shell settings put global hide_error_dialogs 1; A shell svc power stayon true; sleep 50
+A logcat -G 8M; A shell settings put global package_verifier_enable 0; A shell settings put global verifier_verify_adb_installs 0; A shell settings put global hide_error_dialogs 1; A shell svc power stayon true; sleep 50
 for i in "$@"; do P=$(awk -v a=$i '$1==a{print $2}' job/apps.txt); echo "######## $i" | note
   A shell settings put system font_scale 1.0; W=150 A install -r apks/$i.apk | tail -1 | note; A shell dumpsys package $P | grep -m1 versionName | note
   go; for q in 1 2 3 4; do sleep 1; A shell input keyevent 4; done; sleep 2; echo "Back while it opens, in front: $(top)" | note; S $i-0-back; A shell am force-stop $P
