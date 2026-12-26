@@ -1,1 +1,1 @@
-antwars uk.jj.antwars 1.0.2 e252b7c55f64dac174a4a17a1a11cd2fb8e4a89a08db76b5990c906661a503ca https://torusapps.com/dl/antwars/1.0.1/AntWars.apk
+antwars uk.jj.antwars 1.0.2 f68925982adf462ffae56879f49e9e6198292a9b5cf64deab7e1cb645bce84e8 https://torusapps.com/dl/antwars/1.0.2/AntWars.apk
