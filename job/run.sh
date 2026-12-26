@@ -1,7 +1,7 @@
 #!/bin/bash
 export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools; API=$(adb shell getprop ro.build.version.sdk | tr -d '\r'); mkdir -p out; O=out
 cat job/app.apk.part-* > app.apk; P=uk.jj.antwars
-adb root; sleep 3; adb wait-for-device; adb shell settings put global hide_error_dialogs 1; adb shell svc power stayon true
+adb logcat -G 16M; sleep 2; adb shell settings put global hide_error_dialogs 1; adb shell svc power stayon true
 adb install -r app.apk | tail -1
 shot() { adb exec-out screencap -p > $O/$API-$1.png; }
 key() { for k in "$@"; do adb shell input keyevent $k; sleep 0.7; done; }
@@ -34,13 +34,16 @@ with sync_playwright() as p:
     key(4); time.sleep(1); tv('09-back'); key(82); time.sleep(1.5); tv('10-pause'); g.screenshot(path=f'{O}{API}-p4.png'); b.close()
 PY
 pip install -q playwright 2>&1 | tail -1; adb forward tcp:8697 tcp:8697
-CODE=$(adb shell cat /data/data/$P/files/room/room.json | grep -oE '"code" *: *"[A-Z0-9]+"' | head -1 | grep -oE '[A-Z0-9]{4,}'); echo code $CODE
+pip install -q opencv-python-headless 2>&1 | tail -1
+cat > qr.py <<'PY'
+import cv2,sys,re
+t,_,_=cv2.QRCodeDetector().detectAndDecode(cv2.imread(sys.argv[1])); m=re.search(r'r=([A-Z0-9]+)',t or ''); print(m.group(1) if m else '')
+PY
+sleep 4; shot 03-home2; CODE=$(python3 qr.py $O/$API-03-home2.png); echo code $CODE
 python3 phone.py $API "$CODE" 2>&1 | tail -20 | tee $O/$API-phone.txt
 adb shell dumpsys meminfo $P | grep -E "TOTAL|Graphics|Native Heap" | head -4 | tee -a $O/$API-phone.txt; adb shell top -b -n 1 | grep antwars | head -2 | tee -a $O/$API-phone.txt
-# in German and Chinese
-for L in de zh; do
-  adb shell am force-stop $P; printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n<boolean name=\"seenOpening\" value=\"true\" />\n<boolean name=\"showFps\" value=\"true\" />\n<string name=\"lang\">$L</string>\n</map>\n" > a.xml
-  adb push a.xml /data/data/$P/shared_prefs/antwars.xml >/dev/null; adb shell "chown \$(stat -c %u:%g /data/data/$P/files) /data/data/$P/shared_prefs/antwars.xml; chmod 660 /data/data/$P/shared_prefs/antwars.xml; restorecon /data/data/$P/shared_prefs/antwars.xml"
-  adb shell am start -n $P/.MainActivity >/dev/null; sleep 14; shot 20-$L-home; key 23; sleep 3; shot 21-$L-battle; key 23; sleep 16; key 23; sleep 5; shot 22-$L-play; key 4; sleep 2; shot 23-$L-guns; key 4; sleep 1; key 82; sleep 2; shot 24-$L-pause
+for L in de hi; do
+  adb shell am force-stop $P; adb shell cmd locale set-app-locales $P --user 0 --locales $L; adb shell am start -n $P/.MainActivity >/dev/null; sleep 20; shot 20-$L-home; key 23; sleep 3; shot 21-$L-battle; key 23; sleep 16; key 23; sleep 5; shot 22-$L-play; key 4; sleep 2; shot 23-$L-guns; key 4; sleep 1; key 82; sleep 2; shot 24-$L-pause
 done
+adb logcat -d > $O/$API-all.txt; adb shell dumpsys activity exit-info $P > $O/$API-exit.txt 2>&1
 adb logcat -d -b crash > $O/$API-crash.txt; adb logcat -d | grep -E "antwars|AndroidRuntime" | grep -E " E | F |ANR" | head -40 > $O/$API-errors.txt; wc $O/$API-crash.txt $O/$API-errors.txt; ls $O
