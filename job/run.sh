@@ -4,7 +4,7 @@ export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools; export AN
 A() { timeout ${W:-40} adb "$@"; }
 up() { [ "$(timeout 15 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; }
 setup() { A logcat -G 16M; A shell settings put global hide_error_dialogs 1; A shell svc power stayon true; sleep 60; }
-again() { echo "test TV died, starting it again"; pkill -9 -f qemu-system; pkill -9 -f 'emulator -avd'; sleep 5; rm -f $ANDROID_AVD_HOME/test.avd/*.lock; nohup emulator -avd test -port 5554 -no-metrics -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none >> out/emulator2.log 2>&1 & 
+again() { echo "test TV died, starting it again"; pkill -9 -f qemu-system; pkill -9 -f 'emulator -avd'; sleep 5; rm -f $ANDROID_AVD_HOME/test.avd/*.lock; nohup emulator -avd test -port 5554 -no-metrics -no-window -gpu ${GPU:-swiftshader_indirect} -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none >> out/emulator2.log 2>&1 & 
   for i in $(seq 1 90); do sleep 3; up && break; done; setup; }
 setup; n=0
 for i in "$@"; do n=$((n+1)); a=${i%%+*}; P=$(awk -v a=$a '$1==a{print $2}' job/apps.txt); T=$(printf %02d $n)-$i
