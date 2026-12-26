@@ -1,6 +1,6 @@
 #!/bin/bash
 # aw.sh <app> : tries to break one game: Back while it opens, the TV's settings changing mid-game, no internet, a full disk, force closing, and a lot of random presses
-export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools; mkdir -p out; O=out; i=$1; a=${i%%+*}; P=$(awk -v a=$a '$1==a{print $2}' job/apps.txt)
+export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools; mkdir -p out; O=out; i=$1; a=${i%%+*}; P=$(awk -v a=$a '$1==a{print $2}' job/aw.txt)
 A() { timeout ${W:-60} adb "$@"; }
 S() { A exec-out screencap -p > $O/$1.png; }
 K() { for k in "$@"; do A shell input keyevent $k; sleep 0.6; done; }

@@ -1,0 +1,1 @@
+antwars uk.jj.antwars 1.0.0 c43c5f3b4a5210b7fdc02868130ab6b37c1d5adee35cbf50fde5393e8093e335 https://github.com/CustomGPTer/antwars/releases/latest/download/AntWars.apk

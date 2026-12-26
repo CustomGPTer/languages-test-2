@@ -5,13 +5,14 @@ on:
       groups: {default: '[]'}
       api: {default: '36'}
       name: {default: tvgames}
+      list: {default: apps.txt}
 permissions: {contents: write}
 jobs:
   get:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p apks; while read i p v s u; do curl -sSL --retry 3 -o apks/$i.apk "$u"; echo "$s  apks/$i.apk" | sha256sum -c - || exit 1; done < job/apps.txt; for f in job/*.apk; do [ -f "$f" ] && cp "$f" apks/ || true; done; ls -la apks
+      - run: mkdir -p apks; while read i p v s u; do curl -sSL --retry 3 -o apks/$i.apk "$u"; echo "$s  apks/$i.apk" | sha256sum -c - || exit 1; done < job/${{ inputs.list }}; for f in job/${{ inputs.list == 'aw.txt' && 'antwars' || '' }}*.apk; do [ -f "$f" ] && cp "$f" apks/ || true; done; ls -la apks
       - uses: actions/upload-artifact@v4
         with: {name: apks, path: apks, retention-days: 3, compression-level: 0}
   walk:
