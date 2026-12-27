@@ -10,6 +10,5 @@ class H(http.server.BaseHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('0.0.0.0',8443),H); c=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain('ca.pem','tls.key'); srv.socket=c.wrap_socket(srv.socket,server_side=True); srv.serve_forever()
 P
 adb wait-for-device; adb shell getenforce >> $L
-for k in envv patx; do adb install -r -g app-$k-debug.apk | tail -1 >> $L; adb logcat -c; adb shell am start -n t.mini.$k/t.mini.M >/dev/null; sleep 24; echo "== $k" >> $L; adb logcat -d -s MINI | grep MINI | sed 's/.*MINI *: //' >> $L; echo "== $k without the test certificate" >> $L; adb shell am force-stop t.mini.$k; adb logcat -c; adb shell am start -n t.mini.$k/t.mini.M --ez ca false >/dev/null; sleep 24; adb logcat -d -s MINI | grep MINI | sed 's/.*MINI *: //' >> $L; adb shell am force-stop t.mini.$k; done
-adb shell appops set t.mini.envv ACTIVATE_VPN allow; adb logcat -c; adb shell am start -n t.mini.envv/t.mini.M --es vpn start; sleep 5; adb logcat -d -s MINI | grep MINI >> $L; adb shell ip addr | grep -A2 tun >> $L; adb shell "curl -s -m 5 -k https://10.0.2.2:8443/vpn-on; echo exit \$?" >> $L 2>&1
-adb shell am start -n t.mini.envv/t.mini.M --es vpn stop; sleep 3; adb shell ip addr | grep -c tun >> $L; cat $OUT/hits.txt >> $L; cat $L
+for k in patx arms armc; do for o in "novalidate false" "novalidate true" "ca false"; do adb install -r -g app-$k-debug.apk 2>&1 | tail -1 >> $L; adb logcat -c; adb shell am start -n t.mini.$k/t.mini.M --ez $o >/dev/null; sleep 26; echo "== $k $o" >> $L; adb logcat -d | grep -E "MINI|FATAL|libc  *:|dlopen" | sed 's/.*MINI *: //' | grep -v "^certificates\|AT_SEC" | head -30 >> $L; adb shell am force-stop t.mini.$k; done; done
+echo hits; cat $OUT/hits.txt >> $L; cat $L
