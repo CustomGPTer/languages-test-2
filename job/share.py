@@ -70,7 +70,7 @@ time.sleep(4);
 if has(names(),'Skip tour'): ui.tap('Skip tour'); time.sleep(2)
 see('first-run',300)
 log(sh(f'dumpsys package {P} | grep -m1 versionName'),sh(f'dumpsys package {P} | grep -m1 primaryCpuAbi')); adb('logcat','-c')
-os.makedirs('/tmp/up',exist_ok=True); open('/tmp/up/shared.bin','wb').write(os.urandom(2_000_000)); adb('push','/tmp/up/shared.bin','/sdcard/AASeeds/shared.bin')
+os.makedirs('/tmp/up',exist_ok=True); open('/tmp/up/shared.zip','wb').write(os.urandom(2_000_000)); adb('push','/tmp/up/shared.zip','/sdcard/AASeeds/shared.zip')
 home(); ui.tap('Settings',True); time.sleep(3); ui.tap('Trackers for new torrents'); time.sleep(3); see('trackers',300)
 f=[(n,b) for n,b in ui.nodes() if 'announce' in n]; log('field',f[0][1] if f else None)
 if f:
@@ -82,9 +82,10 @@ if f:
         if x in names(): ui.tap(x); break
     time.sleep(2)
 home()
-sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/AASeeds/shared.bin; content call --uri content://media --method scan_volume --arg external_primary; content call --uri content://media --method scan_file --arg /storage/emulated/0/AASeeds/shared.bin'); time.sleep(6)
-q="content query --uri content://media/external/file --projection _id --where \"_display_name='shared.bin'\""; mid=re.search(r'_id=(\d+)',sh(q)); log('media id',mid and mid[1])
+sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/AASeeds/shared.zip; content call --uri content://media --method scan_volume --arg external_primary; content call --uri content://media --method scan_file --arg /storage/emulated/0/AASeeds/shared.zip'); time.sleep(6)
+q="content query --uri content://media/external/file --projection _id --where \"_display_name='shared.zip'\""; mid=re.search(r'_id=(\d+)',sh(q)); log('media id',mid and mid[1])
 sh(f"am start -a android.intent.action.SEND -t application/octet-stream --eu android.intent.extra.STREAM content://media/external/file/{mid[1] if mid else 0} -n {P}/{P}.ui.MainActivity"); time.sleep(6); see('where',300)
+ui.tap('Private copy'); time.sleep(2)
 for k in range(4):
     N=names()
     if 'Create torrent' in N: break
