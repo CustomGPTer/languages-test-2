@@ -11,13 +11,9 @@ sw() { adb shell input swipe $1 $2 $3 $4 350; sleep 1; }
 find_() { for i in 1 2 3 4 5 6 7 8 9 10 11 12; do has "$1" && return 0; sw $2 $3 $4 $5; done; echo "$N no $1" >> $OUT/log.txt; return 1; }
 start() { N=$1; P=$2; adb logcat -c -b crash; adb install -r $N-new.apk | tail -1; go 9; }
 end() { see de; adb shell am force-stop $P; go 9; see de-restart; echo "$N crashes $(adb logcat -d -b crash | grep -c 'FATAL EXCEPTION')" >> $OUT/log.txt; adb shell am force-stop $P; adb uninstall $P >/dev/null; }
-start air-hockey uk.jj.airhockey; $U tap Settings last; sleep 2; find_ Language 1170 800 1170 350; see s; adb shell input tap 0 0; $U tap Language; sleep 2; see langs; find_ Deutsch 1170 800 1170 450; $U tap Deutsch; sleep 5; end
-start bandit uk.jj.bandit; $U tap "I'm 18"; sleep 4; see lobby; if has Settings; then $U tap Settings; else adb shell input tap 987 75; fi; sleep 3; see s; find_ Language 540 1800 540 700; sw 540 1500 540 1000; $U tap Language; sleep 2; see langs; find_ Deutsch 540 1700 540 1000; $U tap Deutsch; sleep 5; end
-start batchimagedownload uk.jj.batchimagedownload; $U tap Settings last; sleep 2; for i in 1 2 3 4 5 6 7; do sw 540 1800 540 500; done; $U tap Language; sleep 2; for i in 1 2 3; do sw 540 1800 540 700; done; see langs; Y=$(python3 -c "
+start batchimagedownload uk.jj.batchimagedownload; $U tap "I understand"; sleep 3; $U tap Settings last; sleep 2; for i in 1 2 3 4 5 6 7; do sw 540 1800 540 500; done; $U tap Language; sleep 2; for i in 1 2 3; do sw 540 1800 540 700; done; sleep 2; see langs; Y=$(python3 -c "
 import ui
 b=[b for t,b in ui.nodes() if t in('English','Automatic')]; print((b[-1][1]+b[-1][3])//2 if b else 1700)"); find_ Deutsch 900 $Y 400 $Y; see chips; $U tap Deutsch; sleep 5; end
-start simplecalc uk.jj.simplecalc; $U tap Menu; sleep 2; see menu; $U tap Settings; sleep 2; see s; has Language || $U tap General; sleep 2; find_ Language 540 1800 540 900; $U tap Language; sleep 2; see langs; find_ Deutsch 540 1700 540 1000; $U tap Deutsch; sleep 5; end
-start retropong uk.jj.retropong; adb shell input tap 977 2215; sleep 3; see s; find_ Language 540 1800 540 700; sw 540 1500 540 1100; $U tap Language; sleep 2; see langs; find_ Deutsch 540 1700 540 1100; $U tap Deutsch; sleep 5; end
 python3 - <<'Q'
 import glob,os
 from PIL import Image
