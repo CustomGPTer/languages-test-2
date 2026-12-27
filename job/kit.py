@@ -90,6 +90,11 @@ def menu(item):
 def vault(n): menu('Vault'); N=see(n); sh('input keyevent 4'); time.sleep(2); return N
 def public(n): log(f'-- public files {n}\n'+sh("find /sdcard/Download /sdcard/Movies /sdcard/Music /sdcard/Pictures -type f 2>/dev/null | grep -v thumbnails | while read f; do echo \"$(stat -c %s \"$f\") $(sha1sum \"$f\" | cut -c1-12) $f\"; done"))
 def fresh():
+    for i in range(12):
+        w=sh("dumpsys connectivity | grep -c -E 'NetworkAgentInfo.*WIFI.*VALIDATED|WIFI CONNECTED'"); s=sh('ip -4 addr show wlan0 | grep -c inet')
+        if s.strip()=='1': break
+        sh('svc wifi enable'); time.sleep(6)
+    log('wifi',w,s)
     adb('logcat','-c','-b','crash'); log('install',adb('install','-r','-g','old.apk')[-20:]); sh(f'appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}; mkdir -p /sdcard/Documents')
     go(18); ui.tap('Set a PIN or password'); time.sleep(2); ui.tap('PIN',True); typ(PIN); ui.tap('Same PIN again'); typ(PIN); ui.tap('Save',True); time.sleep(20); ui.tap('Done',True); time.sleep(5); unlock()
 def update():
