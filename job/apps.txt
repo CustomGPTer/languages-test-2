@@ -1,0 +1,8 @@
+air-hockey uk.jj.airhockey
+bandit uk.jj.bandit
+batchimagedownload uk.jj.batchimagedownload
+batchresize uk.jj.batchresize
+phoneon uk.jj.phoneon
+simplecalc uk.jj.simplecalc
+photorestore uk.jj.photorestore
+retropong uk.jj.retropong
