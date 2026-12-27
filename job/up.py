@@ -56,6 +56,10 @@ def confirm():
 def add(n):
     ih=str(HS[n].info_hash()); sh(f"am start -a android.intent.action.VIEW -d 'magnet:?xt=urn:btih:{ih}&dn={n}&x.pe=10.0.2.2:6881' -n {P}/uk.jj.swarm.MainActivity"); time.sleep(6)
     N=names(); log('add dialog',n,has(N,'Add this torrent?')); ui.tap('Add',True) if 'Add' in N else log('   no Add button',N[:12]); time.sleep(5)
+def ok():
+    N=names()
+    if 'Open the vault' in N: ui.tap('OK'); time.sleep(3)
+    if 'Keep downloading' in N: ui.tap('Cancel'); time.sleep(3)
 def files(n):
     log(f'-- files {n}\n'+sh("find /sdcard/Download /sdcard/Movies /sdcard/Music /sdcard/Pictures /sdcard/Documents -type f 2>/dev/null | while read f; do echo \"$(stat -c %s \"$f\") $(sha1sum \"$f\" | cut -c1-12) $f\"; done; ls -d /sdcard/*/Swarm* 2>/dev/null"))
     log(f'-- inside {n}\n'+sh(f"cd /data/data/{P}/files && ls | tr '\\n' ' '; echo; find Downloads vault* secure -type f 2>/dev/null | grep -v nomedia | head -40 | while read f; do echo \"$(stat -c '%s %b' \"$f\") $f\"; done"))
@@ -70,18 +74,18 @@ adb('logcat','-c','-b','crash')
 log('old',adb('install','-r','-g','old.apk')[-40:]); sh(f'appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}; mkdir -p /sdcard/Documents')
 go(18); ui.tap('Set a PIN or password'); time.sleep(2); ui.tap('PIN',True); typ(PIN); ui.tap('Same PIN again'); typ(PIN); see('01-pin'); ui.tap('Save',True); time.sleep(20)
 see('02-after-pin'); ui.tap('Done',True); time.sleep(5); see('03-home'); unlock()
-add('private-notes.pdf'); add('private-slow.zip'); time.sleep(40); see('04-private')
+add('private-notes.pdf'); time.sleep(20); see('04-private'); ok()
 menu('Settings'); see('05-settings'); ui.tap('Keep downloads private'); time.sleep(3); confirm(); see('06-public-on'); sh('input keyevent 4'); time.sleep(2)
-add('public-film.mp4'); add('public-slow.zip'); time.sleep(40); see('07-public'); files('before update'); seed('before update'); crash('old version')
+add('public-film.mp4'); add('public-slow.zip'); time.sleep(40); see('07-public'); ok(); files('before update'); seed('before update'); crash('old version')
 sh('input keyevent 3'); time.sleep(4); sh(f'am force-stop {P}'); time.sleep(2)
 log('update',adb('install','-r','new.apk')[-40:],sh(f'dumpsys package {P} | grep -m1 versionName')); go(18); see('10-new-open'); unlock(); time.sleep(12); see('11-new-home'); crash('update'); files('after update')
 add('after-update.pdf'); time.sleep(20); see('12-new-download'); files('new download')
-menu('Settings'); ui.tap('Review older downloads'); time.sleep(3); see('13-review'); ui.tap('COPY INSIDE',True); time.sleep(25); see('14-copied'); files('copied inside'); crash('copy inside')
+ok(); menu('Settings'); ui.tap('Review older downloads'); time.sleep(3); see('13-review'); ui.tap('COPY INSIDE',True); time.sleep(25); see('14-copied'); files('copied inside'); crash('copy inside')
 [h.set_upload_limit(0) for h in HS.values()]; sh('input keyevent 4'); time.sleep(3); see('15-home')
 for n in ('public-slow.zip','public-film.mp4'):
     ui.tap(n); time.sleep(3); N=see('16-'+n[:11]); 
     ui.tap('Pause or resume'); time.sleep(6); see('16b-'+n[:11])
     sh('input keyevent 4'); time.sleep(2)
-time.sleep(45); see('17-finished'); files('finished'); seed('finished'); crash('resume')
+time.sleep(90); see('17-finished'); ok(); files('finished'); seed('finished'); crash('resume')
 menu('Vault'); time.sleep(3); see('18-vault'); sh('input keyevent 4')
 sh(f'am force-stop {P}'); go(16); unlock(); time.sleep(8); see('19-restart'); files('restart'); crash('restart')
