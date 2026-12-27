@@ -33,18 +33,28 @@ h=run('openssl x509 -subject_hash_old -noout -in /tmp/goodca.pem'); adb('push','
 sh(f'rm -rf /data/local/tmp/ca; mkdir /data/local/tmp/ca; cp $( [ -d /apex/com.android.conscrypt/cacerts ] && echo /apex/com.android.conscrypt/cacerts || echo {C} )/* /data/local/tmp/ca/; cp /data/local/tmp/{h}.0 /data/local/tmp/ca/; mount -t tmpfs tmpfs {C}; cp /data/local/tmp/ca/* {C}/; chmod 644 {C}/*; chcon u:object_r:system_file:s0 {C}/*')
 if api>=34: sh(f'for z in $(pidof zygote64) $(pidof zygote); do nsenter --mount=/proc/$z/ns/mnt -- mount --bind {C} /apex/com.android.conscrypt/cacerts; done')
 log('test root in place',sh(f'ls {C} | wc -l; ls {C}/{h}.0').replace('\n',' '),'api',api)
+def press(t):
+    for n,b in ui.nodes():
+        if n.strip()==t: x,y=(b[0]+b[2])//2,(b[1]+b[3])//2; sh(f'input swipe {x} {y} {x} {y} 90'); time.sleep(2.5); return True
 def picker():
-    for i in range(9):
-        N=names()
-        if has(N,'USE THIS FOLDER') or has(N,'Use this folder'):
-            if any(x.strip()=='AASeeds' for x in N) and not any(x.strip()=='Documents' for x in N): ui.tap('USE THIS FOLDER' if has(N,'USE THIS') else 'Use this folder'); time.sleep(3); ui.tap('ALLOW' if has(names(),'ALLOW') else 'Allow',True); time.sleep(3); return True
-        if any(x.strip()=='AASeeds' for x in N): ui.tap('AASeeds'); time.sleep(3); continue
-        if has(N,'Show roots'):
-            ui.tap('Show roots'); time.sleep(2); R=names(); d=[x for x in R if re.search(r'(?i)sdk|android|pixel|gphone',x)]
-            if d: ui.tap(d[0]); time.sleep(3); continue
-            sh('input keyevent 4'); time.sleep(1)
+    for i in range(12):
+        N=[x.strip() for x in names()]; go_=[x for x in N if x.upper() in ('USE THIS FOLDER','ALLOW ACCESS TO "AASEEDS"')]; root='Documents' in N
+        if go_ and 'AASeeds' in ' '.join(N) and not root:
+            press(go_[0]); time.sleep(2); M=[x.strip() for x in names()]; k=[x for x in M if x.upper()=='ALLOW']
+            if k: press(k[-1]); time.sleep(3)
+            return True
+        if 'AASeeds' in N:
+            press('AASeeds')
+            if 'Documents' in [x.strip() for x in names()] and i%2: # some versions want the keyboard
+                b=[b for n,b in ui.nodes() if n.strip()=='AASeeds'][0]; x,y=(b[0]+b[2])//2,(b[1]+b[3])//2; sh(f'input tap {x} {y}; input keyevent 66'); time.sleep(3)
+                if 'Documents' in [x.strip() for x in names()]: sh(f'input mouse tap {x} {y}; input mouse tap {x} {y}'); time.sleep(3)
+            continue
+        if 'Show roots' in N:
+            press('Show roots'); R=[x.strip() for x in names()]; d=[x for x in R if re.search(r'(?i)sdk|android sdk|pixel|gphone|built for',x)]
+            if d: press(d[-1]); continue
+            sh('input keyevent 4'); time.sleep(1); press('More options'); press('Show internal storage') or sh('input keyevent 4'); continue
         time.sleep(2)
-    see('picker-stuck'); return False
+    ui.shot(f'stuck-{int(time.time())}'); see('picker-stuck',400); return False
 def reseed(n):
     sh(f"am start -a android.intent.action.VIEW -t application/x-bittorrent -d file:///sdcard/Documents/{n}.torrent -n {P}/{P}.ui.MainActivity"); time.sleep(6); r=picker(); time.sleep(5); log('re-seed',n,r,' | '.join(names())[:160]); return r
 def home():
@@ -54,7 +64,7 @@ def home():
 def page(n):
     home(); ui.tap('Torrents',True); time.sleep(3); ui.tap(n); time.sleep(4)
 adb('logcat','-c','-b','crash'); a=['install','-r','-g']+(['--abi',ABI] if ABI else [])
-log('install',adb(*a,os.environ['WHICH'])[-20:]); sh(f'appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); go(12)
+log('install',adb(*a,os.environ['WHICH'])[-20:]); sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); go(12)
 for t in ('Continue','I understand','Continue','Continue','Start'): ui.tap(t); time.sleep(2.5)
 time.sleep(4); 
 if has(names(),'Skip tour'): ui.tap('Skip tour'); time.sleep(2)
@@ -65,6 +75,5 @@ home(); ui.tap('Settings',True); time.sleep(3); ui.tap('Seed only when a VPN is 
 def st(): return sh('for f in tx_packets rx_packets; do echo $f $(cat /sys/class/net/tun0/statistics/$f); done').replace('\n',' ')
 sh('am start -n t.mini.envv/t.mini.M --es vpn start'); time.sleep(8); log('vpn on',sh('ip addr show tun0 | grep inet | head -1'),st()); t=time.time(); sh(f'am start -n {P}/{P}.ui.MainActivity')
 for i in range(4): time.sleep(20); N=names(); log(i,'state:',[x for x in N if re.search('Seeding|Waiting|VPN|DHT',x)][:4],st())
-uid=sh(f'dumpsys package {P} | grep -m1 userId=').split('=')[-1].split()[0]
-log('sockets on the VPN address:',sh("cat /proc/net/tcp /proc/net/udp | awk -v u="+uid+" '$8==u {print $2}' | cut -d: -f1 | sort | uniq -c").replace('\n',' | '))
+log('sockets on the VPN address:',sh("cat /proc/net/tcp /proc/net/udp | grep -ic 02006F0A"),'on any other address of this app:',sh("cat /proc/net/tcp /proc/net/udp | awk '{print $2,$8}' | grep -v 02006F0A | awk '$2>=10000' | sort | uniq -c").replace('\n',' | '),'dropped into the tunnel',sh('cat /sys/class/net/tun0/statistics/tx_dropped'),'app uid',sh(f"pm list packages -U {P}"))
 home(); see('vpn-home',500); log('outside the VPN (should be none):',hits(since=t)); crash('vpn')
