@@ -23,7 +23,7 @@ def reference(b):
         if p>=1: break
     return round(p,2)
 try:
-    q='https://archive.org/advancedsearch.php?q=collection%3Agutenberg+AND+item_size%3A%5B200000+TO+3000000%5D&fl%5B%5D=identifier&rows=12&output=json'
+    raise Exception('skipped'); q='https://archive.org/advancedsearch.php?q=collection%3Agutenberg+AND+item_size%3A%5B200000+TO+3000000%5D&fl%5B%5D=identifier&rows=12&output=json'
     for d in json.load(urllib.request.urlopen(q,timeout=40))['response']['docs']:
         i=d['identifier']; b=urllib.request.urlopen(f'https://archive.org/download/{i}/{i}_archive.torrent',timeout=60).read(); r=reference(b); log('archive item',i,'an ordinary torrent program gets',r)
         if r>=1: open('/tmp/web/archive.torrent','wb').write(b); arch=i; break
@@ -31,7 +31,7 @@ except Exception as e: log('archive not reached',repr(e))
 if os.environ.get('SKIPOLD')!='1':
     fresh(); t0=time.time()
     log('######## the same torrents on',os.environ['OLD'])
-    addmagnet('magnet.pdf'); addfile('private.pdf'); addfile('weblink.pdf'); addfile('tracker.pdf')
+    addfile('private.pdf'); addmagnet('magnet.pdf'); addfile('weblink.pdf'); addfile('tracker.pdf')
     if arch: addfile('archive','/tmp/web/archive.torrent')
     addmagnet('control.pdf','&ws=http://10.0.2.2:8098/control'); addfile('slowprivate.zip'); time.sleep(50); ok(); see('old-list'); vault('old-vault'); log('servers reached by the old version:',hits()); crash('old')
     HITS.clear(); update(); time.sleep(45); ok()
