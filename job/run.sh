@@ -7,5 +7,5 @@ T shell settings put global window_animation_scale 0; T shell settings put globa
 sudo ip addr add 203.0.113.5/32 dev lo
 case $NAME in *old2*) OLD=1.9.2;; *) OLD=1.9.3;; esac; export OLD
 curl -sL -o old.apk https://github.com/CustomGPTer/swarm-pro/releases/download/v$OLD/SwarmPro.apk; cat new.apk.part* > new.apk; sha256sum old.apk new.apk >> $L
-pip install -q uv > $OUT/up.out 2>&1; S=links.py; [ $OLD = 1.9.2 ] && S=held.py; timeout 2300 uv run --no-project --python 3.13 --with libtorrent python $S > $OUT/up2.out 2>&1; tail -5 $OUT/up2.out
+pip install -q uv > $OUT/up.out 2>&1; S=links.py; case $NAME in vpn*) S=vpn.py;; esac; [ $OLD = 1.9.2 ] && S=held.py; timeout 2300 uv run --no-project --python 3.13 --with libtorrent python $S > $OUT/up2.out 2>&1; tail -5 $OUT/up2.out
 cat $L
