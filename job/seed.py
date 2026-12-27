@@ -7,7 +7,7 @@ def tserver(port,kind,cert=None):
         protocol_version='HTTP/1.1'
         def log_message(s,*a): pass
         def do_GET(s):
-            p=s.path.split('?')[0]; HITS.append((round(time.time()),kind,p)); full=FULL.get(p.split('/')[-1],3)
+            p=s.path.split('?')[0]; HITS.append((round(time.time()),kind,p+(' seeding' if 'left=0' in s.path else ' other'))); full=FULL.get(p.split('/')[-1],3)
             b=b'd8:completei%de10:incompletei1e8:intervali1800e12:min intervali5e5:peers6:'%full+bytes(map(int,PUB.split('.')))+(6881).to_bytes(2,'big')+b'e'; s.send_response(200); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
     class S(socketserver.ThreadingMixIn,http.server.HTTPServer): daemon_threads=True; allow_reuse_address=True
     v=S(('0.0.0.0',port),H)
@@ -19,11 +19,12 @@ for ca in ('good','bad'):
 tserver(8199,'T1'); tserver(8198,'T2'); tserver(8443,'HTTPS-trusted','/tmp/good'); tserver(8444,'HTTPS-untrusted','/tmp/bad')
 def mk(n,tr,private=False,web=()):
     make(n,2_000_000,tr,web=web,private=private,seed=False); os.rename('/tmp/web/'+n,'/tmp/web/src-'+n)
-    adb('push','/tmp/web/src-'+n,'/sdcard/Seeds/'+n); adb('push',f'/tmp/web/{n}.torrent',f'/sdcard/Documents/{n}.torrent')
-    os.makedirs('/tmp/dl',exist_ok=True); HS[n]=SES.add_torrent({'ti':lt.torrent_info(f'/tmp/web/{n}.torrent'),'save_path':'/tmp/dl'})
+    adb('push','/tmp/web/src-'+n,'/sdcard/AASeeds/'+n); adb('push',f'/tmp/web/{n}.torrent',f'/sdcard/Documents/{n}.torrent')
+    os.makedirs('/tmp/dl',exist_ok=True); 
+    d=lt.bdecode(open(f'/tmp/web/{n}.torrent','rb').read()); q=lt.torrent_info({b'info':d[b'info']}); HS[n]=SES.add_torrent({'ti':q,'save_path':'/tmp/dl'})  # knows no tracker, so every request seen is the phone's
 def got(): return {n:round(h.status().progress,2) for n,h in HS.items()}
 B=f'http://{PUB}:'
-sh('settings put global wifi_on 1; mkdir -p /sdcard/Seeds /sdcard/Documents'); api=int(sh('getprop ro.build.version.sdk'))
+sh('settings put global wifi_on 1; mkdir -p /sdcard/AASeeds /sdcard/Documents'); api=int(sh('getprop ro.build.version.sdk'))
 for i in range(12):
     if sh('ip -4 addr show wlan0 | grep -c inet')=='1': break
     sh('svc wifi enable'); time.sleep(6)
@@ -36,8 +37,8 @@ def picker():
     for i in range(9):
         N=names()
         if has(N,'USE THIS FOLDER') or has(N,'Use this folder'):
-            if any(x.strip()=='Seeds' for x in N) and not has(N,'Documents'): ui.tap('USE THIS FOLDER' if has(N,'USE THIS') else 'Use this folder'); time.sleep(3); ui.tap('ALLOW' if has(names(),'ALLOW') else 'Allow',True); time.sleep(3); return True
-        if any(x.strip()=='Seeds' for x in N): ui.tap('Seeds'); time.sleep(3); continue
+            if any(x.strip()=='AASeeds' for x in N) and not any(x.strip()=='Documents' for x in N): ui.tap('USE THIS FOLDER' if has(N,'USE THIS') else 'Use this folder'); time.sleep(3); ui.tap('ALLOW' if has(names(),'ALLOW') else 'Allow',True); time.sleep(3); return True
+        if any(x.strip()=='AASeeds' for x in N): ui.tap('AASeeds'); time.sleep(3); continue
         if has(N,'Show roots'):
             ui.tap('Show roots'); time.sleep(2); R=names(); d=[x for x in R if re.search(r'(?i)sdk|android|pixel|gphone',x)]
             if d: ui.tap(d[0]); time.sleep(3); continue
