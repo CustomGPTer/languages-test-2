@@ -11,6 +11,6 @@ h=SES.add_torrent({'ti':lt.torrent_info('/tmp/web/stuck.pdf.torrent'),'save_path
 for n in ('stuck.pdf','private.pdf','filetorrent.zip','film.mp4'):
     ok()
     if not has(names(),n): log(n,'not in the list'); continue
-    ui.tap(n); time.sleep(3); see('open-'+n[:5],420); ui.tap('Pause or resume'); time.sleep(5); sh('input keyevent 4'); time.sleep(2)
+    ui.tap(n); time.sleep(3); see('open-'+n[:5],420); ui.tap('Pause or resume'); time.sleep(5); ok(); sh('input keyevent 4'); time.sleep(3)
 time.sleep(60); ok(); see('finished'); vault('vault'); public('finished'); log('servers reached',hits()); crash('resume')
 sh(f'am force-stop {P}'); go(16); unlock(); time.sleep(8); see('restart'); crash('restart')

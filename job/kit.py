@@ -94,3 +94,18 @@ def fresh():
     go(18); ui.tap('Set a PIN or password'); time.sleep(2); ui.tap('PIN',True); typ(PIN); ui.tap('Same PIN again'); typ(PIN); ui.tap('Save',True); time.sleep(20); ui.tap('Done',True); time.sleep(5); unlock()
 def update():
     sh('input keyevent 3'); time.sleep(4); sh(f'am force-stop {P}'); time.sleep(2); log('update',adb('install','-r','new.apk')[-20:],sh(f'dumpsys package {P} | grep -m1 versionName')); go(18); unlock(); time.sleep(6)
+
+MENU=("Settings","Pictures","Vault","Search sources","RSS feeds","Watchlist","Create a torrent","Stats","Browser","About and backup","Help")
+def tour(n):
+    """Open every tab and every menu page and note any that closes the app."""
+    bad=[]
+    for t in ('Search','DHT','Video','Music','Torrents'):
+        ok(); ui.tap(t,True); time.sleep(3)
+        if not sh(f'pidof {P}'): bad.append(t); go(16); unlock()
+    for t in MENU:
+        if not menu(t): log('no menu item',t); continue
+        time.sleep(2); N=names(); a=sh(f'pidof {P}'); x=sh("dumpsys activity activities | grep -m1 -E 'ResumedActivity'")
+        if not a or P not in x: bad.append(t+' '+x[-60:])
+        log('page',t,'|',' | '.join(N)[:90]); sh('input keyevent 4'); time.sleep(2)
+        if P not in sh("dumpsys activity activities | grep -m1 -E 'ResumedActivity'"): go(12); unlock()
+    log('PAGES THAT CLOSED THE APP',n,bad); crash('tour '+n)
