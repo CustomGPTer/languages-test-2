@@ -54,7 +54,7 @@ def confirm():
     N=names()
     if has(N,"Confirm it's you"): ui.tap('PIN',True); typ(PIN); ui.tap('Confirm',True); time.sleep(8)
 def add(n):
-    adb('push',f'/tmp/web/{n}.torrent',f'/sdcard/Documents/{n}.torrent'); sh(f'am start -a android.intent.action.VIEW -t application/x-bittorrent -d file:///sdcard/Documents/{n}.torrent -n {P}/uk.jj.swarm.MainActivity'); time.sleep(6)
+    ih=str(HS[n].info_hash()); sh(f"am start -a android.intent.action.VIEW -d 'magnet:?xt=urn:btih:{ih}&dn={n}&x.pe=10.0.2.2:6881' -n {P}/uk.jj.swarm.MainActivity"); time.sleep(6)
     N=names(); log('add dialog',n,has(N,'Add this torrent?')); ui.tap('Add',True) if 'Add' in N else log('   no Add button',N[:12]); time.sleep(5)
 def files(n):
     log(f'-- files {n}\n'+sh("find /sdcard/Download /sdcard/Movies /sdcard/Music /sdcard/Pictures /sdcard/Documents -type f 2>/dev/null | while read f; do echo \"$(stat -c %s \"$f\") $(sha1sum \"$f\" | cut -c1-12) $f\"; done; ls -d /sdcard/*/Swarm* 2>/dev/null"))
@@ -82,6 +82,6 @@ for n in ('public-slow.zip','public-film.mp4'):
     ui.tap(n); time.sleep(3); N=see('16-'+n[:11]); 
     ui.tap('Pause or resume'); time.sleep(6); see('16b-'+n[:11])
     sh('input keyevent 4'); time.sleep(2)
-time.sleep(60); see('17-finished'); files('finished'); seed('finished'); crash('resume')
+time.sleep(45); see('17-finished'); files('finished'); seed('finished'); crash('resume')
 menu('Vault'); time.sleep(3); see('18-vault'); sh('input keyevent 4')
 sh(f'am force-stop {P}'); go(16); unlock(); time.sleep(8); see('19-restart'); files('restart'); crash('restart')
