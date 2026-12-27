@@ -1,1 +1,0 @@
-batchrename uk.jj.batchrename

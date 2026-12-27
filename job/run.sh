@@ -1,16 +1,15 @@
 #!/bin/bash
 export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
-cd job; export OUT=../out; mkdir -p $OUT/shots; P=uk.jj.swarmpro; L=$OUT/log.txt; U="python3 ui.py"
-T() { timeout 90 adb "$@"; }
-T root >/dev/null 2>&1; sleep 3; adb wait-for-device; T shell getprop ro.product.cpu.abilist >> $L
-T shell settings put global window_animation_scale 0; T shell settings put global transition_animation_scale 0; T shell settings put secure immersive_mode_confirmations confirmed; T shell svc power stayon true; T shell input keyevent 82; T shell settings put system accelerometer_rotation 0; T shell wm size 1080x2340; T shell wm density 420
-curl -sL -o old.apk https://github.com/CustomGPTer/swarm-pro/releases/download/v1.9.2/SwarmPro.apk; cat new.apk.part* > new.apk; sha256sum old.apk new.apk >> $L
-pip install -q uv >> $OUT/up.out 2>&1; timeout 1560 uv run --no-project --python 3.13 --with libtorrent python up.py > $OUT/up2.out 2>&1; tail -5 $OUT/up2.out
-python3 - <<'Q'
-import glob,os
-from PIL import Image
-for f in glob.glob('../out/shots/*.png'):
-    try: i=Image.open(f).convert('RGB'); i.thumbnail((640,900)); i.save(f[:-4]+'.jpg',quality=80); os.remove(f)
-    except Exception as e: print(f,e)
-Q
-cat $L
+cd job; export OUT=../out; mkdir -p $OUT/shots; L=$OUT/log.txt
+python3 - <<'P' &
+import http.server,ssl,sys
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(s):
+        b=b'd8:intervali1800e5:peers0:e'; s.send_response(200); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b); open('../out/hits.txt','a').write(s.path[:60]+'\n')
+    def log_message(s,*a): pass
+srv=http.server.ThreadingHTTPServer(('0.0.0.0',8443),H); c=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain('ca.pem','tls.key'); srv.socket=c.wrap_socket(srv.socket,server_side=True); srv.serve_forever()
+P
+adb wait-for-device; adb shell getenforce >> $L
+for k in envv patx; do adb install -r -g app-$k-debug.apk | tail -1 >> $L; adb logcat -c; adb shell am start -n t.mini.$k/t.mini.M >/dev/null; sleep 24; echo "== $k" >> $L; adb logcat -d -s MINI | grep MINI | sed 's/.*MINI *: //' >> $L; echo "== $k without the test certificate" >> $L; adb shell am force-stop t.mini.$k; adb logcat -c; adb shell am start -n t.mini.$k/t.mini.M --ez ca false >/dev/null; sleep 24; adb logcat -d -s MINI | grep MINI | sed 's/.*MINI *: //' >> $L; adb shell am force-stop t.mini.$k; done
+adb shell appops set t.mini.envv ACTIVATE_VPN allow; adb logcat -c; adb shell am start -n t.mini.envv/t.mini.M --es vpn start; sleep 5; adb logcat -d -s MINI | grep MINI >> $L; adb shell ip addr | grep -A2 tun >> $L; adb shell "curl -s -m 5 -k https://10.0.2.2:8443/vpn-on; echo exit \$?" >> $L 2>&1
+adb shell am start -n t.mini.envv/t.mini.M --es vpn stop; sleep 3; adb shell ip addr | grep -c tun >> $L; cat $OUT/hits.txt >> $L; cat $L
