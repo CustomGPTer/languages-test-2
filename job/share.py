@@ -82,7 +82,9 @@ if f:
         if x in names(): ui.tap(x); break
     time.sleep(2)
 home()
-sh(f"am start -a android.intent.action.SEND -t application/octet-stream --eu android.intent.extra.STREAM file:///sdcard/AASeeds/shared.bin -n {P}/{P}.ui.MainActivity"); time.sleep(6); see('where',300)
+sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/AASeeds/shared.bin; content call --uri content://media --method scan_volume --arg external_primary; content call --uri content://media --method scan_file --arg /storage/emulated/0/AASeeds/shared.bin'); time.sleep(6)
+mid=re.search(r'_id=(\d+)',sh("content query --uri content://media/external/file --projection _id --where \\"_display_name='shared.bin'\\"") or ''); log('media id',mid and mid[1])
+sh(f"am start -a android.intent.action.SEND -t application/octet-stream --eu android.intent.extra.STREAM content://media/external/file/{mid[1] if mid else 0} -n {P}/{P}.ui.MainActivity"); time.sleep(6); see('where',300)
 for k in range(4):
     N=names()
     if 'Create torrent' in N: break
