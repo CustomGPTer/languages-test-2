@@ -64,7 +64,7 @@ def home():
 def page(n):
     home(); ui.tap('Torrents',True); time.sleep(3); ui.tap(n); time.sleep(4)
 adb('logcat','-c','-b','crash'); a=['install','-r','-g']+(['--abi',ABI] if ABI else [])
-log('install',adb(*a,'new.apk')[-20:]); sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); go(12)
+log('install',adb(*a,os.environ.get('WHICH','new.apk'))[-20:]); sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); go(12)
 for t in ('Continue','I understand','Continue','Continue','Start'): ui.tap(t); time.sleep(2.5)
 time.sleep(4); 
 if has(names(),'Skip tour'): ui.tap('Skip tour'); time.sleep(2)
@@ -94,4 +94,6 @@ for k in range(6):
     ui.scroll()
 ui.tap('Create torrent'); time.sleep(25); N=see('made',500); log('link:',[x for x in N if x.startswith('magnet:')][:1],'note',has(N,'private tracker key is left out')); time.sleep(20)
 import hashlib
-log('servers reached:',hits()); home(); time.sleep(5); see('home',420); log('app log:',[l[-140:] for l in adb('logcat','-d').splitlines() if 'SeederPro' in l][:6]); crash('share')
+log('servers reached:',hits()); home(); time.sleep(5); see('home',420); ui.tap('Tap to see them') if has(names(),'Tap to see them') else 0; time.sleep(2); see('why',600); ui.shot('why')
+Z=adb('logcat','-d'); open(OUT+'/logcat.txt','w').write(Z[-3000000:]); log('field held:',open(OUT+'/text-typed.txt').read().split('from now on.')[-1][:400])
+log('app log:',[l[-140:] for l in adb('logcat','-d').splitlines() if 'SeederPro' in l][:6]); crash('share')
