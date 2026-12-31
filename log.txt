@@ -3,3 +3,4 @@
 12:37:04  ==== New
 12:37:32  PASS  New installs  1.0.4.0
 12:37:35  driver: Running
+12:37:41  PASS  New opens  
