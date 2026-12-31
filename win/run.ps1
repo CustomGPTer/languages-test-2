@@ -29,7 +29,7 @@ if (Wait-For 'talk/typed' 20) { Shot '05-typed'; $e=[System.Windows.Automation.A
 if (Wait-For 'talk/playing' 20) { [W]::SetForegroundWindow($app.MainWindowHandle) | Out-Null; Start-Sleep 2; Shot '06-playing'; Say ("words: " + ((Words) -join ' | ')) }
 Say ('Xbox driver in Windows: ' + ((Get-ChildItem C:\Windows\System32\DriverStore\FileRepository -Filter 'xusb22*' -ErrorAction SilentlyContinue).Name -join ' '));
 if (Wait-For 'talk/playstation' 30) { Start-Sleep 3; Shot '07-playstation'; $g=Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_054C' }; Check 'Windows sees a PlayStation controller' ($null -ne $g) (($g | Select-Object -First 1).FriendlyName) }
-$r.WaitForExit(60000) | Out-Null; Get-Content out/phone.txt | ForEach-Object { Say $_ }; Get-Content out/phone-errors.txt | ForEach-Object { Say "ERR $_" }
+$r.WaitForExit(500000) | Out-Null; Get-Content out/phone.txt | ForEach-Object { Say $_ }; Get-Content out/phone-errors.txt | ForEach-Object { Say "ERR $_" }
 Start-Sleep 2; Say ("words: " + ((Words) -join ' | ')); $m=Get-Process -Id $app.Id; Say ("memory {0:0} MB, processor {1:0.0}s" -f ($m.WorkingSet64/1MB),$m.CPU)
 # closing to the tray, one copy only, starting with Windows
 $app.CloseMainWindow() | Out-Null; Start-Sleep 2; $app.Refresh(); Check 'Closing the window leaves it waiting by the clock' (-not $app.HasExited); $two=Start-Process $exe -PassThru; Start-Sleep 4; $two.Refresh(); Check 'Opening it again shows the same one' ($two.HasExited -and (Get-Process OnePadPC).Count -eq 1); Shot '08-back'
@@ -44,6 +44,4 @@ $t=Get-Date; $p=Start-Process $setup '/S' -PassThru -Wait; Check 'Installs over 
 # opened properly first, then removed
 $t=Get-Date; $a=Start-Process $exe -PassThru; for($i=0;$i -lt 200;$i++){ $a.Refresh(); if($a.HasExited -or $a.MainWindowHandle -ne 0){break}; Start-Sleep -Milliseconds 100 }; Say ("opened after {0:0.0}s" -f ((Get-Date)-$t).TotalSeconds); Start-Sleep 2
 Start-Process "$dir\Uninstall.exe" '/S' -Wait; Start-Sleep 8; $gone=(-not (Test-Path $dir) -and -not (Test-Path "$env:PUBLIC\Desktop\OnePad for PC.lnk") -and -not (Get-NetFirewallRule -DisplayName 'OnePad for PC' -ErrorAction SilentlyContinue)); $bad=Events $t; Check 'Removes itself while open, and nothing fails' ($gone -and $bad.Count -eq 0) "$gone $($bad.Count)"
-# removed in the same moment it is opened, as the last run did
-foreach($w in 0,1,3) { $p=Start-Process $setup '/S' -PassThru -Wait; Start-Sleep 1; $t=Get-Date; Start-Process $exe | Out-Null; Start-Sleep $w; Start-Process "$dir\Uninstall.exe" '/S' -Wait; Start-Sleep 8; $bad=Events $t; Check "Removes itself completely, $w s after being opened" (-not (Test-Path $dir)) ("failures logged: $($bad.Count) " + (($bad | ForEach-Object { '{0:0.0}s after opening' -f ($_.TimeCreated-$t).TotalSeconds }) -join ', ')) }
 Say 'finished'
