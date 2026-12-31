@@ -9,3 +9,4 @@
 12:38:36    so far: 15 passed, 0 failed
 12:38:38  PASS  xbox: connects and gets a controller
 12:38:40  PASS  a game sees an Xbox controller  [1.4s]
+12:38:42  PASS  xbox: every quick press is seen  [400 of 400 seen, 0 let go late]
