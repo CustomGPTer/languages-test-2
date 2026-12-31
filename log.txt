@@ -8,3 +8,4 @@
 12:38:29    so far: PASS  a game sees a PlayStation controller  [1.0s]
 12:38:36    so far: 15 passed, 0 failed
 12:38:38  PASS  xbox: connects and gets a controller
+12:38:40  PASS  a game sees an Xbox controller  [1.4s]
