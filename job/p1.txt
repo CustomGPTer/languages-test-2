@@ -1,0 +1,15 @@
+start
+wait 2500
+pages home
+tap @tab_settings
+wait 600
+shot settings
+tapto @app_language
+wait 700
+shot applang
+back
+tap @tab_search
+wait 500
+type 0 quantum
+wait 1500
+shot search

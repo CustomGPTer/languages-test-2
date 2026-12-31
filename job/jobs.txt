@@ -1,0 +1,3 @@
+ru_small ru w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+hi_phone hi w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+tr_font tr w360dp-h780dp-xhdpi p1.txt font=1.3 grant=POST_NOTIFICATIONS
