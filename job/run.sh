@@ -10,9 +10,8 @@ shot() { T exec-out screencap -p > $OUT/shots/$1.png; }
 U() { python3 ui.py "$@" >> $OUT/steps.txt 2>&1; }
 calm() { for i in $(seq 1 12); do python3 ui.py has "^Wait$" >> $OUT/steps.txt 2>&1 || break; U tap "^Wait$"; sleep 5; done; }
 T push lan /data/local/tmp/lan >/dev/null; T shell chmod 755 /data/local/tmp/lan
-NS=""; for e in "ip netns exec router" "/vendor/bin/execns router" "/system/bin/execns router"; do if T shell "$e ip addr" 2>/dev/null | grep -q wlan1; then NS="$e"; break; fi; done
-if [ -n "$NS" ]; then T shell "$NS ip addr" >> $OUT/net.txt; I=wlan1; N=$(T shell "$NS ip -4 addr show wlan1" | grep -oE "inet [0-9]+\.[0-9]+\.[0-9]+" | head -1 | cut -c6-); for x in 51 52 53 54 55 56 61 62 63 64; do T shell "$NS ip addr add $N.$x/24 dev wlan1"; done
-else I=$(T shell "ip -4 -o addr" | grep -oE "wlan0|eth0" | head -1); N=$(T shell "ip -4 addr show $I" | grep -oE "inet [0-9]+\.[0-9]+\.[0-9]+" | head -1 | cut -c6-); fi
+NS=""; I=wlan0; N=10.0.2; E="/vendor/bin/execns router"
+if T shell "$E ip addr" 2>/dev/null | grep -q br0; then NS="$E"; I=br0; for x in 51 52 53 54 55 56 61 62 63 64; do T shell "$NS ip addr add $N.$x/24 dev br0"; done; T shell "$NS ip addr" >> $OUT/net.txt; fi
 echo "room: '$NS' $I $N" >> $L
 A=_androidtvremote2._tcp; F=_adb._tcp
 TV1="$N.51=Lounge TV=$A=6466"; REST="$N.52=Kitchen TV=$A=6466;$N.53=Bedroom TV=$A=6466;$N.54=Office TV=$A=6466;$N.55=Garage Stick=$F=5555;$N.56=Attic Stick=$F=5555"; WANT="Lounge TV|Kitchen TV|Bedroom TV|Office TV|Garage Stick|Attic Stick|Den Samsung|Hall LG|Study Sony|Old Speaker"
@@ -23,7 +22,7 @@ scan() { U tap "^Scan home network$" || true; }
 result() { sleep $3; R=$(python3 ui.py names "$WANT"); echo "  $1 $2: found $R" >> $L; shot $1-$2; }
 sleep 20; calm
 lan all "-tv '$TV1;$REST'"
-for v in A B C; do fresh $v; U tap "^Find my TV"; result $v first 13; for k in 2 3; do scan; result $v again$k 13; done; done
+for v in A B C; do fresh $v; U tap "^Find my TV"; result $v first 13; for k in 2; do scan; result $v again$k 13; done; done
 nolan
 echo "one TV switched off without saying goodbye, 130 s later" >> $L
 for v in A B C; do lan on-$v "-tv '$TV1;$REST'"; fresh $v; U tap "^Find my TV"; result $v before 13; nolan; lan off-$v "-tv '$REST'"; sleep 130; for k in 1 2; do scan; result $v after$k 16; done; nolan; done
