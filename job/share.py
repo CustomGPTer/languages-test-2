@@ -1,8 +1,8 @@
 import kit; from kit import *
 log('sender',adb('install','-r','sender.apk')[-20:])
 def share(n,wait=7):
-    adb('logcat','-c','-b','crash'); a=sh(f'pidof {kit.P}'); sh(f"am start -n t.sender/.Main --es to {kit.P} --es n '{n}'"); time.sleep(wait); b=sh(f'pidof {kit.P}')
-    x=adb('logcat','-d','-b','crash'); f=re.findall(r'(java\.lang\.\w+)',x)[:1]; return ('CLOSED' if 'FATAL EXCEPTION' in x and kit.P in x else 'ok'),f,a==b
+    adb('logcat','-c','-b','crash'); a=sh(f'pidof {kit.P}'); sh('input keyevent 3'); time.sleep(1); sh(f"am start -f 0x10008000 -n t.sender/.Main --es to {kit.P} --es n '{n}'"); time.sleep(wait); b=sh(f'pidof {kit.P}')
+    x=adb('logcat','-d','-b','crash'); f=re.findall(r'(java\.lang\.\w+)',x)[:1]; top=sh("dumpsys activity activities | grep -m1 -E 'ResumedActivity'"); return ('CLOSED' if 'FATAL EXCEPTION' in x and kit.P in x else 'ok'),f,'still running' if a==b else 'restarted or gone','in front' if kit.P in top else 'NOT in front: '+top[-70:]
 def first():
     go(12)
     for i in range(14):
