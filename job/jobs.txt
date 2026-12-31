@@ -1,0 +1,4 @@
+en_phone en w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_small en w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_land en w780dp-h360dp-land-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_wide en w1000dp-h700dp-land-xhdpi p1.txt grant=POST_NOTIFICATIONS
