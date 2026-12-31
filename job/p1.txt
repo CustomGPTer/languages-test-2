@@ -1,0 +1,99 @@
+start
+wait 1200
+shot opening
+wait 2300
+shot empty
+hook seed
+wait 900
+pages alarms
+hook refused
+wait 400
+shot refused
+top
+tap Anna
+wait 700
+pages editor
+tapto @backup_tone
+wait 600
+shot tones
+tap @cancel
+wait 300
+tapto @try_a_puzzle_now
+wait 600
+shot trypuzzle
+back
+wait 500
+hook dShift
+wait 500
+pages shift
+tapto @first_day_of_the_rota
+wait 700
+shot datepicker
+tap @cancel
+wait 300
+hook dOnce
+wait 400
+shot once
+hook dPod
+wait 400
+tapto @sound
+shot podcast
+top
+tapto @choose_a_news_podcast
+wait 1800
+shot podpicker
+back
+wait 500
+back
+wait 500
+shot discard
+tap @discard
+wait 600
+tap @stations
+wait 3500
+tap @uk
+wait 1500
+shot st_uk
+tap @genres
+wait 1200
+shot st_genres
+side
+shot st_genres2
+tap @countries
+wait 1200
+shot st_countries
+tap @favourites
+wait 700
+shot st_favs
+tap @stats
+wait 700
+pages stats
+tap @settings
+wait 700
+pages settings
+tapto @language
+wait 600
+shot language
+tap @cancel
+wait 300
+tapto @see_the_dates
+wait 600
+shot holidays
+back
+wait 500
+tapto @how_radio_alarm_works
+wait 600
+pages help
+back
+wait 500
+tapto @about
+wait 600
+pages about
+back
+wait 500
+top
+tap @alarm_health
+wait 600
+pages health
+back
+toast choose_a_station_for_this_alarm choose_a_news_podcast_for_this choose_at_least_one_day switch_on_at_least_one_day that_date_has_passed_choose_another this_alarm_has_no_day_left saved_this_alarm_is_off saved_but_android_didnt_accept_the alarm_set_for test_alarm_in_10_seconds that_date_has_passed_choose_a the_list_will_refresh_on_wi lock_your_phone_the_test_alarm
