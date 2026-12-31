@@ -1,0 +1,94 @@
+pref loadwise string state {"theme":"light","splash":false,"motion":"reduced","haptics":false,"material":"Type 1 sub-base (MOT)","qty":"1250.5","unit":"M2","depth":"62.5","wastage":"7.5","rates":{"Type 1 sub-base (MOT)":40.5,"Tack coat / bitumen emulsion":610.125},"favourites":["Sharp sand","Ballast"],"recents":["Type 1 sub-base (MOT)","Quarry waste","Hardcore (mixed C&D, recycled)"],"jobs":[{"id":"b","name":"Job 1","created":1,"lines":[],"currency":"€"},{"id":"a","name":"Job 2","created":2,"lines":[{"id":"l1","source":"converter","title":"Type 1 sub-base (MOT)","detail":"1,250 m² × 150 mm, compacted at 2.10 t/m³, + 5% wastage","category":"AGG","tonnes":413.4375,"volumeM3":196.875,"cost":16537.5,"carbonKg":3307.5,"note":""},{"id":"l2","source":"converter","title":"Quarry waste","detail":"12.5 m³, loose at 1.50 t/m³","category":"AGG","tonnes":18.75,"volumeM3":12.5,"note":""},{"id":"l3","source":"aggregate","title":"MOT Type 1","detail":"250 m² × 150 mm compacted","category":"AGG","tonnes":78.75,"volumeM3":37.5,"cost":3150.0,"note":""},{"id":"l4","source":"excavation","title":"Spoil: Clay","detail":"12.5 × 1.2 × 1.5 m, 22.5 m³ in the ground","category":"SOIL","tonnes":42.75,"volumeM3":29.25,"cost":855.5,"note":""},{"id":"l5","source":"topsoil","title":"Topsoil: Multipurpose Topsoil","detail":"250 m² × 150 mm + 15% settlement","category":"SOIL","tonnes":56.0625,"volumeM3":43.125,"note":""},{"id":"l6","source":"trench","title":"Excavated material to remove","detail":"From a 12.5 m trench","category":"SOIL","tonnes":22.0,"volumeM3":11.58,"note":""},{"id":"l7","source":"concrete","title":"Concrete C25/30","detail":"Rectangular Slab, net 7.5 m³ + 7.5% waste","category":"CONC","tonnes":19.35,"volumeM3":8.0625,"note":""},{"id":"l8","source":"tarmac","title":"AC 10 Close Surf","detail":"720 m² × 40 mm + 5% wastage","category":"TARM","tonnes":69.552,"volumeM3":30.24,"cost":4520.88,"note":""},{"id":"l9","source":"converter","title":"Recycled asphalt planings – processed secondary aggregate","detail":"25 loads, loose at 1.90 t/m³","category":"TARM","tonnes":500.0,"volumeM3":263.157,"carbonKg":31500.0,"note":""},{"id":"l10","source":"brick","title":"Standard Metric Brick","detail":"12.5 × 2.4 m wall, 1 opening","category":"MAS","note":"1,687 bricks, 0.65 m³ M4 mortar, 6 cement, 3 lime, 0.97 t sand"}],"currency":"£"}],"jobId":"a","own":[{"name":"Quarry waste","category":"AGG","loose":1.5,"compacted":1.9}],"edits":{"Ballast":{"loose":1.7,"compacted":1.95}},"company":"Riverside Groundworks","preparedBy":"A. Person","calc":{"aggregate":{"area":"1250.5","depth":"150","rate":"40.5"},"concrete":{"shape":"steps","stepWidth":"1.2","riser":"0.15","going":"0.25","numberOfSteps":"12","waistThickness":"0.15"},"tarmac":{"areas#0.length":"120","areas#0.width":"6","courses.count":"2","courses#1.depth":"95.5","rate":"61.5"},"topsoil":{"area":"250","rate":"42"},"trench":{"length":"12.5","width":"0.6","depth":"0.35","pipe":"150","reuse":"0"},"excavation":{"length":"12.5","width":"1.2","depth":"0"},"brick":{"length":"12.5","height":"2.4","openings.count":"1","openings#0.w":"0.9","openings#0.h":"2.1"}}}
+start
+wait 900
+shot conv
+hook rate
+wait 400
+shot convrate
+tap REICHT FÜR
+wait 900
+shot working
+back
+wait 400
+tap LKW-FUHREN
+wait 900
+shot workloads
+back
+wait 400
+hook padoff
+wait 500
+pages results
+tap @wagon_label
+wait 900
+shot wagonsheet
+back
+wait 400
+hook imperial
+wait 400
+pages imperial
+hook landfill
+wait 500
+shot landfill
+hook emulsion
+wait 500
+pages liquid
+hook picker
+wait 600
+pages picker
+hook matstd
+wait 500
+shot matstd
+hook matown
+wait 500
+pages matown
+hook matnew
+wait 500
+shot matnew
+hook job
+wait 600
+pages job
+hook remove
+wait 300
+shot removed
+hook jobs
+wait 500
+shot jobs
+tap @new_job
+wait 700
+shot newjob
+back
+wait 300
+hook settings
+wait 500
+pages settings
+tap @default_layer_depth
+wait 700
+shot depthdialog
+back
+wait 300
+tap @reset_everything
+wait 700
+shot reset
+back
+wait 300
+tap @language
+wait 900
+shot languages
+back
+wait 300
+hook wagons
+wait 500
+shot wagons
+hook about
+wait 500
+pages about
+hook pdf
+hook csv
+hook reset
+wait 300
+hook job
+wait 400
+shot jobempty
+hook converter
+wait 400
+shot convempty
