@@ -14,8 +14,10 @@ jobs:
         include:
           - {os: windows-11-arm, kind: type, name: type-a}
           - {os: windows-11-arm, kind: type, name: type-b}
-          - {os: windows-11-arm, kind: type, name: type-c}
-          - {os: windows-11-arm, kind: type, name: type-d}
+          - {os: windows-latest, kind: gyro, name: gyro-server}
+          - {os: windows-11-arm, kind: gyro, name: gyro-win11}
+          - {os: windows-latest, kind: onepad, name: onepad-server}
+          - {os: windows-11-arm, kind: onepad, name: onepad-win11}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
