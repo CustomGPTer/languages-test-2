@@ -17,7 +17,7 @@ from PIL import Image
 i=Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)); print(i.width,i.height)
 Q
 ); }
-timeout 400 adb install -r OnePad.apk >> $L 2>&1; T logcat -b crash -c
+timeout 400 adb install -r OnePad.apk >> $L 2>&1; T logcat -b crash -c; [ $API -ge 31 ] && for q in BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE; do T shell pm grant $P android.permission.$q; done
 T shell am start -n $P/.MainActivity >/dev/null; for i in 1 2 3 4 5; do shot 01-open$i; done; sleep 4; shot 02-welcome; has '^Next$' 'the welcome shows'
 U tap '^Next$'; sleep 1.5; shot 03-welcome2; U tap '^Next$'; sleep 1.5; shot 04-welcome3; U tap "s play$"; sleep 2; shot 05-home; has '^Play$' 'home after the welcome'; crash welcome
 U tap '^Play$'; sleep 3; size; echo "pad screen $W x $H" >> $L; shot 06-pad
@@ -37,7 +37,7 @@ T shell am force-stop $P; start; sleep 4; U tap '^Settings$'; sleep 2; shot 26-s
 if [ $API -ge 33 ]; then for l in de es fr id it pt-BR tr ru hi zh-CN; do T shell cmd locale set-app-locales $P --user 0 --locales $l; T shell am force-stop $P; start; sleep 4; shot 30-$l-home; T shell input tap 1000 160; sleep 2; shot 31-$l-settings; crash lang-$l; done; T shell cmd locale set-app-locales $P --user 0 --locales en-GB
 else T shell am force-stop $P; start; sleep 4; U tap '^Settings$'; sleep 2; U seek '^Language$'; sleep 2; shot 30-language; U tap 'Русский'; sleep 3; shot 31-ru; crash lang-ru; T shell am force-stop $P; start; sleep 4; shot 32-ru-home; has 'Играть' 'the chosen language stays'; T shell am force-stop $P; start; sleep 4; U tap '^Настройки$'; sleep 2; U seek '^Язык$'; sleep 2; U tap '^English$'; sleep 2; fi
 T shell locksettings set-pin 1234 >> $L; T shell am force-stop $P; start; sleep 4; U tap '^Settings$'; sleep 2; U seek '^Lock OnePad$'; sleep 2; shot 33-lock-on; U list; T shell input text 1234; sleep 1; T shell input keyevent 66; sleep 2; shot 34-lock-on2; T shell am force-stop $P; start; sleep 4; shot 35-locked; U list; hasnt '^Play$' 'a locked OnePad shows nothing until unlocked'; T shell input text 1234; sleep 1; T shell input keyevent 66; sleep 3; shot 36-unlocked; has '^Play$' 'the phone PIN opens it'; crash lock; T shell locksettings clear --old 1234 >> $L
-T shell pm clear $P >/dev/null; start; sleep 4; U tap '^Next$'; sleep 1; U tap '^Next$'; sleep 1; U tap 's play$'; sleep 2; timeout 400 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 2 --throttle 40 -s 7 6000 </dev/null 2>&1 | tail -4 >> $L; crash monkey; shot 40-after-monkey
+T shell pm clear $P >/dev/null; [ $API -ge 31 ] && for q in BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE; do T shell pm grant $P android.permission.$q; done; start; sleep 4; U tap '^Next$'; sleep 1; U tap '^Next$'; sleep 1; U tap 's play$'; sleep 2; timeout 400 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 2 --throttle 40 -s 7 6000 </dev/null 2>&1 | tail -4 >> $L; crash monkey; shot 40-after-monkey
 T shell dumpsys package $P | grep -E "versionName|versionCode" | head -2 >> $L; T shell am force-stop $P; for i in 1 2 3; do start; sleep 3; T shell am force-stop $P; done
 python3 - <<'Q'
 import glob,os
