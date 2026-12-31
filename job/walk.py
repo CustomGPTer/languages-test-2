@@ -130,7 +130,12 @@ def restore():
     if e is None: tap('Show roots', must=False); tap('Downloads', must=False); time.sleep(3); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
     check('the backup is offered in the picker', e is not None, words(q))
     if e is None: back(); return
-    mid(e); time.sleep(4); f = fields(); mid(f[0]); type_('wrong password'); tap('Open it'); time.sleep(7); check('a wrong password is refused', on("doesn't open this backup")); shot('restore_wrong')
+    mid(e); time.sleep(5)
+    for _ in range(4):
+        f = fields()
+        if f: break
+        time.sleep(2)
+    mid(f[0]); type_('wrong password'); tap('Open it'); time.sleep(7); check('a wrong password is refused', on("doesn't open this backup")); shot('restore_wrong')
     f = fields(); mid(f[0]); sh('input keyevent 123'); sh('input keyevent ' + ' '.join(['67'] * 24)); type_(PW); tap('Open it'); time.sleep(7); shot('restore_found'); check('the right password opens it', on('The backup is complete'))
     tap('Replace my diary', scroll=2); time.sleep(2); tap(['Replace', 'Replace it'], must=False, wait=1); time.sleep(5)
     if not front(): start()
@@ -189,7 +194,7 @@ def ends():
     def end(where, last):
         for _ in range(14): sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.25)} 160')
         time.sleep(1.5); q = dump(); e = [box(x)[3] for x in q if x.get('package') == PKG and (x.get('text') or '').strip()]; f = find(last, q, exact=False); shot('end_' + where); check(f'{where}: the end is clear of the buttons', bool(e) and max(e) <= bar + 2 and f is not None, (max(e) if e else 0, bar, words(q)[-6:]))
-    tab('Today'); tap('Settings'); end('settings', 'Symptom Diary'); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); end('urgent', 'poison' if False else ''); back(); tab('Diary'); tap('Migraine', exact=False); time.sleep(1); end('entry', 'Delete'); back()
+    tab('Today'); tap('Settings'); end('settings', 'Symptom Diary'); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); end('urgent', 'poison' if False else ''); back(); tab('Diary'); time.sleep(1); mid(max([e for e in dump() if (e.get('text') or '') == 'Migraine'], key=lambda e: box(e)[1])); time.sleep(1); end('entry', 'Delete'); back()
     tab('Today'); tap('Log a symptom'); tap('All'); time.sleep(1); end('all_symptoms', ''); back()
 def talkback():
     p = sh('pm list packages | grep -i talkback'); 
