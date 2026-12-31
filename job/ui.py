@@ -17,6 +17,10 @@ c=sys.argv[1]
 if c=='list':
     for t,k,b,q in nodes():
         if t: print(b,k,q,t[:90])
+elif c=='multi':
+    h=[(t,b) for t,k,b,q in nodes() if re.search(sys.argv[2],t,re.I)]; print('multi',sys.argv[2],h[:1])
+    if not h: sys.exit(1)
+    b=h[0][1]; x=(b[0]+b[2])//2; y=(b[1]+b[3])//2; adb('; '.join([f'input tap {x} {y}']*int(sys.argv[3])))
 elif c=='gold':
     import io
     from PIL import Image

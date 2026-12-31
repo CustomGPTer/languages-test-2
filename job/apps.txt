@@ -1,1 +1,2 @@
-TowerDefense|uk.jj.towerdefense|-|landscape
+Agenda|uk.jj.agenda|https://torusapps.com/dl/agenda/1.0.3/Agenda.apk|portrait
+Digitalise|uk.jj.digitalise|https://torusapps.com/dl/digitalise/1.0.8/Digitalise.apk|portrait
