@@ -20,21 +20,18 @@ adb push c.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/
 match() { $U tap "Choose a game"; sleep 2; $U tap "$1"; sleep 2; see $2-setup; $U tap "New game" last; sleep 8; see $2-table; }
 shoot() { $U tap Shoot; }
 leave() { adb shell input keyevent 4; sleep 2; $U tap Home; sleep 4; }
-shots() { adb shell cat $X | grep -o 'name="match.WORLD.1">[^<]*' | sed 's/&#124;/|/g' | cut -d'|' -f6; }
-fresh() { adb shell input keyevent 3; sleep 3; adb shell am force-stop $PKG; go; }
-mid() { a=$(shots); $U tap Shoot; sleep ${2:-0.4}; adb shell input keyevent 3; sleep 6; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume"; sleep 9; $U tap "3D"; sleep 2; c=$(shots); log "$1: shots saved before $a, after leaving mid-shot $b, after opening again $c"; }
-adb install old.apk; go 16; adb shell input keyevent 3; sleep 2; edit int:delivery:2 boolean:offered14:true boolean:motion:true
-go; $U tap "Choose a game"; sleep 2; $U tap "English 8-Ball · World"; sleep 2; $U tap "Pass and play"; sleep 1; see a-setup; $U tap "New game" last; sleep 9; $U tap "Pinch to zoom"; see a-table; shoot; sleep 20; adb shell input keyevent 3; sleep 4; log "after the break: $(shots)"; adb shell am force-stop $PKG; go; $U tap Resume; sleep 9
-mid "1.14.1"; mid "1.14.1 again"; adb shell input keyevent 3; sleep 2; adb shell am force-stop $PKG
-adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; go; $U tap Resume; sleep 9; see b-resumed
-mid "1.14.2"; mid "1.14.2 again"; mid "1.14.2 third"; see b-after
-fresh; $U tap "Choose a game"; sleep 2; $U tap Blackball; sleep 2; see c-setup; $U tap "Pass and play"; sleep 1; $U tap "New game" last; sleep 9; see c-table; adb shell input keyevent 4; sleep 2; see c-pause; $U tap Rules; sleep 3; see c-rules
-fresh; $U tap "Choose a game"; sleep 2; $U tap "English pub pool"; sleep 2; see p-setup; $U tap "New game" last; sleep 9; see p-table; adb shell input keyevent 4; sleep 2; $U tap Rules; sleep 3; see p-rules
-fresh; $U tap About; sleep 3; see d-about; $U tap "Check for updates"; sleep 10; see d-checked; adb shell svc wifi disable; adb shell svc data disable; sleep 5; $U tap "up to date"; sleep 14; see d-offline; adb shell svc wifi enable; adb shell svc data enable; sleep 4
-fresh; adb logcat -b events -c; adb shell settings put system font_scale 1.3; sleep 4; $U shot e-large-4s; sleep 15; see e-large-20s; log "home, larger text: rebuilt $(made)"; adb shell settings put system font_scale 1.0; sleep 12
-adb shell am force-stop $PKG; adb shell cat $X > c.xml; python3 - <<'P'
-import re
-s=open('c.xml',encoding='utf-8').read();s=re.sub(r'\s*<string name="language"[^>]*(/>|>.*?</string>)','',s);s=s.replace('</map>','    <string name="language">de</string>\n</map>');open('c.xml','w',encoding='utf-8').write(s)
+shots() { adb shell cat $X > s.xml; python3 - <<'P'
+import re,html
+s=open('s.xml',encoding='utf-8').read();m=re.search(r'name="match\.WORLD\.\d+">([^<]+)<',s);print(html.unescape(m[1]).split('|')[5] if m else 'none')
 P
-adb push c.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/c.xml > $X"; go; see g-home; $U tap Info; sleep 2; $U tap "Nach Updates suchen"; sleep 10; see g-checked
+}
+T() { adb shell input tap $1 $2; sleep ${3:-1}; }
+fire() { T 964 2128 ${1:-1}; }
+stop() { adb shell input keyevent 3; sleep 4; adb shell am force-stop $PKG; }
+mid() { a=$(shots); fire 0.7; $U shot $2-rolling & sleep 0.7; adb shell input keyevent 3; sleep 6; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume"; sleep 11; c=$(shots); $U shot $2-back; log "$1: shots saved before $a, after leaving mid-shot $b, after opening again $c"; }
+adb install old.apk; go 16; adb shell input keyevent 3; sleep 2; edit int:delivery:2 boolean:offered14:true boolean:motion:true
+go; $U tap "Choose a game"; sleep 2; $U tap "English 8-Ball · World"; sleep 2; $U tap "Pass and play"; sleep 1; $U shot a-setup; $U tap "New game" last; sleep 10; T 460 1320 2; T 460 1320 2; $U shot a-table; fire 25; $U shot a-broken; stop; log "after the break: $(shots)"; go; $U tap Resume; sleep 11; T 460 1320 2; $U shot a-resumed
+mid 1.14.1 o1; mid 1.14.1 o2; stop
+adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; go; $U tap Resume; sleep 11; $U shot b-resumed
+mid 1.14.2 n1; mid 1.14.2 n2; mid 1.14.2 n3
 adb logcat -d -b crash | tail -60 > $OUT/crash-$API.txt; adb logcat -d | grep -iE "ANR in|FATAL" | tail -20 >> $OUT/crash-$API.txt; cat $OUT/log.txt; true
