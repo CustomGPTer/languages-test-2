@@ -5,3 +5,4 @@
 12:37:35  driver: Running
 12:37:41  PASS  New opens  
 12:38:16    so far: PASS  a game sees a PlayStation controller  [1.0s]
+12:38:29    so far: PASS  a game sees a PlayStation controller  [1.0s]
