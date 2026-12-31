@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [chat-onepad]
+    branches: [chat-tvlink]
     paths: ["job/**"]
 permissions: {contents: write}
 jobs:
@@ -18,4 +18,4 @@ jobs:
       - if: always()
         run: |
           mkdir -p out; tar czf res.tgz -C out .; mkdir /tmp/r; cd /tmp/r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
-          split -b 45M $GITHUB_WORKSPACE/res.tgz res.tgz.part-; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-${{ matrix.api }}
+          split -b 45M $GITHUB_WORKSPACE/res.tgz res.tgz.part-; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-tvlink-${{ matrix.api }}

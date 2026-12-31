@@ -49,3 +49,12 @@ else:
     print(c,sys.argv[2],len(h),h[n] if len(h)>n else 'NOT FOUND')
     if len(h)<=n: sys.exit(1)
     if c=='tap': t,b=h[n]; adb(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
+if c=='names':
+    seen=[]
+    for i in range(4):
+        for t,k,b,q in nodes():
+            for m in re.findall(sys.argv[2],t):
+                if m not in seen: seen.append(m)
+        adb('input swipe 540 1600 540 900 300'); time.sleep(.5)
+    for i in range(5): adb('input swipe 540 700 540 1900 150')
+    print(len(seen),', '.join(sorted(seen)))
