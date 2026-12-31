@@ -1,0 +1,47 @@
+
+== /data/data/uk.jj.zxspec/shared_prefs/zx_controls.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="active_profile">41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1</string>
+</map>
+
+== /data/data/uk.jj.zxspec/shared_prefs/zx_library.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="recent_41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1" value="1798720227091" />
+    <boolean name="starter_games_installed" value="true" />
+    <boolean name="fav_41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1" value="true" />
+</map>
+.:
+drwx------ 6 u0_a146 u0_a146 4096 2026-12-31 12:30 library
+-rw------- 1 u0_a146 u0_a146   24 2026-12-31 12:30 profileInstalled
+-rw------- 1 u0_a146 u0_a146    8 2026-12-31 12:30 profileinstaller_profileWrittenFor_lastUpdateTime.dat
+
+./library:
+drwx------ 2 u0_a146 u0_a146 4096 2026-12-31 12:30 21f13292d533b63e9804df9fa24091b27da0fb1fca84912bcd1df7fbb48a9741
+drwx------ 2 u0_a146 u0_a146 4096 2026-12-31 12:30 41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1
+drwx------ 2 u0_a146 u0_a146 4096 2026-12-31 12:30 6894a64145c8f2aec562e26832ea8e7f28c0f861e207b0ec1ccb55f8dc0a7aff
+drwx------ 2 u0_a146 u0_a146 4096 2026-12-31 12:30 dd9209c307066af934f5ae27e8a5cb60aec6563762a76aa4b64b4636b2a71fbc
+
+./library/21f13292d533b63e9804df9fa24091b27da0fb1fca84912bcd1df7fbb48a9741:
+-rw------- 1 u0_a146 u0_a146 431 2026-12-31 12:30 Higher or Lower.tap
+
+./library/41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1:
+-rw------- 1 u0_a146 u0_a146 323 2026-12-31 12:30 Dice Duel.tap
+
+./library/6894a64145c8f2aec562e26832ea8e7f28c0f861e207b0ec1ccb55f8dc0a7aff:
+-rw------- 1 u0_a146 u0_a146 292 2026-12-31 12:30 Number Hunt.tap
+
+./library/dd9209c307066af934f5ae27e8a5cb60aec6563762a76aa4b64b4636b2a71fbc:
+-rw------- 1 u0_a146 u0_a146 270 2026-12-31 12:30 Quick Maths.tap
+md5sum: ./library/21f13292d533b63e9804df9fa24091b27da0fb1fca84912bcd1df7fbb48a9741/Higher: No such file or directory
+md5sum: or: No such file or directory
+md5sum: Lower.tap: No such file or directory
+md5sum: ./library/41ffa1d775853907e0251d78d74ed381db9ff13af1d63dcfbd35efe2827f81c1/Dice: No such file or directory
+md5sum: Duel.tap: No such file or directory
+md5sum: ./library/6894a64145c8f2aec562e26832ea8e7f28c0f861e207b0ec1ccb55f8dc0a7aff/Number: No such file or directory
+md5sum: Hunt.tap: No such file or directory
+md5sum: ./library/dd9209c307066af934f5ae27e8a5cb60aec6563762a76aa4b64b4636b2a71fbc/Quick: No such file or directory
+md5sum: Maths.tap: No such file or directory
+    versionCode=4 minSdk=29 targetSdk=37
+    versionName=1.0.3

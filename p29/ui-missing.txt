@@ -1,0 +1,67 @@
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Save state | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Slot 3 | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Keyboard style | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Modern touch keyboard | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Controller Studio | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Rapid fire while holding FIRE | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Save as named layout | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Save | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Apply | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Fast-forward speed | Viewing full screen ; To exit, swipe down from the top. ; Got it
+8× | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Picture presets | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Scanlines | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Return to library | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Settings | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Emulation preferences | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Joystick | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Kempston | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Zoom mode | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Small border | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Theme | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Light | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Load state | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Slot 3 | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Controller Studio | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Return to library | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Settings | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Emulation preferences | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Language | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Deutsch | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Bibliothek | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Dice Duel | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Spielstand laden | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Platz 3 | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Controller-Studio | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Virtueller Kassettenrekorder | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Z80-Debugger | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Spielstand speichern | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Platz 4 | Viewing full screen ; To exit, swipe down from the top. ; Got it
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Zurück zur Bibliothek | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Optionen | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Emulationseinstellungen | Viewing full screen ; To exit, swipe down from the top. ; Got it
+Optionen | ZX SPEC ; OFFLINE ; Your Spectrum. ; A modern home for the classic 8-bit computer. ; Continue playing ; Dice Duel ; Game library ; 4 local titles · no accounts or cloud ; Import games ; Choose Spectrum files from your phone or USB drive ; Spectrum console ; Boot the original computer and explore BASIC ; Recently played ; Game artwork ; Dice Duel ; TAP · 0 min played ; ★ ; ⋮ ; Home ; Home ; Library ; Library ; Machines ; Machines ; Tools ; Tools ; Settings ; Settings
+Sprache | ZX SPEC ; OFFLINE ; Your Spectrum. ; A modern home for the classic 8-bit computer. ; Continue playing ; Dice Duel ; Game library ; 4 local titles · no accounts or cloud ; Import games ; Choose Spectrum files from your phone or USB drive ; Spectrum console ; Boot the original computer and explore BASIC ; Recently played ; Game artwork ; Dice Duel ; TAP · 0 min played ; ★ ; ⋮ ; Home ; Home ; Library ; Library ; Machines ; Machines ; Tools ; Tools ; Settings ; Settings
+हिन्दी | ZX SPEC ; OFFLINE ; Your Spectrum. ; A modern home for the classic 8-bit computer. ; Continue playing ; Dice Duel ; Game library ; 4 local titles · no accounts or cloud ; Import games ; Choose Spectrum files from your phone or USB drive ; Spectrum console ; Boot the original computer and explore BASIC ; Recently played ; Game artwork ; Dice Duel ; TAP · 0 min played ; ★ ; ⋮ ; Home ; Home ; Library ; Library ; Machines ; Machines ; Tools ; Tools ; Settings ; Settings
+लाइब्रेरी | ZX SPEC ; OFFLINE ; Your Spectrum. ; A modern home for the classic 8-bit computer. ; Continue playing ; Dice Duel ; Game library ; 4 local titles · no accounts or cloud ; Import games ; Choose Spectrum files from your phone or USB drive ; Spectrum console ; Boot the original computer and explore BASIC ; Recently played ; Game artwork ; Dice Duel ; TAP · 0 min played ; ★ ; ⋮ ; Home ; Home ; Library ; Library ; Machines ; Machines ; Tools ; Tools ; Settings ; Settings
+⋯ | Viewing full screen ; To exit, swipe down from the top. ; Got it
+लाइब्रेरी पर लौटें | Viewing full screen ; To exit, swipe down from the top. ; Got it
+सेटिंग्स | Viewing full screen ; To exit, swipe down from the top. ; Got it
+भाषा | Viewing full screen ; To exit, swipe down from the top. ; Got it
+अपने-आप | Viewing full screen ; To exit, swipe down from the top. ; Got it
