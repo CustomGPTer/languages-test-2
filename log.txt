@@ -11,3 +11,4 @@
 19:39:40  0 passed, 2 failed
 19:39:42  PASS  Old is still running  processor 2.3s, memory 248 MB
 19:39:48  PASS  Old had no failures  
+19:39:49  starts with Windows: 
