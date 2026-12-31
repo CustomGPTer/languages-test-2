@@ -1,0 +1,64 @@
+start
+pref settings bool onboarded true
+hook seed
+start
+wait 4200
+tap @statistics
+wait 1700
+pages 40_stats
+tap @back
+wait 900
+tap @achievements
+wait 1700
+pages 41_awards
+top
+hook award
+wait 1200
+shot 42_award
+back
+wait 800
+start
+wait 4200
+tap @settings
+wait 1300
+pages 43_settings
+start
+wait 4200
+tapto @learn_and_practise
+wait 1500
+pages 50_learn
+top
+tapto @first_steps
+wait 1200
+shot 51_first
+tap @back
+wait 900
+tapto @tech_x_wing
+wait 1500
+pages 52_xwing
+top
+tap @next
+wait 900
+tap @next
+wait 900
+shot 53_xwing3
+tap @back
+wait 900
+tapto @tech_locked_candidates
+wait 1500
+pages 54_locked
+tap @back
+wait 900
+top
+tapto @puzzle_types
+wait 1300
+shot 55_types
+tap @back
+wait 900
+top
+tapto @notes_and_tools
+wait 1200
+pages 56_tools
+hook widget
+wait 900
+shot 57_widget
