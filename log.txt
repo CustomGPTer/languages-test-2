@@ -4,3 +4,4 @@
 20:37:16  PASS  New installs  1.0.4.0
 20:37:18  driver: Running
 20:37:21  PASS  New opens  
+20:37:56    so far: PASS  a game sees a PlayStation controller  [1.0s]
