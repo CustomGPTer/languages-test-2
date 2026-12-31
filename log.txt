@@ -12,3 +12,4 @@
 19:40:16  PASS  New is still running  processor 3.3s, memory 250 MB
 19:40:20  PASS  New had no failures  
 19:40:22  starts with Windows: "C:\Program Files\GyroPad Desk\GyroPadDesk.exe" --tray
+19:40:23  settings kept: True
