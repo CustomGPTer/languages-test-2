@@ -1,1 +1,1 @@
-TowerDefense|uk.jj.towerdefense|-|landscape
+mp3|uk.jj.mp3downloader|-|portrait

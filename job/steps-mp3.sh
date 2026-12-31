@@ -1,7 +1,9 @@
 T shell pm grant $P android.permission.POST_NOTIFICATIONS
-U tap '^Search$'; sleep 3; shot $N-a-search; U tap 'Search videos|paste a link'; sleep 2; U text 'big buck bunny'; sleep 1; T shell input keyevent 66; sleep 22; shot $N-b-results; U list
-U tap 'Buck Bunny'; sleep 25; shot $N-c-track; U list; crash search
-U tap '^Download MP3|^Download now|^Download$'; sleep 6; shot $N-d-queue; sleep 60; shot $N-e-60s; U list; sleep 100; shot $N-f-160s; U list; crash download
-U tap '^Library$'; sleep 3; shot $N-g-library; U list; U tap 'Buck Bunny'; sleep 5; shot $N-h-play; U list; crash play; T shell dumpsys media_session | grep -E "state=PlaybackState|package=" | head -6 >> $OUT/$N-steps.txt
-T shell input keyevent 4; sleep 1; T shell input keyevent 4; U tap '^Home$'; sleep 1; U tap 'Private browser'; sleep 12; shot $N-i-browser; U list; crash browser; T shell input keyevent 4; sleep 2
-U tap '^Settings$'; sleep 2; for p in 'Privacy' 'Download options' 'Sound' 'About'; do T shell input swipe 540 1500 540 1100 200; U tap "$p"; sleep 2; shot "$N-j-$(echo $p | cut -c1-5)"; T shell input keyevent 4; sleep 1; done; crash settings
+full $N-a-home; T shell input tap 301 2184; sleep 3; full $N-b-search; U tap 'Search videos|paste a link'; sleep 2; U text 'big buck bunny'; sleep 1; T shell input keyevent 66; sleep 22; full $N-c-results
+U tap '^Big Buck Bunny$' 1; sleep 20; full $N-d-track; U list; crash track
+U tap '^Download MP3$'; sleep 8; full $N-e-asked; U list; T shell input tap 534 2184; sleep 6; full $N-f-queue; U list; sleep 60; full $N-g-60s; sleep 60; full $N-h-120s; U list; crash download
+T shell input tap 767 2184; sleep 4; full $N-i-library; U list; U tap '^Big Buck Bunny'; sleep 6; full $N-j-play; U list; sleep 5; T shell dumpsys media_session | grep -A12 "uk.jj.mp3" | grep -E "state=|metadata|package=" | head -6 >> $OUT/$N-steps.txt; crash play
+U tap '^Big Buck Bunny'; sleep 4; full $N-k-player; U list; T shell input keyevent 3; sleep 6; T shell dumpsys media_session | grep -A12 "uk.jj.mp3" | grep -E "state=" | head -3 >> $OUT/$N-steps.txt; T shell cmd statusbar expand-notifications; sleep 3; shot $N-l-shade; T shell cmd statusbar collapse; start; sleep 5; full $N-m-back; crash background
+T shell input keyevent 4; sleep 1; T shell input tap 100 2184; sleep 2; U tap 'Private browser'; sleep 14; full $N-n-browser; U list; crash browser; T shell input keyevent 4; sleep 2; T shell input tap 100 2184; sleep 2
+T shell input tap 962 215; sleep 3; full $N-o-settings; U list; for p in 'Privacy' 'Download' 'Sound' 'Language' 'About'; do U seek "$p"; sleep 3; shot "$N-p-$p"; U list; T shell input keyevent 4; sleep 1; done; crash settings
+T shell find /sdcard/Music /sdcard/Download -name '*.mp3' | head >> $OUT/$N-steps.txt; T shell find /sdcard/Android/data/$P /data/data/$P/files -name '*.mp3' -size +100k 2>/dev/null | head >> $OUT/$N-steps.txt
