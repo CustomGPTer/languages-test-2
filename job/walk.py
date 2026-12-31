@@ -60,7 +60,7 @@ def dark():
 def back(): sh('input keyevent 4'); time.sleep(1.2)
 def hide():
     if 'mInputShown=true' in sh('dumpsys input_method | grep mInputShown'): back()
-def type_(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(1.5); hide()
+def type_(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(1.5)
 def front(): return PKG in sh('dumpsys activity activities | grep -iE "resumedactivity"')
 def start():
     for _ in range(3):
@@ -71,13 +71,17 @@ def fatal(where):
     if PKG in c:
         i = c.find('FATAL EXCEPTION', max(0, c.find(PKG) - 400)); note('FAIL', f'the app crashed during {where}'); print(c[max(0, i - 60):i + 7000], flush=True); crashed.append(where); sh('logcat -b crash -c'); start(); return True
     return False
+def low(name):
+    """The bar at the bottom, not a heading with the same word."""
+    m = [e for e in dump() if name in (e.get('text'), e.get('content-desc')) and box(e)[1] > H * .86 and box(e)[3] > box(e)[1]]; return max(m, key=lambda e: box(e)[1]) if m else None
 def tab(name):
     if not front(): start()
-    for _ in range(4):
-        if find(name) is not None: break
+    for _ in range(5):
+        e = low(name)
+        if e is not None: mid(e); return
         back()
         if not front(): start()
-    tap(name)
+    note('MISSING', f'tab {name}. On screen: ' + ' | '.join(words())[:400])
 def step(f):
     print('--', f.__name__, flush=True)
     try: f()
@@ -166,7 +170,19 @@ def reminder():
         if i == 4: sh('date 010520162027.00')
     said = ' '.join(re.findall(r'android\.(?:title|text)=.*', q)); check('the reminder arrives', 'A moment for you' in said or 'How was' in said, said[:300]); check('it says nothing about symptoms beyond the app name', not re.search('migraine|bruis|pain|health', said, re.I), said); sh('cmd statusbar expand-notifications'); time.sleep(2); shot('notification'); sh('cmd statusbar collapse')
 def calm():
-    tab('More'); tap('Slow breathing', scroll=6); time.sleep(1); tap('Begin'); time.sleep(5); shot('breathing'); check('breathing runs', any(find(w, exact=False) is not None for w in ('Breathe in', 'Breathe out', 'Hold'))); back(); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); shot('urgent_list'); check('urgent help opens', on('999') or on('911') or on('112') or on('emergency')); back()
+    tab('More'); tap('Slow breathing', scroll=6); time.sleep(1); tap('Begin'); time.sleep(5); shot('breathing'); check('breathing runs', any(find(w, exact=False) is not None for w in ('Breathe in', 'Breathe out', 'Hold'))); back(); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); shot('urgent_list'); x = ' '.join(words()); check('urgent help opens', any(i in x for i in ('999', '911', '112', 'mergency')), x[:300]); back()
+def restart():
+    w = sh('dumpsys appwidget'); check('the widget is offered', 'DayWidget' in w)
+    adb('reboot'); time.sleep(20); adb('wait-for-device', t=240)
+    for _ in range(90):
+        if sh('getprop sys.boot_completed').strip() == '1': break
+        time.sleep(2)
+    time.sleep(60); adb('root'); time.sleep(4); adb('wait-for-device'); sh('input keyevent 82; svc power stayon true; settings put global hide_error_dialogs 1'); a = ''
+    for _ in range(8):
+        a = sh(f'dumpsys alarm | grep -A4 {PKG}')
+        if PKG in a: break
+        time.sleep(10)
+    check('the reminder is set again after a restart, without opening the app', PKG in a, a[:200]); start(); tab('Diary'); check('the diary is still there after a restart', on('Migraine'))
 def talkback():
     p = sh('pm list packages | grep -i talkback'); 
     if not p.strip(): print('no TalkBack on this image'); return
@@ -177,6 +193,6 @@ def talkback():
 def monkey():
     if not front(): start()
     r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
-for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, calm, talkback, monkey): step(f)
+for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, talkback, monkey): step(f)
 check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
 print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
