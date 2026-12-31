@@ -9,7 +9,7 @@ shot() { T exec-out screencap -p > $OUT/shots/$1.png; }
 U() { python3 ui.py "$@" >> $OUT/steps.txt 2>&1; }
 has() { if python3 ui.py has "$1" >> $OUT/steps.txt 2>&1; then echo "  PASS $2" >> $L; else echo "  FAIL $2" >> $L; python3 ui.py list >> $OUT/steps.txt; fi; }
 hasnt() { if python3 ui.py has "$1" >> $OUT/steps.txt 2>&1; then echo "  FAIL $2" >> $L; else echo "  PASS $2" >> $L; fi; }
-start() { T shell am start -W -n $P/.MainActivity 2>/dev/null | grep -E "TotalTime" | tr -d '\r' >> $L; }
+start() { T shell am start -W -n $P/.MainActivity 2>/dev/null | grep -E "TotalTime" | tr -d '\r' >> $L;  sleep 1; calm; }
 crash() { T logcat -d -b crash > /tmp/c.txt; T logcat -d | grep -E "ANR in $P|FATAL EXCEPTION" | tail -5 >> /tmp/c.txt; if grep -q "$P" /tmp/c.txt; then echo "  FAIL crash at $1" >> $L; cat /tmp/c.txt >> $OUT/crash-$1.txt; T logcat -d | tail -300 >> $OUT/crash-$1.txt; else echo "  PASS no crash: $1 pid=$(T shell pidof $P | tr -d '\r')" >> $L; fi; T logcat -b crash -c; }
 size() { read W H < <(python3 - <<'Q'
 import subprocess,io
@@ -17,8 +17,9 @@ from PIL import Image
 i=Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)); print(i.width,i.height)
 Q
 ); }
-timeout 400 adb install -r OnePad.apk >> $L 2>&1; T logcat -b crash -c; [ $API -ge 31 ] && for q in BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE; do T shell pm grant $P android.permission.$q; done
-T shell am start -n $P/.MainActivity >/dev/null; for i in 1 2 3 4 5; do shot 01-open$i; done; sleep 4; shot 02-welcome; has '^Next$' 'the welcome shows'
+calm() { for i in $(seq 1 12); do python3 ui.py has "^Wait$" >> $OUT/steps.txt 2>&1 || break; echo "  (the machine itself froze for a moment)" >> $L; U tap "^Wait$"; sleep 5; done; }
+sleep 25; calm; timeout 400 adb install -r OnePad.apk >> $L 2>&1; T logcat -b crash -c; [ $API -ge 31 ] && for q in BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE; do T shell pm grant $P android.permission.$q; done
+T shell am start -n $P/.MainActivity >/dev/null; for i in 1 2 3 4 5; do shot 01-open$i; done; sleep 4; calm; shot 02-welcome; has '^Next$' 'the welcome shows'
 U tap '^Next$'; sleep 1.5; shot 03-welcome2; U tap '^Next$'; sleep 1.5; shot 04-welcome3; U tap "s play$"; sleep 2; shot 05-home; has '^Play$' 'home after the welcome'; crash welcome
 U tap '^Play$'; sleep 3; size; echo "pad screen $W x $H" >> $L; shot 06-pad
 D=$(T shell wm density | grep -oE "[0-9]+" | tail -1); X=$((W/2-82*D/160)); Y=$((20*D/160)); echo "house at $X,$Y density $D" >> $L; T shell input tap $X $Y; sleep 1; shot 07-pad-tap; T shell input swipe $X $Y $X $Y 2000; sleep 1; hasnt '^Play$' 'a tap or a short hold on the house does nothing'
