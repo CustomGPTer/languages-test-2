@@ -1,0 +1,33 @@
+start
+wait 5000
+hook pre
+hook portrait
+wait 1500
+shot 01home
+tap 设置
+wait 700
+hook fixed
+wait 300
+pages 02settings
+top
+tap 语言
+wait 500
+shot 02lang
+back
+wait 300
+back
+wait 500
+tap 曲目
+wait 900
+shot 10songs
+tap 热十字面包
+wait 700
+pages 11sheet
+back
+wait 500
+tap 我的曲目
+wait 500
+shot 12mine
+tap 重命名或删除
+wait 500
+shot 13rename
