@@ -1,0 +1,36 @@
+pref tv bool seen true
+start
+wait 16000
+hook phones
+wait 1500
+key 20
+key 23
+wait 2500
+shot n_career
+key 20
+key 20
+key 20
+key 20
+wait 300
+shot o_career_kit
+key 4
+wait 900
+key 20
+key 23
+wait 2500
+shot p_knockout
+key 19
+key 23
+wait 2500
+shot q_draw
+hook home
+wait 2500
+key 20
+key 23
+wait 1500
+shot r_practice
+key 20
+shot s_practice2
+key 23
+wait 12000
+shot t_drill

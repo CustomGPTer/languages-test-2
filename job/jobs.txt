@@ -1,0 +1,2 @@
+en_a en w960dp-h540dp-land-television-xhdpi p1.txt
+en_b en w960dp-h540dp-land-television-mdpi p2.txt
