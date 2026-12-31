@@ -1,0 +1,22 @@
+en_phoneA en w360dp-h780dp-xhdpi p1.txt
+zh_phoneA zh-CN w360dp-h780dp-xhdpi p1.txt
+de_phoneA de w360dp-h780dp-xhdpi p1.txt
+es_phoneA es w360dp-h780dp-xhdpi p1.txt
+fr_phoneA fr w360dp-h780dp-xhdpi p1.txt
+it_phoneA it w360dp-h780dp-xhdpi p1.txt
+pt_phoneA pt-BR w360dp-h780dp-xhdpi p1.txt
+ru_phoneA ru w360dp-h780dp-xhdpi p1.txt
+tr_phoneA tr w360dp-h780dp-xhdpi p1.txt
+hi_phoneA hi w360dp-h780dp-xhdpi p1.txt
+id_phoneA id w360dp-h780dp-xhdpi p1.txt
+en_phoneB en w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+zh_phoneB zh-CN w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+de_phoneB de w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+es_phoneB es w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+fr_phoneB fr w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+it_phoneB it w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+pt_phoneB pt-BR w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+ru_phoneB ru w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+tr_phoneB tr w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+hi_phoneB hi w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+id_phoneB id w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
