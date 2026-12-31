@@ -1,0 +1,21 @@
+zh_phone zh-CN w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_phone de w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+es_phone es w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+fr_phone fr w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+it_phone it w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+pt_phone pt-BR w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+ru_phone ru w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+tr_phone tr w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+hi_phone hi w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+id_phone id w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_small de w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+ru_small ru w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+hi_small hi w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+tr_small tr w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+fr_small fr w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_tablet de w800dp-h1280dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_land de w780dp-h360dp-land-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_wide de w1000dp-h700dp-land-xhdpi p1.txt grant=POST_NOTIFICATIONS
+de_big de w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS font=1.3
+hi_wide hi w1000dp-h700dp-land-xhdpi p1.txt grant=POST_NOTIFICATIONS
+hi_big hi w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS font=1.3
