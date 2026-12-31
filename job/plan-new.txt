@@ -1,0 +1,19 @@
+start
+wait 3500
+shot new-home
+call navigate 4
+wait 500
+tap @language
+wait 500
+item 8
+wait 2500
+shot ru-settings
+call navigate 3
+wait 500
+tap @open_report
+wait 800
+tap @issue_immutable_report_revision
+wait 500
+pos
+wait 6000
+shot ru-report

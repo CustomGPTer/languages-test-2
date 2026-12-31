@@ -1,0 +1,23 @@
+start
+wait 3500
+shot old-home
+call navigate 4
+wait 500
+tap Professional mode
+wait 500
+tap Light appearance
+wait 500
+pages old-settings
+call navigate 1
+wait 500
+shot old-sessions
+call navigate 3
+wait 500
+tap Open report
+wait 800
+tap Issue immutable report revision
+wait 500
+shot old-issue
+pos
+wait 6000
+pages old-report
