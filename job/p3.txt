@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap 录音
+wait 900
+shot 20rec
+tap 隐藏琴键
+wait 400
+tap 录音_1
+wait 700
+shot 20recb
+tap 麦克风_2
+wait 600
+shot 21edit
+tap 取消
+wait 400
+tap 删除音轨_钢琴_1
+wait 500
+shot 22deleted
+tap 撤销
+wait 400
+tap 显示琴键
+wait 300
+tap 录音_3
+wait 500
+tap 删除音轨_片段
+wait 500
+shot 23lasttrack
+tap 保留
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

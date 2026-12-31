@@ -1,0 +1,45 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Pratica
+wait 900
+tap Accordi_e_scale
+wait 700
+tap Vedi_sui_miei_tasti
+wait 1200
+shot 40play
+hook split
+wait 500
+shot 41split
+tap Suono
+wait 600
+pages 42sound
+back
+wait 500
+tap Tasti
+wait 600
+pages 43keys
+hook layer
+wait 400
+top
+pages 44keysl
+hook duet
+wait 400
+top
+pages 45keysd
+back
+wait 500
+shot 46duet
+hook single
+wait 400
+tap Pianoforte_a_coda
+wait 700
+pages 47sounds
+tap Chiudi
+wait 500
+hook loading
+wait 700
+shot 48loading
+hook ready
+wait 900

@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Estudio
+wait 900
+shot 20rec
+tap Ocultar_teclas
+wait 400
+tap Grabación_1
+wait 700
+shot 20recb
+tap Micrófono_2
+wait 600
+shot 21edit
+tap Cancelar
+wait 400
+tap Eliminar_la_pista_Piano_1
+wait 500
+shot 22deleted
+tap Deshacer
+wait 400
+tap Ver_teclas
+wait 300
+tap Grabación_3
+wait 500
+tap Eliminar_la_pista_Toma
+wait 500
+shot 23lasttrack
+tap Conservar
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

@@ -1,0 +1,18 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Parçalar
+wait 800
+tap Hot_Cross_Buns
+wait 700
+hook fast
+tap Piyano_karoları
+wait 1300
+shot 60tiles
+hook lap
+wait 200
+shot 61lap
+hook over
+wait 800
+shot 62over

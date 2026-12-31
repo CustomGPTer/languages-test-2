@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Studio
+wait 900
+shot 20rec
+tap Cacher_touches
+wait 400
+tap Enregistrement_1
+wait 700
+shot 20recb
+tap Micro_2
+wait 600
+shot 21edit
+tap Annuler
+wait 400
+tap Supprimer_la_piste_Piano_1
+wait 500
+shot 22deleted
+tap Annuler
+wait 400
+tap Voir_touches
+wait 300
+tap Enregistrement_3
+wait 500
+tap Supprimer_la_piste_Prise
+wait 500
+shot 23lasttrack
+tap Garder
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700
