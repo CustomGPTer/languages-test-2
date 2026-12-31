@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Записи
+wait 900
+shot 20rec
+tap Скрыть_клавиши
+wait 400
+tap Запись_1
+wait 700
+shot 20recb
+tap Микрофон_2
+wait 600
+shot 21edit
+tap Отмена
+wait 400
+tap Удалить_дорожку_Пианино_1
+wait 500
+shot 22deleted
+tap Отменить
+wait 400
+tap Клавиши
+wait 300
+tap Запись_3
+wait 500
+tap Удалить_дорожку_Дубль
+wait 500
+shot 23lasttrack
+tap Оставить
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

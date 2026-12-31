@@ -1,0 +1,45 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Занятия
+wait 900
+tap Аккорды_и_гаммы
+wait 700
+tap На_моих_клавишах
+wait 1200
+shot 40play
+hook split
+wait 500
+shot 41split
+tap Звук
+wait 600
+pages 42sound
+back
+wait 500
+tap Клавиши
+wait 600
+pages 43keys
+hook layer
+wait 400
+top
+pages 44keysl
+hook duet
+wait 400
+top
+pages 45keysd
+back
+wait 500
+shot 46duet
+hook single
+wait 400
+tap Рояль
+wait 700
+pages 47sounds
+tap Закрыть
+wait 500
+hook loading
+wait 700
+shot 48loading
+hook ready
+wait 900

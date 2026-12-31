@@ -1,0 +1,5 @@
+ru_ph1 ru w780dp-h360dp-land-xhdpi p1.txt grant=RECORD_AUDIO
+ru_ph2 ru w780dp-h360dp-land-xhdpi p2.txt grant=RECORD_AUDIO
+ru_ph3 ru w780dp-h360dp-land-xhdpi p3.txt grant=RECORD_AUDIO
+ru_ph4 ru w780dp-h360dp-land-xhdpi p4.txt grant=RECORD_AUDIO
+ru_ph5 ru w780dp-h360dp-land-xhdpi p5.txt grant=RECORD_AUDIO
