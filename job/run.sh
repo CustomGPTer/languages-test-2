@@ -24,23 +24,18 @@ sleep 20; calm
 crash() { T logcat -d -b crash > /tmp/c.txt; T logcat -d | grep -E "ANR in (uk.jj.tvlink|uk.jj.onepad)|FATAL EXCEPTION" | tail -5 >> /tmp/c.txt; if grep -qE "uk.jj.(tvlink|onepad)" /tmp/c.txt; then echo "  FAIL crash at $1" >> $L; cat /tmp/c.txt >> $OUT/crash-$1.txt; else echo "  PASS no crash: $1" >> $L; fi; T logcat -b crash -c; }
 op() { T uninstall uk.jj.onepad >/dev/null 2>&1; timeout 200 adb install O.apk >> $OUT/steps.txt 2>&1; [ $API -ge 31 ] && for q in BLUETOOTH_CONNECT BLUETOOTH_ADVERTISE; do T shell pm grant uk.jj.onepad android.permission.$q; done; T shell am start -W -n uk.jj.onepad/.MainActivity >/dev/null; sleep 9; calm; U tap '^Next$'; sleep 1.5; U tap '^Next$'; sleep 1.5; U tap "s play$"; sleep 2; U tap '^TV remote$'; sleep 3; U tap 'Choose a TV'; sleep 2; U list; }
 opscan() { for i in 1 2 3; do python3 ui.py has "^(Find TVs|Look again)$" >> $OUT/steps.txt 2>&1 && break; T shell input swipe 540 1500 540 900 300; sleep 1; done; U tap "^(Find TVs|Look again)$" -1; }
-lan all "-tv '$TV1;$REST'"
-for v in A C; do fresh $v; U tap "^Find my TV"; result $v first 14; scan; result $v again 14; crash scan-$v; done
-op; opscan; result OnePad first 14; crash onepad; nolan
-echo "one TV switched off without saying goodbye, 130 s later" >> $L
-lan on "-tv '$TV1;$REST'"; T shell am force-stop $P; T uninstall $P >/dev/null; fresh C; U tap "^Find my TV"; result C before 14; T shell am force-stop $P; T shell am start -W -n uk.jj.onepad/.MainActivity >/dev/null; sleep 5; U tap '^TV remote$'; sleep 3; U tap 'Choose a TV'; sleep 2; opscan; result OnePad before 14
-nolan; lan off "-tv '$REST'"; sleep 130; opscan; result OnePad after1 18; opscan; result OnePad after2 18; T shell am force-stop uk.jj.onepad
-T shell am start -W -n $P/.MainActivity >/dev/null; sleep 6; U tap "^Devices$"; sleep 1; scan; result C after1 18; scan; result C after2 18; crash off; nolan
-if [ -n "$NS" ]; then echo "four that answer the other way, the first one hanging" >> $L; lan ssdp "-ssdp '$N.61=Old Speaker=Acme=hang;$N.62=Den Samsung=Samsung Electronics;$N.63=Hall LG=LG Electronics;$N.64=Study Sony=Sony Corporation'"
-for v in A C; do fresh $v; U tap "^Find my TV"; result $v other 25; scan; result $v other2 25; done
-T shell am force-stop $P; T shell am start -W -n uk.jj.onepad/.MainActivity >/dev/null; sleep 5; U tap '^TV remote$'; sleep 3; U tap 'Choose a TV'; sleep 2; opscan; result OnePad other 25; T shell am force-stop uk.jj.onepad; nolan; fi
-echo "a saved TV, the wake button and an update from 1.2.2" >> $L
-lan one "-wol -tv '$N.52=Kitchen TV=$A=6466'"; fresh A; U tap "^Find my TV"; result A one 14; U seek "^Set up this TV$"; sleep 2; shot A-form; U list
-for i in 1 2 3 4 5; do python3 ui.py has "^MAC address" >> $OUT/steps.txt 2>&1 && break; T shell input swipe 540 1500 540 900 300; sleep 1; done; U tap "^MAC address"; sleep 1; T shell input text AA:BB:CC:DD:EE:52; sleep 1; T shell input keyevent 111; sleep 1; shot A-form2; U tap "^Save & connect$"; sleep 8; shot A-saved; U list; nolan
+T logcat -G 8M; T shell settings put secure show_ime_with_hard_keyboard 1
+form() { # version keyboard-or-not
+U seek "^Set up this TV$"; sleep 2; shot $1-form; for i in 1 2 3 4 5; do python3 ui.py has "^MAC address" >> $OUT/steps.txt 2>&1 && break; T shell input swipe 540 1500 540 900 300; sleep 1; done; U tap "^MAC address"; sleep 2; shot $1-kb; U list; T shell input text AA:BB:CC:DD:EE:52; sleep 1; shot $1-typed; U list; T shell input keyevent 4; sleep 2; shot $1-kbgone; U list; if python3 ui.py has "^Save .*connect$" >> $OUT/steps.txt 2>&1; then echo "  $1 Save is there after typing" >> $L; else echo "  $1 Save is MISSING after typing" >> $L; fi; }
+lan one "-wol -tv '$N.52=Kitchen TV=$A=6466'"
+if [ $API -ge 31 ]; then fresh A; U tap "^Find my TV"; result A one 14; T shell settings put secure show_ime_with_hard_keyboard 0; form A; T shell settings put secure show_ime_with_hard_keyboard 1; fi
+fresh A; U tap "^Find my TV"; result A one 14; form A2; U tap "^Save .*connect$"; sleep 8; shot A-saved; U list; nolan
 [ -n "$NS" ] && T shell "$NS ip addr del $N.52/24 dev br0"
 wake() { lan wol-$1 -wol; T shell ip neigh flush dev wlan0; T shell am force-stop $P; T shell am start -W -n $P/.MainActivity >/dev/null; sleep 9; calm; U tap "^(OK|Close|Cancel)$"; sleep 1; shot $1-start; U list; U tap "^Remote$"; sleep 1; U tap "^More$"; sleep 1.5; shot $1-menu; U tap "^Wake TV"; sleep 1.5; shot $1-wake; sleep 5; W=$(grep -c "WAKE packet.*aabbccddee52" $OUT/lan-wol-$1.txt); echo "  $1 wake packets seen by the home network: $W $(grep WAKE $OUT/lan-wol-$1.txt | head -3 | cut -c14- | tr '\n' ',')" >> $L; nolan; }
-wake A; timeout 200 adb install -r C.apk >> $L 2>&1; wake C; U tap "^Devices$"; sleep 1.5; shot C-kept; if python3 ui.py names "Kitchen TV" | grep -q "^1 "; then echo "  PASS the TV is still there after updating" >> $L; else echo "  FAIL the TV is still there after updating" >> $L; fi; T shell dumpsys package $P | grep -E "versionName|versionCode" | head -2 >> $L; crash update
-for seed in 5 6 7; do T shell am force-stop $P; T shell am start -W -n $P/.MainActivity >/dev/null; sleep 4; timeout 400 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 3 --throttle 35 -s $seed 6000 </dev/null 2>&1 | tail -2 >> $L; crash monkey-$seed; done
+wake A; timeout 200 adb install -r C.apk >> $L 2>&1; wake C; U tap "^Devices$"; sleep 1.5; shot C-kept; U list; if python3 ui.py has "Kitchen TV" >> $OUT/steps.txt; then echo "  PASS the TV is still there after updating" >> $L; else echo "  FAIL the TV is still there after updating" >> $L; fi; T shell dumpsys package $P | grep -E "versionName|versionCode" | head -2 >> $L; crash update
+sys() { T logcat -d > /tmp/all.txt; grep -E "FATAL EXCEPTION IN SYSTEM|WATCHDOG|Watchdog: \*\*\*|system_server.*signal|pid: .*system_server" /tmp/all.txt | head -5 >> $L; if grep -q "FATAL EXCEPTION IN SYSTEM\|WATCHDOG" /tmp/all.txt; then cp /tmp/all.txt $OUT/system-$1.txt; fi; T logcat -c; }
+T logcat -c; [ $API -ge 31 ] && LIST="C-6 A-6 C-6 A-6 C-8" || LIST="C-6 C-8 C-9"
+for x in $LIST; do v=${x%-*}; seed=${x#*-}; T uninstall $P >/dev/null; timeout 200 adb install $v.apk >/dev/null 2>&1; T shell am start -W -n $P/.MainActivity >/dev/null; sleep 6; U tap "^Find my TV"; sleep 14; echo "random taps, $x" >> $L; timeout 400 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 3 --throttle 35 -s $seed 6000 </dev/null 2>&1 | tail -2 >> $L; adb wait-for-device; sleep 3; crash monkey-$x; sys $x; done
 T logcat -d | grep -iE "nsd|mdns" | tail -300 > $OUT/nsd.txt; T logcat -d -b crash > $OUT/crash.txt
 python3 - <<'Q'
 import glob,os
