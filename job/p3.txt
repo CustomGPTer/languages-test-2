@@ -1,0 +1,33 @@
+start
+wait 5000
+hook pre
+hook portrait
+wait 1500
+shot 01home
+tap Optionen
+wait 700
+hook fixed
+wait 300
+pages 02settings
+top
+tap Sprache
+wait 500
+shot 02lang
+back
+wait 300
+back
+wait 500
+tap Stücke
+wait 900
+shot 10songs
+tap Hot_Cross_Buns
+wait 700
+pages 11sheet
+back
+wait 500
+tap Meine_Stücke
+wait 500
+shot 12mine
+tap Umbenennen_oder_löschen
+wait 500
+shot 13rename
