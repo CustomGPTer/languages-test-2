@@ -1,0 +1,66 @@
+pref language string app_language @LANG@
+sh settings delete secure enabled_accessibility_services
+start
+hook open
+wait 2800
+shot setup1
+tap @get_started
+wait 700
+pages setup2
+tap @next
+wait 700
+pages setup3
+tap 1
+tap 2
+tap 3
+tap 4
+tap 1
+tap 2
+tap 3
+tap 4
+wait 900
+shot setup3b
+tap @next
+wait 700
+pages setup4
+tap @next
+wait 700
+pages setup5
+tap @next
+wait 700
+pages setup6
+tap @next
+wait 700
+shot setup7
+hook trouble
+start
+wait 2000
+shot home_fix
+hook rfix
+wait 600
+pages fix
+hook rsettings
+wait 600
+shot settings_fix
+hook trouble2
+start
+wait 2000
+hook rfix
+wait 600
+pages fix2
+hook trouble3
+start
+wait 2000
+hook rfix
+wait 600
+pages fix3
+hook trouble4
+start
+wait 2000
+hook rfix
+wait 600
+shot fix4
+hook empty
+start
+wait 2000
+pages home_empty
