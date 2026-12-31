@@ -25,13 +25,22 @@ import re,html
 s=open('s.xml',encoding='utf-8').read();m=re.search(r'name="match\.WORLD\.\d+">([^<]+)<',s);print(html.unescape(m[1]).split('|')[5] if m else 'none')
 P
 }
-T() { adb shell input tap $1 $2; sleep ${3:-1}; }
-fire() { T 964 2128 ${1:-1}; }
-stop() { adb shell input keyevent 3; sleep 4; adb shell am force-stop $PKG; }
-mid() { a=$(shots); fire 0.7; $U shot $2-rolling & sleep 0.7; adb shell input keyevent 3; sleep 6; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume"; sleep 11; c=$(shots); $U shot $2-back; log "$1: shots saved before $a, after leaving mid-shot $b, after opening again $c"; }
-adb install old.apk; go 16; adb shell input keyevent 3; sleep 2; edit int:delivery:2 boolean:offered14:true boolean:motion:true
-go; $U tap "Choose a game"; sleep 2; $U tap "English 8-Ball · World"; sleep 2; $U tap "Pass and play"; sleep 1; $U shot a-setup; $U tap "New game" last; sleep 10; T 460 1320 2; T 460 1320 2; $U shot a-table; fire 25; $U shot a-broken; stop; log "after the break: $(shots)"; go; $U tap Resume; sleep 11; T 460 1320 2; $U shot a-resumed
-mid 1.14.1 o1; mid 1.14.1 o2; stop
-adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; go; $U tap Resume; sleep 11; $U shot b-resumed
-mid 1.14.2 n1; mid 1.14.2 n2; mid 1.14.2 n3
+fire() { adb shell input tap 964 2128; }
+stop() { adb shell input keyevent 3; sleep 4; adb shell am force-stop $PKG; sleep 1; }
+load() { stop; adb push club.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/c.xml > $X"; }
+resume() { go 12; python3 - <<'P'
+import time,ui
+for k in range(12):
+    n=ui.nodes()
+    if any(t=='Shoot' for t,_ in n):print('at the table');break
+    c=[b for t,b in n if t.startswith('Resume')]
+    if c:
+        b=c[0];ui.adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
+    time.sleep(4)
+else:print('never reached the table',[t for t,_ in n][:12])
+P
+sleep 3; }
+mid() { a=$(shots); fire; sleep $3; adb shell input keyevent 3; sleep 7; b=$(shots); adb shell am force-stop $PKG; resume; c=$(shots); $U shot $2; log "$1, left $3 s after pressing Shoot: shots saved before $a, on leaving $b, after opening again $c"; }
+adb install old.apk; go 14; load; resume; $U shot o0; mid 1.14.1 o1 1.2; mid 1.14.1 o2 1.2
+stop; adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; load; resume; $U shot n0; mid 1.14.2 n1 1.2; mid 1.14.2 n2 1.2; mid 1.14.2 n3 2.0
 adb logcat -d -b crash | tail -60 > $OUT/crash-$API.txt; adb logcat -d | grep -iE "ANR in|FATAL" | tail -20 >> $OUT/crash-$API.txt; cat $OUT/log.txt; true
