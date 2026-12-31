@@ -1,0 +1,68 @@
+start
+wait 3500
+shot new-home
+call show 1
+wait 500
+tap @details_live_preview
+wait 1500
+shot new-sensor
+call show 2
+wait 1500
+pages new-recordings
+tap @inspect_analyse
+wait 500
+shot new-open
+call show 4
+wait 500
+pages new-settings
+tap @choose_language
+shot new-languages
+item 3
+wait 2500
+shot de-settings
+call show 0
+wait 1500
+shot de-home
+tap @start_recording_caps
+shot de-start
+pos
+wait 600
+shot de-check
+pos
+wait 8000
+shot de-running
+sh cmd statusbar expand-notifications
+wait 2500
+sh screencap -p /sdcard/de-note.png
+sh cmd statusbar collapse
+wait 1200
+tap @stop_recording
+wait 3500
+call show 2
+wait 1500
+shot de-recordings
+tap @inspect_analyse
+wait 600
+pages de-open
+call show 4
+wait 500
+tap @choose_language
+item 8
+wait 2500
+shot ru-settings
+call show 0
+wait 1500
+shot ru-home
+call show 2
+wait 1500
+shot ru-recordings
+call show 4
+wait 500
+tap @choose_language
+shot ru-languages
+item 0
+wait 2500
+shot auto-settings
+call show 0
+wait 1500
+shot auto-home

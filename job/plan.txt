@@ -1,0 +1,29 @@
+start
+wait 3500
+shot old-home
+tap START RECORDING
+shot old-start
+pos
+wait 600
+shot old-check
+pos
+wait 9000
+shot old-running
+tap STOP RECORDING
+wait 3500
+shot old-stopped
+call show 1
+wait 500
+tap Details & live preview
+wait 1500
+tap Display units
+item 1
+wait 900
+tap Calibrate / zero individual axis
+item 1
+pos
+wait 1500
+shot old-sensor
+call show 4
+wait 500
+pages old-settings
