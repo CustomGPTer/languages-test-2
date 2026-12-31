@@ -6,3 +6,4 @@
 20:37:21  PASS  New opens  
 20:37:56    so far: PASS  a game sees a PlayStation controller  [1.0s]
 20:38:07    so far: PASS  ds4: packet numbers starting over is fine
+20:38:09  FAIL  xbox: connects and gets a controller
