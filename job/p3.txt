@@ -1,0 +1,42 @@
+start
+pref settings bool onboarded true
+hook seed
+start
+wait 4200
+tapto Battle
+wait 1300
+pages 30_battle
+top
+tap Start_the_race
+wait 9000
+shot 31_race
+tap Pause
+wait 800
+shot 32_paused
+start
+wait 4200
+tapto Battle
+wait 1300
+tapto Host
+wait 2500
+shot 33_host
+tap Back
+wait 900
+tapto Join
+wait 1800
+pages 34_join
+tap Back
+wait 900
+tap Back
+wait 900
+tapto Puzzle_codes
+wait 1300
+type 0 NF-1234-ABCD-EFGH
+wait 600
+pages 35_codes
+top
+tapto Type_it_in
+wait 1200
+tapto Check_and_play
+wait 800
+pages 36_editor
