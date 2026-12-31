@@ -15,3 +15,4 @@
 20:38:18  PASS  ds4: packet numbers starting over is fine
 20:38:20  6 passed, 1 failed
 20:38:21  PASS  New is still running  processor 2.9s, memory 247 MB
+20:38:25  PASS  New had no failures  
