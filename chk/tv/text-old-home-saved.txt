@@ -1,0 +1,25 @@
+HOLDEM
+TV
+Pick a game, then everyone joins from their phone. Playing alone? Join with one phone and the computer fills the other seats.
+Texas Hold'em
+1–9 players
+Blackjack
+1–7 players
+Shed
+1–6 players
+War
+1–6 players
+Gin Rummy
+1 or 2 players
+Texas Hold'em
+No-limit poker for 2 to 9.
+Nobody's here yet: scan the code on the right with each phone to take a seat.
+Hall of fame
+Settings
+Close
+JOIN ON YOUR PHONE
+Point your phone's camera at the code
+192.168.232.2:8642
+Table code 
+GTGG
+Nobody has joined yet

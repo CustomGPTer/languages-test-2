@@ -1,0 +1,25 @@
+HOLDEM
+TV
+Wähle ein Spiel, dann machen alle mit ihrem Handy mit. Allein? Mach mit einem Handy mit, und der Computer besetzt die anderen Plätze.
+Texas Hold'em
+1–9 Spieler
+Blackjack
+1–7 Spieler
+Shed
+1–6 Spieler
+Krieg
+1–6 Spieler
+Gin Rommé
+1 oder 2 Spieler
+Texas Hold'em
+No-Limit-Poker für 2 bis 9.
+Noch niemand da: Scannt den Code rechts mit jedem Handy, um euch zu setzen.
+Ruhmeshalle
+Einstellungen
+Schließen
+MIT DEM HANDY MITMACHEN
+Richte die Handykamera auf den Code
+192.168.232.2:8642
+Tischcode 
+GTGG
+Noch ist niemand dabei

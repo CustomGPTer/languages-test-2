@@ -1,0 +1,4 @@
+    versionCode=23 minSdk=26 targetSdk=36
+    versionName=1.0.18
+    firstInstallTime=2026-12-31 12:50:58
+    lastUpdateTime=2026-12-31 12:54:33

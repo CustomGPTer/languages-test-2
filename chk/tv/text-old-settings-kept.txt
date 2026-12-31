@@ -1,0 +1,24 @@
+SETTINGS
+Table, cards and sound
+Table cloth
+Card backs
+Four-colour deck
+Dealing pace
+Game names
+Sound effects
+Dealer's voice
+Background music
+Reactions on the TV
+Table code
+Updates
+More apps
+Done
+ace of spades
+king of hearts
+ten of diamonds
+jack of clubs
+Holdem TV 1.0.17
+Developed by Jonathan Jackson
+Private by design: no accounts, no ads. Games stay on your home Wi-Fi; the only thing the TV fetches is the signed update list from torusapps.com.
+torusapps.com/holdemtv · Privacy: torusapps.com/privacy
+hello@torusapps.com
