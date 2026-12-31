@@ -1,0 +1,52 @@
+sh appops set com.jonjackson.ishred MANAGE_EXTERNAL_STORAGE allow
+sh content insert --uri content://com.android.contacts/raw_contacts --bind aggregation_mode:i:3
+sh content insert --uri content://com.android.contacts/raw_contacts --bind aggregation_mode:i:3
+sh content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:1 --bind mimetype:s:vnd.android.cursor.item/name --bind data1:s:Sam
+start
+hook prep
+start
+wait 300
+call contacts
+wait 800
+shot contacts
+item 0
+pos
+wait 300
+pages contactdelete
+dismiss
+hook interrupted
+wait 300
+shot interrupted
+dismiss
+hook files
+hook reallyErase
+wait 3500
+hook gone
+pages reallydone
+hook detail
+wait 600
+pages realreport
+dismiss
+toast could_not_save_preset enter_a_name preset_limit_reached_20 preset_saved select_files_or_folders_in_erase unlock_and_load_the_preset_again open_the_folder_then_tap_protect choose_an_existing_local_folder that_folder_is_already_protected this_folder_is_protected cannot_select_this_item cannot_select_these_files choose_another_storage_volume_from_tools open_android_settings_special_app_access still_checking_the_last_selection wait_until_the_erase_that_is select_files_first review_the_selection_again_when_you no_local_document_picker_is_available no_folder_picker_is_available enter_a_whole_number_from_1 tick_the_acknowledgement_first an_operation_is_already_running ishred_is_tidying_up_try_again wait_until_the_active_operation_ends an_operation_is_running current_clipboard_cleared a_scan_is_already_running unlock_and_run_the_review_again no_document_destination_is_available report_exported match_both_entries_6_digits_or app_lock_enabled app_lock_switched_off pin_or_password_did_not_match wait_for_the_current_retry_delay biometrics_unavailable_use_your_pin_or shared_storage_browsing_enabled selected_file_access_remains_available no_web_browser_is_available_on_this confirmation_did_not_match no_email_app_found_write_to pattern_choose_passes pattern_use_passes pattern_use_hex
+call go settings
+wait 300
+shot langrow
+tap @language
+wait 300
+shot langlist
+dismiss
+hook files
+hook reallyErase
+wait 150
+call go home
+wait 3500
+sh cmd statusbar expand-notifications
+wait 1200
+shot notice
+sh cmd statusbar collapse
+wait 500
+hook moving
+sh settings put global animator_duration_scale 1
+start
+shot opening
+sh settings put global animator_duration_scale 0
