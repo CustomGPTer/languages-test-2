@@ -1,0 +1,18 @@
+start
+wait 1500
+hook seed
+start
+wait 2500
+hook on
+hook apps
+wait 900
+shot apps
+hook missed
+wait 500
+shot missed
+hook activity
+wait 900
+shot activity
+hook settings
+wait 400
+shot settings

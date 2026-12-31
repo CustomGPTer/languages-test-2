@@ -1,0 +1,4 @@
+id_small id w320dp-h640dp-xhdpi p1.txt
+es_small es w320dp-h640dp-xhdpi p1.txt
+pt_small pt-BR w320dp-h640dp-xhdpi p1.txt
+tr_small tr w320dp-h640dp-xhdpi p1.txt
