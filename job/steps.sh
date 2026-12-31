@@ -14,7 +14,7 @@ for x in "global device_provisioned" "secure user_setup_complete" "secure tv_use
 UPS="$UP $UP $UP $UP $UP $UP $UP $UP $UP $UP $UP"
 adb install -r old.apk; go 32; k $MENU; code old; k $BACK; ($G old 170 &) ; sleep 8
 k $OK; sleep 2; k $UPS; k $RIGHT $RIGHT $RIGHT; sleep 1; see old-world-setup
-k $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN; k $OK; sleep 6; see old-world-break; sleep 50; see old-world-table; k $BACK; sleep 2; see old-pause; stop; go 22; see old-home-saved; stop; state old
+k $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN; see old-to-table; k $OK; sleep 6; see old-world-break; sleep 50; see old-world-table; k $BACK; sleep 2; see old-pause; stop; go 22; see old-home-saved; stop; state old
 adb install -r app.apk > $OUT/install.txt 2>&1; ver > $OUT/version-new.txt; go 28; see new-home; ($G new 90 &); sleep 6
 k $OK; sleep 8; see new-world-table; sleep 45; see new-world-later; k $BACK; sleep 2; see new-pause; stop; go 22; see new-home-saved
 ($G new2 90 &); sleep 6; k $DOWN $OK; sleep 2; see new-world-setup; k $OK; sleep 6; see new-world-break; sleep 40; see new-world-play; stop; state new
