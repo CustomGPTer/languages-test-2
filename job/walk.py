@@ -124,7 +124,7 @@ PW = 'long safe words 7'
 def fields(): return [e for e in dump() if 'EditText' in (e.get('class') or '')]
 def backup():
     tab('More'); tap('Backup', scroll=5); time.sleep(1); shot('backup_password'); f = fields(); check('two password boxes', len(f) == 2, len(f)); mid(f[0]); type_(PW); f = fields(); mid(f[1]); type_(PW); shot('backup_typed'); tap('Set the password', scroll=2); time.sleep(7); tap('Save a backup', scroll=2); save_in_picker('backup'); time.sleep(3); shot('backup_done')
-    f = files(); check('backup written', any('.pdf' not in l and 'ymptom' in l and int(l.split()[4]) > 500 for l in f.splitlines()), f); check('backup says when it was made', on('Last backup'))
+    f = files(); check('backup written', any('.pdf' not in l and 'ymptom' in l and int(l.split()[4]) > 500 for l in f.splitlines()), f); check('backup says when it was made', on('Last backup')); adb('pull', '/sdcard/Download/', 'out/download')
 def restore():
     tap('Restore a backup', scroll=4); time.sleep(5); shot('restore_picker'); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
     if e is None: tap('Show roots', must=False); tap('Downloads', must=False); time.sleep(3); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
@@ -201,6 +201,7 @@ def talkback():
 def monkey():
     if not front(): start()
     r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
-for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
+STEPS = open('job/steps.txt').read().split() if os.path.exists('job/steps.txt') else []
+for f in [globals()[x] for x in STEPS] or (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
 check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
 print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
