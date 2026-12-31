@@ -7,17 +7,22 @@ permissions: {contents: write}
 jobs:
   pc:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
-      matrix: {os: [windows-latest, windows-11-arm]}
+      matrix:
+        include:
+          - {os: windows-latest, which: Old, name: old}
+          - {os: windows-latest, which: New, name: new}
+          - {os: windows-2022, which: "Old,New", name: w22}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
-        timeout-minutes: 14
+        timeout-minutes: 9
+        env: {WHICH: "${{ matrix.which }}", NAME: "${{ matrix.name }}", LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"}
         run: ./win/run.ps1
       - if: always()
         shell: bash
         run: |
           mkdir -p out; tar czf res.tgz -C out .; mkdir r; cd r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
-          cp ../res.tgz res.tgz.part-aa; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-${{ matrix.os }}
+          cp ../res.tgz res.tgz.part-aa; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-${{ matrix.name }}

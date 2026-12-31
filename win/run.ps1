@@ -1,5 +1,5 @@
-$ErrorActionPreference='Continue'; New-Item -ItemType Directory -Force out,out/shots | Out-Null; $L="$PWD/out/log.txt"
-function Say($s) { $n="{0:HH:mm:ss}  {1}" -f (Get-Date),$s; Add-Content $L $n -Encoding utf8; Write-Host $n }
+$ErrorActionPreference='Continue'; New-Item -ItemType Directory -Force out,out/shots,live | Out-Null; Push-Location live; git init -q; git config user.name 'Jonathan Jackson'; git config user.email '215191807+CustomGPTer@users.noreply.github.com'; Pop-Location; $L="$PWD/out/log.txt"
+function Say($s) { $n="{0:HH:mm:ss}  {1}" -f (Get-Date),$s; Add-Content $L $n -Encoding utf8; Write-Host $n; if($env:LIVE){ Copy-Item $L live/log.txt; Push-Location live; git add . 2>&1 | Out-Null; git commit -qm l 2>&1 | Out-Null; git push -qf $env:LIVE "HEAD:refs/heads/results-onepad-live-$env:NAME" 2>&1 | Out-Null; Pop-Location } }
 function Check($what,$ok,$more='') { Say ("{0}  {1}  {2}" -f $(if($ok){'PASS'}else{'FAIL'}),$what,$more) }
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 Add-Type 'using System;using System.Runtime.InteropServices; public static class W { [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); }'
@@ -13,11 +13,11 @@ $shut=Start-Job { while($true) { Get-Process UserOOBEBroker,WWAHost,CloudExperie
 $cfg="$env:APPDATA\GyroPad Desk"; New-Item -ItemType Directory -Force $cfg | Out-Null
 [IO.File]::WriteAllText("$cfg\settings.json",'{"DeskId":"testdesk","Phones":{"test-phone":{"Name":"Test","Token":"0123456789abcdef0123456789abcdef"}},"StartWithWindows":true,"CloseToTray":true,"StartMinimised":false,"Telemetry":true}')
 $dir="$env:ProgramFiles\GyroPad Desk"; $exe="$dir\GyroPadDesk.exe"
-foreach($v in 'Old','New') {
+foreach($v in ($env:WHICH -split ',')) {
   Say "==== $v"; $t0=Get-Date; $code=Do-It "$PWD\win\Gyro$v.exe" '/S' 150; Check "$v installs" ($code -eq 0 -and (Test-Path $exe)) (Get-Item $exe).VersionInfo.FileVersion
   Say "driver: $((Get-Service ViGEmBus -ErrorAction SilentlyContinue).Status)"
   $app=Start-Process $exe -PassThru; for($i=0;$i -lt 300;$i++){ $app.Refresh(); if($app.HasExited -or $app.MainWindowHandle -ne 0){break}; Start-Sleep -Milliseconds 100 }; Check "$v opens" (-not $app.HasExited); Start-Sleep 3; [W]::SetForegroundWindow($app.MainWindowHandle) | Out-Null; Shot "$v-open"
-  $r=Start-Process "$PWD\win\phone\GyroPhone.exe" -PassThru -NoNewWindow -RedirectStandardOutput "$PWD\out\$v.txt" -RedirectStandardError "$PWD\out\$v-errors.txt"; Start-Sleep 20; Shot "$v-playing"; $r.WaitForExit(300000) | Out-Null; if(-not $r.HasExited){ Say 'took too long'; $r.Kill() }
+  $r=Start-Process "$PWD\win\phone\GyroPhone.exe" -PassThru -NoNewWindow -RedirectStandardOutput "$PWD\out\$v.txt" -RedirectStandardError "$PWD\out\$v-errors.txt"; Start-Sleep 20; Shot "$v-playing"; for($i=0;$i -lt 28 -and -not $r.HasExited;$i++){ $r.WaitForExit(10000) | Out-Null; Say ("  so far: " + ((Get-Content "out/$v.txt" -Tail 1))) }; if(-not $r.HasExited){ Say 'took too long'; $r.Kill() }
   Get-Content "out/$v.txt","out/$v-errors.txt" | ForEach-Object { Say $_ }
   $app.Refresh(); Check "$v is still running" (-not $app.HasExited) ("processor {0:0.0}s, memory {1:0} MB" -f $app.CPU,($app.WorkingSet64/1MB)); if($v -eq 'Old'){ Stop-Process -Id $app.Id -Force; Start-Sleep 2 }
   $bad=Events $t0; Check "$v had no failures" ($bad.Count -eq 0) (($bad | ForEach-Object { ($_.Message -split "`n")[0..3] -join ' ' }) -join ' / ')
