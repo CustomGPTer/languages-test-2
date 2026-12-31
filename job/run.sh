@@ -11,8 +11,8 @@ import re,html
 s=open('s.xml',encoding='utf-8').read();m=re.search(r'name="checkpoint_state">([^<]+)<',s);print(html.unescape(m[1]).split('|')[5] if m else 'none')
 P
 }
-mid() { a=$(shots); adb shell input keyevent 66; sleep $3; adb shell input keyevent 3; sleep 7; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume match"; sleep 5; c=$(shots); $U shot $2; log "$1, left $3 s after pressing Shoot: shots saved before $a, on leaving $b, after opening again $c"; }
-adb install old.apk; go 14; see a-home; $U tap "Play with friends"; sleep 1; $U tap "Pass"; sleep 1; see a-setup; $U tap "START MATCH"; sleep 7; see a-table; adb shell input keyevent 66; sleep 18; see a-broken; adb shell input keyevent 4; sleep 2; $U tap "Leave game"; sleep 3; log "after the break $(shots)"; $U tap "Resume match"; sleep 5
+mid() { a=$(shots); adb shell input keyevent 66; sleep 1.5; adb shell input keyevent 66; sleep $3; adb shell input keyevent 3; sleep 7; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume match"; sleep 5; c=$(shots); $U shot $2; log "$1, left $3 s after pressing Shoot: shots saved before $a, on leaving $b, after opening again $c"; }
+adb shell settings put secure immersive_mode_confirmations confirmed; adb install old.apk; go 14; see a-home; $U tap "Play with friends"; sleep 1; $U tap "Pass"; sleep 1; see a-setup; $U tap "START MATCH"; sleep 7; see a-table; adb shell input keyevent 66; sleep 1.5; adb shell input keyevent 66; sleep 18; see a-broken; adb shell input keyevent 4; sleep 2; $U tap "Leave game"; sleep 3; log "after the break $(shots)"; $U tap "Resume match"; sleep 5
 mid 1.2.2 o1 1.0; mid 1.2.2 o2 1.0; adb shell input keyevent 3; sleep 3; adb shell am force-stop $PKG
 adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; go; see b-home; $U tap "Resume match"; sleep 5; $U shot b-table
 mid 1.2.3 n1 1.0; mid 1.2.3 n2 1.0; mid 1.2.3 n3 2.0
