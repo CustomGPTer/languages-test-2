@@ -18,8 +18,6 @@ $s=Get-Service ViGEmBus -ErrorAction SilentlyContinue; Check 'The controller dri
 Say (Get-PnpDevice -FriendlyName '*Virtual Gamepad*' -ErrorAction SilentlyContinue | Out-String).Trim()
 $f=Get-NetFirewallRule -DisplayName 'OnePad for PC' -ErrorAction SilentlyContinue; Check 'The firewall rule covers only your own network' ($f -and (($f | Get-NetFirewallAddressFilter).RemoteAddress -match 'LocalSubnet')) (($f | Get-NetFirewallAddressFilter).RemoteAddress)
 $u=Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\OnePadPC' -ErrorAction SilentlyContinue; Check 'Listed in Installed apps' ($u.DisplayVersion -eq '1.0.0') "$($u.DisplayName) $($u.Publisher) $($u.EstimatedSize) KB"
-# the driver on its own, before OnePad has run at all
-Say "OnePad running: $((Get-Process OnePadPC -ErrorAction SilentlyContinue).Count)"; & "$PWD\win\phone\Control.exe" 2>&1 | ForEach-Object { Say $_ }
 # running
 $t=Get-Date; $app=Start-Process $exe -PassThru; for($i=0;$i -lt 100;$i++){ $app.Refresh(); if($app.HasExited -or $app.MainWindowHandle -ne 0){break}; Start-Sleep -Milliseconds 100 }; Check 'Opens' (-not $app.HasExited -and $app.MainWindowHandle -ne 0) ("{0:0.0}s" -f ((Get-Date)-$t).TotalSeconds)
 Start-Sleep 3; [W]::SetForegroundWindow($app.MainWindowHandle) | Out-Null; Shot '03-open'; $w=Words; Say ("words: " + ($w -join ' | ')); Check 'It says the driver is ready' ($w -match 'Games can see your phone')
@@ -38,6 +36,8 @@ $app.CloseMainWindow() | Out-Null; Start-Sleep 2; $app.Refresh(); Check 'Closing
 $run=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).'OnePad for PC'; Say "starts with Windows: $run"
 Get-Process OnePadPC | Stop-Process -Force; Start-Sleep 1; $k="$env:APPDATA\OnePad for PC\settings.json"; $j=Get-Content $k -Raw -Encoding utf8 | ConvertFrom-Json; Check 'Phone keys are locked to this account, not left readable' ($null -ne $j) ((Get-Content $k -Raw) -replace '[A-Za-z0-9+/=]{40,}','(locked)')
 foreach($g in 'de','ru','hi','zh') { $j=Get-Content $k -Raw -Encoding utf8 | ConvertFrom-Json; $j.Language=$g; [IO.File]::WriteAllText($k,($j | ConvertTo-Json -Depth 6)); $app=Start-Process $exe -PassThru; Start-Sleep 5; $app.Refresh(); [W]::SetForegroundWindow($app.MainWindowHandle) | Out-Null; Shot "09-$g"; if($g -ne 'zh'){ Stop-Process -Id $app.Id -Force; Start-Sleep 1 } }
+# the driver on its own, with OnePad closed
+Get-Process OnePadPC -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3; Say "OnePad running: $((Get-Process OnePadPC -ErrorAction SilentlyContinue).Count)"; & "$PWD\win\phone\Control.exe" first 2>&1 | ForEach-Object { Say $_ }
 # installing over a running copy, then removing
 function Events($from) { Start-Sleep 2; @(Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='Application Error','.NET Runtime';StartTime=$from} -ErrorAction SilentlyContinue) }
 function Now { (Get-Date).ToString('HH:mm:ss') }
