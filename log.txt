@@ -7,3 +7,4 @@
 19:39:26    so far: FAIL  xbox: connects and gets a controller
 19:39:36    so far: 0 passed, 2 failed
 19:39:37  FAIL  xbox: connects and gets a controller
+19:39:39  FAIL  ds4: connects and gets a controller
