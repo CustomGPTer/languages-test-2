@@ -14,3 +14,4 @@
 12:38:46  PASS  xbox: a late packet is ignored
 12:38:47  PASS  xbox: packet numbers starting over is fine
 12:38:49  PASS  a two second shake lasts two seconds  [told 26 times]
+12:38:51  PASS  and then stops  [0]
