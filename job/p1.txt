@@ -1,0 +1,47 @@
+sh appops set com.jonjackson.ishred MANAGE_EXTERNAL_STORAGE allow
+start
+hook prep
+hook files
+start
+wait 300
+call go tools
+shot tools
+hook select
+call prepare
+wait 1200
+pages review
+dismiss
+call freeSpaceMenu
+item 0
+wait 300
+pos
+wait 400
+pages freereview
+dismiss
+call setupLock
+shot locksetup
+dismiss
+call confirmOwner x null
+shot owner
+dismiss
+hook bigErase
+wait 700
+sh cmd statusbar expand-notifications
+wait 900
+shot notice1
+sh cmd statusbar collapse
+wait 9000
+sh cmd statusbar expand-notifications
+wait 1200
+shot notice2
+sh cmd statusbar collapse
+wait 600
+hook pdf
+wait 900
+shot pdf
+back
+hook moving
+sh settings put global animator_duration_scale 1
+start
+sh screencap -p /sdcard/Android/data/com.jonjackson.ishred/files/walk/@LANG@_x__opening.png
+sh settings put global animator_duration_scale 0
