@@ -12,9 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-11-arm, kind: type, name: type-win11}
-          - {os: windows-11-arm, kind: type, name: type-win11b}
-          - {os: windows-latest, kind: type, name: type-server}
+          - {os: windows-11-arm, kind: type, name: type-a}
+          - {os: windows-11-arm, kind: type, name: type-b}
+          - {os: windows-11-arm, kind: type, name: type-c}
+          - {os: windows-11-arm, kind: type, name: type-d}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
