@@ -10,3 +10,4 @@
 19:40:13  FAIL  ds4: connects and gets a controller
 19:40:15  0 passed, 2 failed
 19:40:16  PASS  New is still running  processor 3.3s, memory 250 MB
+19:40:20  PASS  New had no failures  
