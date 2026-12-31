@@ -12,3 +12,4 @@
 12:38:42  PASS  xbox: every quick press is seen  [400 of 400 seen, 0 let go late]
 12:38:44  PASS  xbox: nothing left held
 12:38:46  PASS  xbox: a late packet is ignored
+12:38:47  PASS  xbox: packet numbers starting over is fine
