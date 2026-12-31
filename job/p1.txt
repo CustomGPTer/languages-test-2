@@ -1,0 +1,33 @@
+start
+shot 01_opening
+wait 3500
+shot 02_welcome
+tap @get_started
+wait 900
+shot 03_privacy
+tap @next
+wait 900
+shot 04_skill
+pref settings bool onboarded true
+hook seed
+start
+wait 4200
+pages 05_home
+top
+tap @new_game
+wait 1200
+shot 06_new_classic
+tapside @type_killer
+wait 900
+shot 07_new_killer
+back
+wait 700
+top
+hook event
+wait 1500
+pages 09_event
+tap @back
+wait 900
+tapto @daily_challenge
+wait 1500
+pages 08_daily
