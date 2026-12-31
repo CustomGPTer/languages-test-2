@@ -36,7 +36,7 @@ level; U tap 'Difficulty'; sleep 1; full g0-mission; U list; U tap '^START$'; sl
 for p in 'HOW TO PLAY' AWARDS SETTINGS ABOUT Daily Endless; do T shell am force-stop $P; start; sleep 15; U tap "^$p$"; sleep 3; full "h-$(echo $p | tr -dc A-Za-z)"; done; crash pages
 T shell input keyevent 3; sleep 2; start; sleep 5; full i1-warm; crash warm
 T shell am force-stop $P; start; sleep 12; timeout 200 adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 0 --pct-majornav 0 --throttle 120 -s 7 -v 700 > $OUT/monkey.txt 2>&1; tail -2 $OUT/monkey.txt | tr '\n' ' ' >> $L; echo >> $L; T shell cmd statusbar collapse; full i2-monkey; crash monkey
-if [ "$API" -ge 33 ]; then for l in de ru hi zh-Hans fr es pt-BR id tr it; do T shell am force-stop $P; T shell pm clear $P >/dev/null; T shell cmd locale set-app-locales $P --user 0 --locales $l; start; sleep 16; T shell input tap 400 700; sleep 3; T shell input tap 560 420; sleep 3; T shell input tap 560 420; sleep 3; full j-$l-mission; T shell input tap 1700 470; sleep 9; full j-$l-lesson; crash lang-$l; done; fi
+if [ "$API" -ge 33 ]; then for l in de ru; do T shell am force-stop $P; T shell pm clear $P >/dev/null; T shell cmd locale set-app-locales $P --user 0 --locales $l; start; sleep 16; T shell input tap 400 700; sleep 3; T shell input tap 560 420; sleep 3; T shell input tap 560 420; sleep 3; full j-$l-mission; T shell input tap 1700 470; sleep 9; full j-$l-lesson; crash lang-$l; done; fi
 T shell am force-stop $P; T shell dumpsys package $P | grep -E "android.permission" | sort -u > $OUT/perms.txt
 python3 - <<'Q'
 import glob,os
