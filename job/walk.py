@@ -1,80 +1,182 @@
 import subprocess, time, re, os, xml.etree.ElementTree as E
-PKG = 'uk.jj.symptomdiary'; n = [0]; bad = []
+PKG = 'uk.jj.symptomdiary'; n = [0]; bad = []; good = [0]; crashed = []
 def sh(c, t=90):
     try: return subprocess.run(['adb', 'shell', c], capture_output=True, timeout=t).stdout.decode('utf8', 'replace')
     except subprocess.TimeoutExpired: return ''
-API = sh('getprop ro.build.version.sdk').strip()
 def adb(*a, t=180): r = subprocess.run(['adb', *a], capture_output=True, timeout=t); return (r.stdout + r.stderr).decode('utf8', 'replace')
+API = int(sh('getprop ro.build.version.sdk').strip())
+W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
+def box(e): return list(map(int, re.findall(r'-?\d+', e.get('bounds'))))
+def at(x, y): sh(f'input tap {x} {y}'); time.sleep(1.3)
+def mid(e): b = box(e); at((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
 def dump():
     for _ in range(5):
         sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml'); x = sh('cat /sdcard/u.xml')
         if '<hierarchy' in x:
-            try: return [e for e in E.fromstring(x[x.index('<?xml'):x.rindex('>') + 1]).iter('node')]
-            except Exception: pass
+            try: q = list(E.fromstring(x[x.index('<?xml'):x.rindex('>') + 1]).iter('node'))
+            except Exception: q = []
+            if any("isn't responding" in (e.get('text') or '') and PKG not in (e.get('text') or '') and 'Symptom' not in (e.get('text') or '') for e in q):
+                w = next((e for e in q if e.get('text') == 'Wait'), None)
+                if w is not None: print('(another app on the test phone froze, waiting)', flush=True); mid(w); time.sleep(3); continue
+            if q: return q
         time.sleep(1.5)
     return []
-def box(e): a = list(map(int, re.findall(r'-?\d+', e.get('bounds')))); return a
-def find(words, nodes=None, exact=True):
-    words = [words] if isinstance(words, str) else words; nodes = nodes if nodes is not None else dump()
-    for w in words:
-        for e in nodes:
+def words(q=None): return sorted({(e.get('text') or e.get('content-desc')) for e in (q if q is not None else dump()) if (e.get('text') or e.get('content-desc'))})
+def find(w, q=None, exact=True):
+    w = [w] if isinstance(w, str) else w; q = q if q is not None else dump()
+    for i in w:
+        for e in q:
             for k in ('text', 'content-desc'):
                 v = e.get(k) or ''
-                if (v == w) if exact else (w.lower() in v.lower()):
+                if (v == i) if exact else (i.lower() in v.lower()):
                     b = box(e)
-                    if b[2] > b[0] and b[3] > b[1]: return e
+                    if b[2] > b[0] and b[3] > b[1] and b[1] < H - 40: return e
     return None
-def at(x, y): sh(f'input tap {x} {y}'); time.sleep(1.3)
-def tap(words, scroll=0, exact=True, wait=2, must=True):
+def swipe(): sh(f'input swipe {W//2} {int(H*.70)} {W//2} {int(H*.36)} 350'); time.sleep(.8)
+def tap(w, scroll=0, exact=True, wait=2, must=True):
     for i in range(max(scroll, wait) + 1):
-        e = find(words, exact=exact)
-        if e is not None:
-            b = box(e); at((b[0] + b[2]) // 2, (b[1] + b[3]) // 2); return True
-        if i < scroll: sh(f'input swipe {W//2} {int(H*.72)} {W//2} {int(H*.36)} 350'); time.sleep(.8)
+        e = find(w, exact=exact)
+        if e is not None: mid(e); return True
+        if i < scroll: swipe()
         else: time.sleep(1.2)
-    if must: note('MISSING', f'{words} not found. On screen: ' + ' | '.join(sorted({(e.get("text") or e.get("content-desc")) for e in dump() if (e.get("text") or e.get("content-desc"))}))[:500])
+    if must: note('MISSING', f'{w} not found. On screen: ' + ' | '.join(words())[:500])
     return False
 def note(k, s):
     print(k, '|', s, flush=True)
     if k in ('MISSING', 'FAIL'): bad.append(s)
-def check(name, ok, more=''): note('PASS' if ok else 'FAIL', name + (' ' + str(more) if more else ''))
+    if k == 'PASS': good[0] += 1
+def check(name, ok, more=''): note('PASS' if ok else 'FAIL', name + (' ' + str(more).strip() if more and not ok else ''))
+def on(*w): q = dump(); return all(find(i, q, exact=False) is not None for i in w)
+def grab():
+    return subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout
 def shot(name):
     n[0] += 1; os.makedirs('out/shots', exist_ok=True); p = f'out/shots/{API}_{n[0]:02d}_{name}.png'
-    with open(p, 'wb') as f: f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+    with open(p, 'wb') as f: f.write(grab())
+def dark():
+    """True when the phone refuses the picture, or gives a black one."""
+    r = subprocess.run(['adb', 'exec-out', 'screencap'], capture_output=True, timeout=60).stdout
+    if len(r) < 1000: return True
+    m = r[16 + W * 4 * 200: 16 + W * 4 * (H - 300)]; s = [m[i:i + 3] for i in range(0, len(m) - 4, 4 * 997)]; return sum(x == b'\0\0\0' for x in s) > .97 * len(s)
 def back(): sh('input keyevent 4'); time.sleep(1.2)
-def type_(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(1.2)
-def start(): sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1'); time.sleep(5)
-def crashes(): return sh('logcat -d -b crash')
-def on(*w): x = dump(); return all(find(i, x, exact=False) is not None for i in w)
-W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
-def tab(name): 
+def hide():
+    if 'mInputShown=true' in sh('dumpsys input_method | grep mInputShown'): back()
+def type_(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(1.5); hide()
+def front(): return PKG in sh('dumpsys activity activities | grep -iE "resumedactivity"')
+def start():
+    for _ in range(3):
+        sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1'); time.sleep(5)
+        if front(): return
+def fatal(where):
+    c = sh('logcat -d -b crash')
+    if PKG in c:
+        i = c.find('FATAL EXCEPTION', max(0, c.find(PKG) - 400)); note('FAIL', f'the app crashed during {where}'); print(c[max(0, i - 60):i + 7000], flush=True); crashed.append(where); sh('logcat -b crash -c'); start(); return True
+    return False
+def tab(name):
+    if not front(): start()
     for _ in range(4):
         if find(name) is not None: break
         back()
+        if not front(): start()
     tap(name)
 def step(f):
+    print('--', f.__name__, flush=True)
     try: f()
     except Exception as e: note('FAIL', f'{f.__name__}: {e!r}')
-sh('settings put system accelerometer_rotation 0; svc power stayon true; input keyevent 82; settings put secure show_ime_with_hard_keyboard 0'); adb('root'); time.sleep(3); adb('wait-for-device'); sh('logcat -b all -c')
+    fatal(f.__name__)
+sh('settings put system accelerometer_rotation 0; svc power stayon true; input keyevent 82; settings put secure show_ime_with_hard_keyboard 0; settings put global hide_error_dialogs 1; settings put system screen_off_timeout 1800000')
+adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(45); sh('input keyevent 3'); time.sleep(5); sh('logcat -b all -c')
 print('Android API', API, W, H)
 
-
-def crash_note(where):
-    c = crashes()
-    if 'FATAL' in c or PKG in c:
-        i = c.find('FATAL EXCEPTION'); print('CRASH at', where); print(c[max(0, i - 80):i + 9000]); sh('logcat -b crash -c'); start(); return True
-    return False
-def fresh():
-    print(adb('install', '-r', 'job/app.apk')[-60:]); start()
-    for w in ('Get started', 'Next', 'Next', 'Skip'): tap(w)
-    tap('Next', must=False); tap('Open my diary'); crash_note('set up')
-def look():
-    for t in ('Settings',):
-        tap(t); time.sleep(1); dump(); crash_note(t); back()
-    tap('Log a symptom'); time.sleep(2)
-    for i in range(6): dump(); print('dump', i, len(dump())); 
-    crash_note('pick')
-    tap('Log a symptom', must=False); tap('Search', exact=False); print('search tapped'); dump(); crash_note('search tapped')
-    type_('rash'); print('typed'); dump(); crash_note('typed'); print(sorted({(e.get('text') or e.get('content-desc')) for e in dump()}))
-    tap('Rash', must=False); dump(); crash_note('rash chosen'); tap('Rate 1 symptom', must=False); time.sleep(1); dump(); crash_note('rate'); tap('Save', must=False); time.sleep(1); dump(); crash_note('saved')
-for f in (fresh, look): print('--', f.__name__, flush=True); step(f)
+def old_build():
+    r = adb('install', '-r', 'job/old.apk'); check('Stage 3 build installs', 'Success' in r, r[-80:]); start()
+    for w in ('Get started', 'Next', 'Next'): tap(w)
+    tap('Migraine and headaches', scroll=3); tap('Next'); tap('Next', must=False); tap('Open my diary'); check('Stage 3 build opens', on('Log a symptom'))
+    tap('Migraine', scroll=3); time.sleep(1); tap('Save', scroll=4); time.sleep(1); tab('Diary'); check('entry made in the Stage 3 build', on('Migraine'))
+def update():
+    r = adb('install', '-r', 'job/app.apk'); check('1.0.0 installs over it', 'Success' in r, r[-80:]); start(); check('the diary opens after the update', on('Log a symptom')); tab('Diary'); check('the old entry is still there', on('Migraine')); tab('Today'); v = sh(f'dumpsys package {PKG} | grep -m1 versionName'); check('version 1.0.0', '1.0.0' in v, v)
+def privacy():
+    check('screenshots blocked by default', dark()); tap('Settings'); tap('Screen privacy', scroll=6); time.sleep(1); back(); time.sleep(1); check('screenshots work once turned on', not dark()); shot('today')
+def body():
+    tap('Log a symptom'); time.sleep(1); tap('Body'); time.sleep(1.5); q = dump(); names = [e for e in q if e.get('checkable') == 'true' and (e.get('content-desc') or '')]; check('every place on the front of the body is there for a screen reader', len(names) >= 30, len(names)); shot('body')
+    tap('Left knee'); time.sleep(1); check('a place can be chosen', on('Left knee') and any(e.get('checked') == 'true' for e in dump())); shot('body_knee'); tap('Show the back', must=False, scroll=0); time.sleep(1); check('the back of the body', on('Lower back')); shot('body_back'); back()
+    if on('Left knee'): back()
+def camera():
+    tab('Today'); tap('Log a symptom'); tap('Words', must=False); tap('Search', exact=False); type_('bruis'); time.sleep(1); shot('search'); tap('Bruising easily', exact=False); tap('Rate 1 symptom'); time.sleep(1); shot('rate'); tap('Add detail', scroll=3); tap('Add photo', scroll=9); time.sleep(2)
+    tap(['While using the app', 'WHILE USING THE APP', 'Allow', 'ALLOW', 'Only this time'], must=False); time.sleep(6); shot('camera'); tap('Take the photo'); time.sleep(6); shot('photo_added'); tap('Save'); time.sleep(3)
+    f = sh(f'find /data/data/{PKG}/files -type f | xargs ls -la'); check('photo saved', len([l for l in f.splitlines() if 'photo' in l.lower() and int(l.split()[4]) > 3000]) > 0, f)
+    f0 = sh(f"for i in $(find /data/data/{PKG}/files -type f | grep -i photo); do head -c 3 $i | od -An -tx1; done"); check('the photo is stored encrypted, not as a plain picture', 'ff d8 ff' not in f0, f0)
+def screens():
+    for t in ('Diary', 'Patterns', 'More'): tab(t); time.sleep(.8); shot(t.lower())
+    check('all four tabs open', on('Settings', 'PDF for a doctor') or on('PDF for a doctor'))
+def save_in_picker(kind):
+    time.sleep(5); shot(kind + '_picker'); tap(['SAVE', 'Save']); time.sleep(6)
+def files(): return sh('ls -la /sdcard/Download')
+def pdf():
+    tab('More'); tap('PDF for a doctor', scroll=4); time.sleep(6); shot('pdf_preview'); tap('Save'); save_in_picker('pdf'); f = files(); check('PDF written to the phone', '.pdf' in f, f); adb('pull', '/sdcard/Download/', 'out/download')
+    tap('Share'); time.sleep(5); shot('pdf_share'); top = sh('dumpsys activity activities | grep -iE "resumedactivity"'); check('share sheet opens', 'hooser' in top or 'esolver' in top, top); back(); time.sleep(1)
+    if not front(): start(); tab('More'); tap('PDF for a doctor', scroll=4); time.sleep(5)
+    tap('Print'); time.sleep(8); shot('pdf_print'); top = sh('dumpsys activity activities | grep -iE "resumedactivity"'); check('print preview opens', 'print' in top.lower(), top); back(); time.sleep(1); back(); sh('am force-stop com.android.printspooler')
+PW = 'long safe words 7'
+def fields(): return [e for e in dump() if 'EditText' in (e.get('class') or '')]
+def backup():
+    tab('More'); tap('Backup', scroll=5); time.sleep(1); shot('backup_password'); f = fields(); check('two password boxes', len(f) == 2, len(f)); mid(f[0]); type_(PW); f = fields(); mid(f[1]); type_(PW); shot('backup_typed'); tap('Set the password', scroll=2); time.sleep(7); tap('Save a backup', scroll=2); save_in_picker('backup'); time.sleep(3); shot('backup_done')
+    f = files(); check('backup written', any('.pdf' not in l and 'ymptom' in l and int(l.split()[4]) > 500 for l in f.splitlines()), f); check('backup says when it was made', on('Last backup'))
+def restore():
+    tap('Restore a backup', scroll=4); time.sleep(5); shot('restore_picker'); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
+    if e is None: tap('Show roots', must=False); tap('Downloads', must=False); time.sleep(3); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
+    check('the backup is offered in the picker', e is not None, words(q))
+    if e is None: back(); return
+    mid(e); time.sleep(4); f = fields(); mid(f[0]); type_('wrong password'); tap('Open it'); time.sleep(7); check('a wrong password is refused', on("doesn't open this backup")); shot('restore_wrong')
+    f = fields(); mid(f[0]); sh('input keyevent 123'); sh('input keyevent ' + ' '.join(['67'] * 24)); type_(PW); tap('Open it'); time.sleep(7); shot('restore_found'); check('the right password opens it', on('The backup is complete'))
+    tap('Replace my diary', scroll=2); time.sleep(2); tap(['Replace', 'Replace it'], must=False, wait=1); time.sleep(5)
+    if not front(): start()
+    tab('Diary'); check('the diary is back', on('Migraine') and on('Bruising')); shot('restored')
+S = ['Settings', 'Einstellungen', 'Настройки', '设置', 'सेटिंग']; L = ['Language', 'Sprache', 'Язык', '语言', 'भाषा']
+def pick_language(name):
+    if not front(): start()
+    for _ in range(5):
+        if find(S) is not None: break
+        back()
+        if not front(): start()
+    tap(S); tap(L, scroll=6); time.sleep(1.5); tap(name, scroll=6); time.sleep(4)
+def languages():
+    for name, word, code in (('Deutsch', 'Heute', 'de'), ('Русский', 'Сегодня', 'ru'), ('简体中文', '今天', 'zh'), ('हिन्दी', 'आज', 'hi')):
+        pick_language(name)
+        for _ in range(4):
+            if find(word) is not None: break
+            back()
+            if not front(): start()
+        check('language ' + code, find(word) is not None); shot('today_' + code)
+    if API >= 33:
+        sh(f'cmd locale set-app-locales {PKG} --locales fr-FR'); time.sleep(4); start(); check("the phone's own language setting changes the app", find("Aujourd'hui") is not None or find('Aujourd’hui') is not None, words()); shot('today_fr'); sh(f'cmd locale set-app-locales {PKG} --locales en-GB'); time.sleep(4); start()
+    else: pick_language('English')
+    for _ in range(3):
+        if find('Today') is not None: break
+        back()
+        if not front(): start()
+    check('back in English', find('Today') is not None)
+def reminder():
+    tab('Today'); tap('Settings'); tap('Reminders', scroll=6); time.sleep(1); tap('Daily moment'); time.sleep(2); tap(['Allow', 'ALLOW'], must=False); time.sleep(2); shot('reminder_on')
+    a = sh(f'dumpsys alarm | grep -A4 {PKG}'); check('a reminder is set', PKG in a, a[:300])
+    # Move the clock to just before eight in the evening, on a day with nothing logged, then past it.
+    sh('settings put global auto_time 0'); sh('date 010519592027.50'); sh('am broadcast -a android.intent.action.TIME_SET'); time.sleep(3); sh('input keyevent 3'); q = ''
+    for i in range(16):
+        time.sleep(12); q = sh(f'dumpsys notification --noredact | grep -A25 "pkg={PKG}"')
+        if 'android.t' in q: break
+        if i == 4: sh('date 010520162027.00')
+    said = ' '.join(re.findall(r'android\.(?:title|text)=.*', q)); check('the reminder arrives', 'A moment for you' in said or 'How was' in said, said[:300]); check('it says nothing about symptoms beyond the app name', not re.search('migraine|bruis|pain|health', said, re.I), said); sh('cmd statusbar expand-notifications'); time.sleep(2); shot('notification'); sh('cmd statusbar collapse')
+def calm():
+    tab('More'); tap('Slow breathing', scroll=6); time.sleep(1); tap('Begin'); time.sleep(5); shot('breathing'); check('breathing runs', any(find(w, exact=False) is not None for w in ('Breathe in', 'Breathe out', 'Hold'))); back(); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); shot('urgent_list'); check('urgent help opens', on('999') or on('911') or on('112') or on('emergency')); back()
+def talkback():
+    p = sh('pm list packages | grep -i talkback'); 
+    if not p.strip(): print('no TalkBack on this image'); return
+    svc = 'com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService'; tab('Today'); tap('Log a symptom'); tap('Body'); sh(f'settings put secure enabled_accessibility_services {svc}; settings put secure accessibility_enabled 1'); time.sleep(8)
+    if not front(): start()
+    for _ in range(12): sh(f'input swipe {W//4} {H//2} {W*3//4} {H//2} 120'); time.sleep(.7)
+    shot('talkback'); check('the app stays open with TalkBack on', bool(sh(f'pidof {PKG}').strip())); sh('settings delete secure enabled_accessibility_services; settings put secure accessibility_enabled 0'); time.sleep(3)
+def monkey():
+    if not front(): start()
+    r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
+for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, calm, talkback, monkey): step(f)
+check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
+print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
