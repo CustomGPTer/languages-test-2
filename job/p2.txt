@@ -1,0 +1,237 @@
+pref garble_settings bool screenshots true
+pref garble_settings bool opening false
+start
+hook clipEmpty
+wait 700
+tap @get_started
+wait 700
+type 0 correct horse battery
+type 1 correct horse battery
+tapto @create_vault
+wait 6000
+hook fill
+wait 900
+shot b01_chats
+hook banner
+wait 500
+shot b02_banner
+tap @tap_to_open_it
+wait 900
+shot b03_card
+tap @close
+tap @tab_contacts
+wait 600
+pages b04_contacts
+top
+tap Sarah_Whitfield
+wait 700
+pages b05_person
+top
+tap @rename
+shot b06_rename
+tap @cancel
+tapto @re_pair
+shot b07_repair
+tap @cancel
+tapto @change_colour_and_emoji
+wait 500
+pages b08_look
+back
+hook sw0
+wait 500
+shot b09_history
+tap @cancel
+tapto @delete_contact
+shot b10_delete
+tap @cancel
+back
+wait 500
+tap @tab_contacts
+tapto @pair_a_contact
+wait 900
+pages b11_codes
+top
+tap @change_your_name
+shot b12_name
+type 0 Jon
+tap @save
+tap @now_scan_their_code
+wait 1800
+back
+wait 900
+shot b13_camera
+back
+wait 600
+tapto @join_a_group
+wait 1800
+back
+wait 900
+shot b14_join
+back
+wait 600
+tapto @new_group
+wait 700
+pages b15_newgroup
+type 0 Weekend
+tapto @create_group
+wait 900
+pages b16_groupcode
+back
+wait 600
+top
+tapto Family
+wait 900
+shot b17_groupchat
+tap Family
+wait 700
+pages b18_groupinfo
+tapto @leave_group
+shot b19_leave
+tap @cancel
+hook sw0
+shot b20_history
+tap @cancel
+back
+wait 500
+back
+wait 500
+tap @tab_encrypt
+wait 600
+type 0 Running 10 mins late, order me a drink
+tapto @options
+tap @timer_1_hour
+hook sw0
+tap @chip_words_example
+top
+pages b21_encrypt
+hook encryptFor
+wait 900
+shot b22_made
+pages b23_made
+tap @tab_decrypt
+wait 600
+hook clipRead
+tap @paste_and_decrypt
+wait 700
+pages b24_read
+hook clipOnce
+tap @tap_to_open_it
+shot b25_once
+tap @close
+hook clipTimer
+tap @tap_to_open_it
+shot b26_timer
+tap @close
+hook clipExpired
+tap @tap_to_open_it
+shot b27_expired
+tap @close
+hook clipGone
+tap @tap_to_open_it
+shot b28_gone
+tap @close
+hook clipSent
+tap @tap_to_open_it
+shot b29_sent
+tap @close
+hook clipSentOnce
+tap @tap_to_open_it
+shot b30_sentonce
+tap @close
+hook clipBlocked
+tap @tap_to_open_it
+shot b31_blocked
+tap @close
+hook clipNotForYou
+tap @tap_to_open_it
+shot b32_notforyou
+tap @close
+hook clipDamaged
+tap @tap_to_open_it
+shot b33_damaged
+tap @close
+hook clipNone
+tap @tap_to_open_it
+shot b34_none
+tap @close
+tap @chats
+wait 600
+tap Sarah_Whitfield
+wait 900
+shot b40_chat
+type 0 See you there
+tap @options_photos_and_files
+wait 400
+shot b41_options
+tap @close_options
+tap @encrypt
+wait 900
+shot b42_made
+tap @done
+hold Yes!_7pm_at_the_usual_place
+shot b43_message
+back
+tap @more
+shot b44_menu
+tap @clear_chat
+shot b45_clear
+tap @cancel
+back
+wait 600
+hook practice
+wait 600
+tap @practice_partner
+wait 800
+shot b46_practice
+type 0 Hello
+tap @encrypt
+wait 1200
+shot b47_replied
+tap @copy_their_reply
+wait 300
+tap @paste_their_reply
+wait 1000
+shot b48_reply
+back
+wait 600
+shot b49_chats
+hook sheetText
+wait 1300
+shot b50_sheet
+back
+wait 600
+hook sheetShare
+wait 1300
+tap @encrypt
+wait 900
+shot b51_sheetmade
+back
+wait 600
+hook sheetOpen
+wait 1300
+shot b52_sheetopen
+back
+wait 600
+hook sheetPlainFile
+wait 1800
+shot b53_file
+tap @encrypt_file
+wait 2500
+shot b54_fileready
+back
+wait 600
+hook sheetGarbleFile
+wait 2500
+shot b55_filein
+back
+wait 600
+hook sheetGarbleFileTimer
+wait 2500
+shot b56_filein
+back
+wait 600
+hook lock
+wait 700
+hook sheetText
+wait 1300
+shot b57_sheetlock

@@ -1,0 +1,18 @@
+en_ta en w800dp-h1280dp-xhdpi p1.txt
+en_la en w780dp-h360dp-land-xhdpi p1.txt
+en_fa en w360dp-h780dp-xhdpi p1.txt font=1.3
+en_tb en w800dp-h1280dp-xhdpi p2.txt
+en_lb en w780dp-h360dp-land-xhdpi p2.txt
+en_fb en w360dp-h780dp-xhdpi p2.txt font=1.3
+de_ta de w800dp-h1280dp-xhdpi p1.txt
+de_la de w780dp-h360dp-land-xhdpi p1.txt
+de_fa de w360dp-h780dp-xhdpi p1.txt font=1.3
+de_tb de w800dp-h1280dp-xhdpi p2.txt
+de_lb de w780dp-h360dp-land-xhdpi p2.txt
+de_fb de w360dp-h780dp-xhdpi p2.txt font=1.3
+hi_ta hi w800dp-h1280dp-xhdpi p1.txt
+hi_la hi w780dp-h360dp-land-xhdpi p1.txt
+hi_fa hi w360dp-h780dp-xhdpi p1.txt font=1.3
+hi_tb hi w800dp-h1280dp-xhdpi p2.txt
+hi_lb hi w780dp-h360dp-land-xhdpi p2.txt
+hi_fb hi w360dp-h780dp-xhdpi p2.txt font=1.3

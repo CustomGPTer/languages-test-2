@@ -1,0 +1,121 @@
+pref garble_settings bool screenshots true
+pref garble_settings bool opening false
+start
+hook clipEmpty
+wait 700
+pages a01_welcome
+tap @get_started
+wait 700
+shot a02_password
+type 0 monkey1999
+type 1 mon
+shot a03_weak
+type 0 correct horse battery
+type 1 correct horse battery
+pages a04_strong
+tap @create_vault
+wait 6000
+shot a05_chats
+tap @tab_encrypt
+wait 500
+pages a06_encrypt
+tap @tab_decrypt
+wait 500
+pages a07_decrypt
+tap @tab_contacts
+wait 500
+pages a08_contacts
+tap @tab_settings
+wait 500
+pages a09_settings
+top
+tapto @change_master_password
+shot a10_password
+tap @cancel
+tapto @auto_lock
+shot a11_autolock
+tap @close
+hook sw2
+shot a12_erase10
+tap @cancel
+tapto @decoy_pin
+shot a13_decoy
+type 0 1234
+type 1 1234
+tap @save
+wait 3000
+tapto @wipe_pin
+shot a14_wipe
+type 0 1234
+type 1 1234
+tap @save
+wait 3000
+shot a15_taken
+type 0 5678
+type 1 5678
+tap @save
+wait 3500
+shot a16_on
+tapto @decoy_pin
+shot a17_decoyoff
+tap @cancel
+tapto @wipe_pin
+shot a18_wipeoff
+tap @cancel
+tapto @create_encrypted_backup
+shot a19_backup
+tap @cancel
+tapto @language
+shot a20_language
+tap @close
+tapto @erase_everything
+type 0 wrongpass1
+tap @erase
+wait 3500
+shot a21_erase
+tap @cancel
+top
+tapto @change_master_password
+type 0 correct horse battery
+type 1 another long phrase
+type 2 another long phrase
+shot a22_change
+tap @change_button
+wait 7000
+shot a23_changed
+tap @ok
+tapto @lock_now
+wait 900
+shot a24_lock
+type 0 wrongpass1
+tap @unlock
+wait 3500
+shot a25_wrong
+type 0 wrongpass1
+tap @unlock
+wait 3500
+type 0 wrongpass1
+tap @unlock
+wait 3500
+type 0 wrongpass1
+tap @unlock
+wait 3500
+shot a26_wait
+hook quick
+wait 500
+shot a27_quick
+hook pairCheck
+wait 600
+pages a28_check
+hook pairCheckNoName
+wait 600
+shot a29_check
+hook pairMismatch
+wait 600
+shot a30_mismatch
+hook pairLook
+wait 600
+pages a31_look
+hook opening
+wait 900
+shot a32_opening
