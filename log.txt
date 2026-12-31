@@ -10,3 +10,4 @@
 20:38:11  PASS  ds4: connects and gets a controller
 20:38:12  PASS  a game sees a PlayStation controller  [1.0s]
 20:38:14  PASS  ds4: every quick press is seen  [400 of 400 seen, 0 let go late]
+20:38:15  PASS  ds4: nothing left held
