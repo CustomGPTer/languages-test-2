@@ -26,3 +26,4 @@
 19:37:43  settings kept: True
 19:37:52  PASS  Installs over a running copy  
 19:38:01  PASS  Removes itself  
+19:38:04  PASS  and nothing fails  0
