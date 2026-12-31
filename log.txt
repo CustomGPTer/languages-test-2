@@ -16,3 +16,4 @@
 19:40:00  PASS  Installs over a running copy  
 19:40:08  PASS  Removes itself  
 19:40:12  PASS  and nothing fails  0
+19:40:13  finished
