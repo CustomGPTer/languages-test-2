@@ -3,3 +3,4 @@
 19:35:17  ==== Old
 19:35:31  PASS  Old installs  1.0.3.0
 19:35:33  driver: 
+19:35:35  PASS  Old opens  
