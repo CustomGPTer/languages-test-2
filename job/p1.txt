@@ -1,0 +1,78 @@
+pref retag string templates [{"name":"My copyright","ops":[{"t":"field","k":"COPYRIGHT","v":"2024 Jane Doe"},{"t":"shift","v":95400},{"t":"rm","v":["LOCATION"]},{"t":"tag","k":"exif:EXIF:9209","v":"16"}]}]
+pref retag string presets [{"name":"Before selling","cats":["LOCATION","DATES","AUTHOR"]}]
+pref retag string places [{"name":"Home","lat":54.486,"lon":-0.615}]
+pref retag string profiles [{"id":"custom:1","brand":"My phones","name":"Old phone","make":"Nokia","model":"7.2","software":["10"],"fNumber":1.8,"focal":4.7,"focal35":26,"isoMin":50,"isoMax":3200}]
+start
+wait 700
+shot opening
+wait 2600
+shot home_noaccess
+sh appops set --uid uk.jj.retag MANAGE_EXTERNAL_STORAGE allow
+hook files
+wait 1800
+start
+wait 3000
+shot home
+tap Settings
+wait 700
+pages settings
+top
+tap Clear Undo and temporary copies
+shot clear
+tap Cancel
+tap Back
+wait 500
+tap Tools
+wait 500
+pages tools
+top
+tap Privacy scan
+wait 3500
+pages scan
+top
+tap Back
+wait 500
+tap Phone profiles
+wait 500
+shot profiles
+tap iPhone 11
+shot profview
+tap Make a copy to edit
+wait 400
+pages profedit
+tap Cancel
+tap Back
+wait 500
+tap Templates, presets and places
+wait 500
+shot saved
+tap Back
+wait 400
+tap Back
+wait 500
+tap Photo map
+wait 5000
+shot photomap
+tap Back
+wait 500
+tap File browser
+wait 1000
+shot files
+tap Sort
+shot sort
+back
+wait 300
+tapto Pictures
+wait 800
+tap Holiday
+wait 1200
+shot holiday
+hook share
+wait 3000
+shot notice
+tap OK
+wait 500
+shot incoming
+tap Save clean copies
+shot saveclean
+tap Cancel

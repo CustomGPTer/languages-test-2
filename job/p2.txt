@@ -1,0 +1,177 @@
+pref retag string templates [{"name":"My copyright","ops":[{"t":"field","k":"COPYRIGHT","v":"2024 Jane Doe"},{"t":"shift","v":95400},{"t":"rm","v":["LOCATION"]},{"t":"tag","k":"exif:EXIF:9209","v":"16"}]}]
+pref retag string presets [{"name":"Before selling","cats":["LOCATION","DATES","AUTHOR"]}]
+pref retag string places [{"name":"Home","lat":54.486,"lon":-0.615}]
+pref retag string profiles [{"id":"custom:1","brand":"My phones","name":"Old phone","make":"Nokia","model":"7.2","software":["10"],"fNumber":1.8,"focal":4.7,"focal35":26,"isoMin":50,"isoMax":3200}]
+start
+wait 3000
+sh appops set --uid uk.jj.retag MANAGE_EXTERNAL_STORAGE allow
+hook files
+wait 1800
+start
+wait 3000
+tap Photos
+wait 1500
+shot albums
+tap All photos
+wait 2500
+shot list
+hold Beach.jpg
+wait 300
+tap More
+shot listmenu
+tap Remove metadata…
+wait 400
+shot remove1
+tap Choose what to remove
+tap Location
+pages remove2
+tap Cancel
+tap More
+tap Rename from date taken
+shot rename
+tap Cancel
+tap More
+tap Export metadata…
+shot export
+tap Cancel
+tap More
+tap Share clean copies…
+wait 400
+tap Share
+wait 3500
+pages jobshare
+tap Close
+tap More
+tap Convert to JPEG
+wait 2000
+shot convert
+tap Done
+wait 1500
+hold Beach.jpg
+wait 300
+tap More
+tap Remove metadata…
+wait 400
+tap Remove
+wait 3500
+pages jobremove
+tap Done
+wait 1500
+tap Home
+wait 800
+shot home2
+tap Undo last save
+shot undoask
+tap Undo
+wait 2500
+shot undone
+tap Done
+wait 500
+tap Photos
+wait 1200
+tap Holiday
+wait 1500
+hold Harbour.jpg
+hold Bridge.jpg
+wait 300
+tap More
+tap Compare these two
+wait 1500
+shot compare
+tap Back
+wait 800
+tap Edit selected
+wait 2000
+shot multi
+tap Back
+wait 800
+tap Harbour.jpg
+tap Bridge.jpg
+wait 500
+tap Beach.jpg
+wait 2000
+pages editor
+top
+tap Captured time
+shot date
+tap Calendar
+shot datepick
+tap Cancel
+tap Clock
+shot timepick
+tap Cancel
+tap Cancel
+tap Geolocation
+wait 4000
+shot map
+tap Saved places
+shot places
+tap Close
+tap Back
+wait 500
+tapto Exposure time
+wait 300
+shot exptime
+tap Cancel
+tapto Metering mode
+wait 300
+shot metering
+tap Cancel
+tap See everything
+wait 1200
+pages meta
+top
+tap Taken on the east pier
+wait 300
+shot metatag
+back
+tap Export
+shot exportmenu
+back
+tap Search
+wait 300
+type 0 GPS
+wait 500
+shot metasearch
+back
+wait 800
+tap More
+shot editormenu
+tap Phone details…
+wait 400
+shot profile
+tap Surprise me (random phone)
+wait 700
+tap More
+tap Shift all dates…
+shot shift
+type 0 1
+type 1 2
+tap OK
+wait 600
+tap More
+tap Use a template…
+shot template
+tap My copyright
+wait 1500
+top
+shot editor2
+hook changes
+wait 400
+shot pending
+tap Close
+tap More
+tap Before and after
+wait 800
+shot diff
+back
+wait 400
+tap Save
+wait 400
+shot save
+tap Overwrite the original
+shot saveover
+tap Save
+wait 4000
+pages jobsave
+tap Done

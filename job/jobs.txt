@@ -1,0 +1,6 @@
+en_phoneA en w360dp-h780dp-xhdpi p1.txt
+en_phoneB en w360dp-h780dp-xhdpi p2.txt
+en_smallA en w320dp-h640dp-xhdpi p1.txt
+en_smallB en w320dp-h640dp-xhdpi p2.txt
+en_tabletC en w800dp-h1280dp-xhdpi p3.txt
+en_landC en w780dp-h360dp-land-xhdpi p3.txt
