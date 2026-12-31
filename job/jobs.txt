@@ -1,0 +1,74 @@
+ru_phr1 ru w780dp-h360dp-land-xhdpi p1.txt grant=RECORD_AUDIO
+ru_phr2 ru w780dp-h360dp-land-xhdpi p2.txt grant=RECORD_AUDIO
+en_ph1 en w780dp-h360dp-land-xhdpi p3.txt grant=RECORD_AUDIO
+en_ph2 en w780dp-h360dp-land-xhdpi p4.txt grant=RECORD_AUDIO
+en_ph3 en w780dp-h360dp-land-xhdpi p5.txt grant=RECORD_AUDIO
+en_ph4 en w780dp-h360dp-land-xhdpi p6.txt grant=RECORD_AUDIO
+en_ph5 en w780dp-h360dp-land-xhdpi p7.txt grant=RECORD_AUDIO
+zh_ph1 zh-CN w780dp-h360dp-land-xhdpi p8.txt grant=RECORD_AUDIO
+zh_ph2 zh-CN w780dp-h360dp-land-xhdpi p9.txt grant=RECORD_AUDIO
+zh_ph3 zh-CN w780dp-h360dp-land-xhdpi p10.txt grant=RECORD_AUDIO
+zh_ph4 zh-CN w780dp-h360dp-land-xhdpi p11.txt grant=RECORD_AUDIO
+zh_ph5 zh-CN w780dp-h360dp-land-xhdpi p12.txt grant=RECORD_AUDIO
+es_ph1 es w780dp-h360dp-land-xhdpi p13.txt grant=RECORD_AUDIO
+es_ph2 es w780dp-h360dp-land-xhdpi p14.txt grant=RECORD_AUDIO
+es_ph3 es w780dp-h360dp-land-xhdpi p15.txt grant=RECORD_AUDIO
+es_ph4 es w780dp-h360dp-land-xhdpi p16.txt grant=RECORD_AUDIO
+es_ph5 es w780dp-h360dp-land-xhdpi p17.txt grant=RECORD_AUDIO
+fr_ph1 fr w780dp-h360dp-land-xhdpi p18.txt grant=RECORD_AUDIO
+fr_ph2 fr w780dp-h360dp-land-xhdpi p19.txt grant=RECORD_AUDIO
+fr_ph3 fr w780dp-h360dp-land-xhdpi p20.txt grant=RECORD_AUDIO
+fr_ph4 fr w780dp-h360dp-land-xhdpi p21.txt grant=RECORD_AUDIO
+fr_ph5 fr w780dp-h360dp-land-xhdpi p22.txt grant=RECORD_AUDIO
+pt_ph1 pt-BR w780dp-h360dp-land-xhdpi p23.txt grant=RECORD_AUDIO
+pt_ph2 pt-BR w780dp-h360dp-land-xhdpi p24.txt grant=RECORD_AUDIO
+pt_ph3 pt-BR w780dp-h360dp-land-xhdpi p25.txt grant=RECORD_AUDIO
+pt_ph4 pt-BR w780dp-h360dp-land-xhdpi p26.txt grant=RECORD_AUDIO
+pt_ph5 pt-BR w780dp-h360dp-land-xhdpi p27.txt grant=RECORD_AUDIO
+hi_ph1 hi w780dp-h360dp-land-xhdpi p28.txt grant=RECORD_AUDIO
+hi_ph2 hi w780dp-h360dp-land-xhdpi p29.txt grant=RECORD_AUDIO
+hi_ph3 hi w780dp-h360dp-land-xhdpi p30.txt grant=RECORD_AUDIO
+hi_ph4 hi w780dp-h360dp-land-xhdpi p31.txt grant=RECORD_AUDIO
+hi_ph5 hi w780dp-h360dp-land-xhdpi p32.txt grant=RECORD_AUDIO
+id_ph1 id w780dp-h360dp-land-xhdpi p33.txt grant=RECORD_AUDIO
+id_ph2 id w780dp-h360dp-land-xhdpi p34.txt grant=RECORD_AUDIO
+id_ph3 id w780dp-h360dp-land-xhdpi p35.txt grant=RECORD_AUDIO
+id_ph4 id w780dp-h360dp-land-xhdpi p36.txt grant=RECORD_AUDIO
+id_ph5 id w780dp-h360dp-land-xhdpi p37.txt grant=RECORD_AUDIO
+tr_ph1 tr w780dp-h360dp-land-xhdpi p38.txt grant=RECORD_AUDIO
+tr_ph2 tr w780dp-h360dp-land-xhdpi p39.txt grant=RECORD_AUDIO
+tr_ph3 tr w780dp-h360dp-land-xhdpi p40.txt grant=RECORD_AUDIO
+tr_ph4 tr w780dp-h360dp-land-xhdpi p41.txt grant=RECORD_AUDIO
+tr_ph5 tr w780dp-h360dp-land-xhdpi p42.txt grant=RECORD_AUDIO
+it_ph1 it w780dp-h360dp-land-xhdpi p43.txt grant=RECORD_AUDIO
+it_ph2 it w780dp-h360dp-land-xhdpi p44.txt grant=RECORD_AUDIO
+it_ph3 it w780dp-h360dp-land-xhdpi p45.txt grant=RECORD_AUDIO
+it_ph4 it w780dp-h360dp-land-xhdpi p46.txt grant=RECORD_AUDIO
+it_ph5 it w780dp-h360dp-land-xhdpi p47.txt grant=RECORD_AUDIO
+de_sm1 de w640dp-h320dp-land-xhdpi p48.txt grant=RECORD_AUDIO
+de_sm2 de w640dp-h320dp-land-xhdpi p49.txt grant=RECORD_AUDIO
+de_sm3 de w640dp-h320dp-land-xhdpi p50.txt grant=RECORD_AUDIO
+ru_sm1 ru w640dp-h320dp-land-xhdpi p51.txt grant=RECORD_AUDIO
+ru_sm2 ru w640dp-h320dp-land-xhdpi p1.txt grant=RECORD_AUDIO
+ru_sm3 ru w640dp-h320dp-land-xhdpi p52.txt grant=RECORD_AUDIO
+hi_sm1 hi w640dp-h320dp-land-xhdpi p28.txt grant=RECORD_AUDIO
+hi_sm2 hi w640dp-h320dp-land-xhdpi p29.txt grant=RECORD_AUDIO
+hi_sm3 hi w640dp-h320dp-land-xhdpi p30.txt grant=RECORD_AUDIO
+tr_sm1 tr w640dp-h320dp-land-xhdpi p38.txt grant=RECORD_AUDIO
+tr_sm2 tr w640dp-h320dp-land-xhdpi p39.txt grant=RECORD_AUDIO
+tr_sm3 tr w640dp-h320dp-land-xhdpi p40.txt grant=RECORD_AUDIO
+fr_sm1 fr w640dp-h320dp-land-xhdpi p18.txt grant=RECORD_AUDIO
+fr_sm2 fr w640dp-h320dp-land-xhdpi p19.txt grant=RECORD_AUDIO
+fr_sm3 fr w640dp-h320dp-land-xhdpi p20.txt grant=RECORD_AUDIO
+de_tb1 de w1280dp-h800dp-land-xhdpi p49.txt grant=RECORD_AUDIO
+de_tb2 de w1280dp-h800dp-land-xhdpi p50.txt grant=RECORD_AUDIO
+de_tb3 de w1280dp-h800dp-land-xhdpi p53.txt grant=RECORD_AUDIO
+hi_tb1 hi w1280dp-h800dp-land-xhdpi p29.txt grant=RECORD_AUDIO
+hi_tb2 hi w1280dp-h800dp-land-xhdpi p30.txt grant=RECORD_AUDIO
+hi_tb3 hi w1280dp-h800dp-land-xhdpi p31.txt grant=RECORD_AUDIO
+de_fo1 de w780dp-h360dp-land-xhdpi p48.txt grant=RECORD_AUDIO font=1.3
+de_fo2 de w780dp-h360dp-land-xhdpi p49.txt grant=RECORD_AUDIO font=1.3
+de_fo3 de w780dp-h360dp-land-xhdpi p50.txt grant=RECORD_AUDIO font=1.3
+hi_fo1 hi w780dp-h360dp-land-xhdpi p28.txt grant=RECORD_AUDIO font=1.3
+hi_fo2 hi w780dp-h360dp-land-xhdpi p29.txt grant=RECORD_AUDIO font=1.3
+hi_fo3 hi w780dp-h360dp-land-xhdpi p30.txt grant=RECORD_AUDIO font=1.3

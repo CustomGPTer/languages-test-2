@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Kayıtlar
+wait 900
+shot 20rec
+tap Tuşları_gizle
+wait 400
+tap Kayıt_1
+wait 700
+shot 20recb
+tap Mikrofon_2
+wait 600
+shot 21edit
+tap İptal
+wait 400
+tap Piyano_1_kanalını_sil
+wait 500
+shot 22deleted
+tap Geri_al
+wait 400
+tap Tuşları_göster
+wait 300
+tap Kayıt_3
+wait 500
+tap Kayıt_kanalını_sil
+wait 500
+shot 23lasttrack
+tap Koru
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

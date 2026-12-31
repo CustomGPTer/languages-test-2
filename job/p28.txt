@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap रिकॉर्डिंग
+wait 900
+shot 20rec
+tap कुंजियाँ_छिपाएँ
+wait 400
+tap रिकॉर्डिंग_1
+wait 700
+shot 20recb
+tap माइक्रोफ़ोन_2
+wait 600
+shot 21edit
+tap रद्द_करें
+wait 400
+tap ट्रैक_पियानो_1_मिटाएँ
+wait 500
+shot 22deleted
+tap पहले_जैसा_करें
+wait 400
+tap कुंजियाँ_दिखाएँ
+wait 300
+tap रिकॉर्डिंग_3
+wait 500
+tap ट्रैक_टेक_मिटाएँ
+wait 500
+shot 23lasttrack
+tap रखें
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

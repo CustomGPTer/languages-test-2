@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Aufnahmen
+wait 900
+shot 20rec
+tap Tasten_aus
+wait 400
+tap Aufnahme_1
+wait 700
+shot 20recb
+tap Mikrofon_2
+wait 600
+shot 21edit
+tap Abbrechen
+wait 400
+tap Spur_Klavier_1_löschen
+wait 500
+shot 22deleted
+tap Rückgängig
+wait 400
+tap Tasten_an
+wait 300
+tap Aufnahme_3
+wait 500
+tap Spur_Take_löschen
+wait 500
+shot 23lasttrack
+tap Behalten
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700
