@@ -1,1 +1,2 @@
-Agenda|uk.jj.agenda|https://torusapps.com/dl/agenda/1.0.2/Agenda.apk|p
+TowerDefense|uk.jj.towerdefense|-|l
+PoolMasterPro|uk.jj.poolmasterpro|-|p
