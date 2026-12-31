@@ -1,0 +1,53 @@
+pref language string app_language @LANG@
+start
+hook open
+hook trouble
+start
+wait 2000
+hook rfix
+wait 600
+pages fix
+hook trouble2
+start
+wait 2000
+hook rfix
+wait 600
+pages fix2
+hook trouble3
+start
+wait 2000
+hook rfix
+wait 600
+pages fix3
+hook fill
+start
+wait 2400
+pages home
+hook rsettings
+wait 600
+pages settings
+hook rcapture
+wait 600
+pages capture
+hook rwords
+wait 600
+shot words
+hook call1
+wait 800
+pages call1
+tapto @delete_this_recording
+wait 700
+shot delete1
+back
+hook ricon
+wait 600
+pages icon
+hook rabout
+wait 600
+pages about
+hook note
+wait 500
+sh cmd statusbar expand-notifications
+wait 1500
+shot notice
+sh cmd statusbar collapse

@@ -1,0 +1,23 @@
+zh_4w360 zh-CN w360dp-h780dp-xhdpi p1.txt
+de_4w360 de w360dp-h780dp-xhdpi p1.txt
+es_4w360 es w360dp-h780dp-xhdpi p1.txt
+fr_4w360 fr w360dp-h780dp-xhdpi p1.txt
+it_4w360 it w360dp-h780dp-xhdpi p1.txt
+pt_4w360 pt-BR w360dp-h780dp-xhdpi p1.txt
+ru_4w360 ru w360dp-h780dp-xhdpi p1.txt
+tr_4w360 tr w360dp-h780dp-xhdpi p1.txt
+hi_4w360 hi w360dp-h780dp-xhdpi p1.txt
+id_4w360 id w360dp-h780dp-xhdpi p1.txt
+de_4w320 de w320dp-h640dp-xhdpi p1.txt
+fr_4w320 fr w320dp-h640dp-xhdpi p1.txt
+ru_4w320 ru w320dp-h640dp-xhdpi p1.txt
+tr_4w320 tr w320dp-h640dp-xhdpi p1.txt
+hi_4w320 hi w320dp-h640dp-xhdpi p1.txt
+de_4font de w360dp-h780dp-xhdpi p1.txt font=1.3
+hi_4font hi w360dp-h780dp-xhdpi p1.txt font=1.3
+en_1w360 en w360dp-h780dp-xhdpi p2.txt
+en_1w320 en w320dp-h640dp-xhdpi p2.txt
+en_2w360 en w360dp-h780dp-xhdpi p3.txt grant=RECORD_AUDIO,READ_PHONE_STATE,READ_CALL_LOG,READ_CONTACTS,POST_NOTIFICATIONS
+en_2w320 en w320dp-h640dp-xhdpi p3.txt grant=RECORD_AUDIO,READ_PHONE_STATE,READ_CALL_LOG,READ_CONTACTS,POST_NOTIFICATIONS
+en_3w360 en w360dp-h780dp-xhdpi p4.txt grant=RECORD_AUDIO,READ_PHONE_STATE,READ_CALL_LOG,READ_CONTACTS,POST_NOTIFICATIONS
+en_3w320 en w320dp-h640dp-xhdpi p4.txt grant=RECORD_AUDIO,READ_PHONE_STATE,READ_CALL_LOG,READ_CONTACTS,POST_NOTIFICATIONS

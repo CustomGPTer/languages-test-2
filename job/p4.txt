@@ -1,0 +1,75 @@
+pref language string app_language @LANG@
+sh settings put secure enabled_accessibility_services uk.jj.callguard/uk.jj.callguard.capture.GuardService
+start
+hook open
+hook full
+start
+wait 2400
+shot tab0
+hook t1
+wait 600
+pages tab1
+hook t2
+wait 600
+shot tab2
+hook t3
+wait 600
+shot tab3
+hook backed
+start
+wait 2400
+shot home_notes
+hook rbackup
+wait 600
+pages backup
+tapto @change_password
+wait 800
+type 0 abcdef
+type 1 abcxyz
+shot newpassword
+back
+wait 400
+back
+hook ricon
+wait 600
+pages icon
+hook rpin
+wait 600
+shot changepin
+hook rabout
+wait 600
+pages about
+hook rlicences
+wait 600
+shot licences
+hook fill
+hook pdf
+wait 700
+shot report
+back
+hook lock
+start
+wait 2400
+shot lock
+tap 9
+tap 9
+tap 9
+tap 9
+tap @forgotten_your_pin
+wait 700
+shot forgot
+back
+hook fill
+start
+wait 2000
+hook rsettings
+wait 600
+tapto @language
+wait 700
+pages language
+hook note
+wait 500
+sh cmd statusbar expand-notifications
+wait 1500
+shot notice
+sh cmd statusbar collapse
