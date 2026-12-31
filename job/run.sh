@@ -19,16 +19,16 @@ S=0; [ "$API" -lt 34 ] && S=-62
 level() { U tap 'Campaign'; sleep 3; U tap 'Lantern Vale'; sleep 3; U tap 'First Light'; sleep 3; }
 T logcat -c; T logcat -b crash -c
 echo "== a game started on 1.0.1 and carried on in the new one" >> $L
-timeout 400 adb install -r old.apk >> $L 2>&1; ver; start; sleep 16; full a1-old-home; level; U tap '^START$'; sleep 12; I 2010 174; B $((1130+S)) 422 0; B $((1232+S)) 562 1; I 2107 1015; sleep 9; full a2-old-battle; crash old
+timeout 400 adb install -r old.apk >> $L 2>&1; ver; start; sleep 16; full a1-old-home; level; U tap '^START$'; sleep 12; I 2010 174; B $((1130+S)) 422 0; B $((1232+S)) 562 3; I 2107 1015; sleep 9; full a2-old-battle; crash old
 T shell input keyevent 3; sleep 3; T shell am force-stop $P
 timeout 400 adb install -r new.apk >> $L 2>&1; ver; start; sleep 3; full b0-opening; sleep 14; full b1-home; U list; U tap '^Continue'; sleep 9; full b2-carried-on; crash upgrade; sleep 12; full b3-later; U list
 T uninstall $P >> $L
 echo "== a new game, by the lesson" >> $L
 timeout 400 adb install new.apk >> $L 2>&1; start; sleep 5; full c0-op5; sleep 2; full c0-op7; sleep 10; full c1-home; level; full c2-mission; U tap '^START$'; sleep 10; full c3-lesson; U list; crash battle
-B $((1130+S)) 422 0 c4; sleep 2; full c5-beside; B $((1232+S)) 562 1 c6; sleep 2; full c7-start; I 2107 1015; sleep 9; full c8-wave1; sleep 9; full c9-wave1b; crash wave1
+B $((1130+S)) 422 0 c4; sleep 2; full c5-beside; B $((1232+S)) 562 3 c6; sleep 2; full c7-start; I 2107 1015; sleep 9; full c8-wave1; sleep 9; full c9-wave1b; crash wave1
 # upgrade the first tower when it's asked for, then a Flare and a Barrier
-I $((1130+S)) 422; full d1-tower; U tap 'Upgrade|Stronger'; sleep 1; U gold 0 150 2340 940; sleep 2; full d2-upgraded; crash upgrade1
-for w in 2 3 4 5 6 7; do case $w in 2) B $((1418+S)) 392 0;; 3) B $((1468+S)) 544 2;; 4) B $((886+S)) 556 1;; 5) B $((1222+S)) 248 3;; 6) B $((1620+S)) 658 0;; esac; sleep 2; I 2107 1015; sleep 7; full e$w-wave; [ $w = 3 ] && { U list; }; sleep 9; full e$w-wave-b; crash wave$w; done
+I $((1130+S)) 422; full d1-tower; U gold 0 150 2340 940; sleep 1; U gold 0 150 2340 940; sleep 1; full d2-upgraded; crash upgrade1
+for w in 2 3 4 5 6 7; do case $w in 2) B $((1418+S)) 392 0;; 3) B $((1468+S)) 544 3;; 4) B $((886+S)) 556 0; B $((1620+S)) 658 0;; 5) I $((1232+S)) 562; U gold 0 150 2340 940; sleep 1; U gold 0 150 2340 940;; 6) B $((1000+S)) 640 0;; esac; sleep 2; I 2107 1015; sleep 7; full e$w-wave; [ $w = 3 ] && { U list; }; sleep 9; full e$w-wave-b; crash wave$w; done
 sleep 45; full f1-end; U list; crash end; sleep 5; full f2-end
 T shell am force-stop $P; start; sleep 16; full f3-home; crash cold
 echo "== losing on Hard, then the easier go" >> $L
