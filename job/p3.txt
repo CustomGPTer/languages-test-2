@@ -1,0 +1,108 @@
+sh appops set uk.jj.lightbox MANAGE_EXTERNAL_STORAGE allow
+start
+wait 3500
+tapto @open_my_photos
+hook media
+wait 2500
+tap @more_options
+tap @settings
+wait 500
+shot settings
+tap @language
+wait 400
+pages language
+back
+wait 400
+type 0 ph
+wait 400
+shot setsearch
+type 0 zzzz
+wait 400
+shot setnone
+tap @clear
+wait 400
+tap @look_and_viewing
+wait 400
+pages look
+tap @theme
+wait 400
+shot theme
+back
+tap @opening_screen
+wait 400
+shot startscreen
+back
+back
+wait 400
+tap @library
+wait 400
+pages library
+back
+wait 400
+tap @page_camera
+wait 400
+pages camera
+tapto @file_names
+wait 400
+shot filenames
+back
+tapto @move_shots
+wait 400
+shot moveshots
+back
+tapto @permissions
+wait 500
+pages perms
+back
+wait 400
+back
+wait 400
+tap @privacy
+wait 400
+pages privacy
+tapto @the_share_button
+wait 400
+shot sharebutton
+back
+back
+wait 400
+tap @app_lock
+wait 400
+pages lock
+tapto @ask_again
+wait 400
+shot askagain
+back
+back
+wait 400
+tap @about_and_updates
+wait 400
+pages about
+tapto @open_source_licences
+wait 400
+pages licences
+back
+back
+wait 400
+tap @library
+wait 400
+tapto @back_up_and_restore
+wait 500
+tapto @save_a_backup_now
+wait 1500
+shot backupsaved
+tap @done
+wait 500
+pages backup
+tap Lightbox-backup
+wait 900
+shot restoreask
+tap @cancel
+wait 400
+hook notes
+wait 500
+shot notes
+back
+hook found
+wait 500
+shot found

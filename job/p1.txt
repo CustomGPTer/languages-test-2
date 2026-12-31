@@ -1,0 +1,107 @@
+sh appops set uk.jj.lightbox MANAGE_EXTERNAL_STORAGE allow
+start
+wait 3500
+tapto @open_my_photos
+hook media
+wait 3500
+tap @more_options
+tap @clean_up
+wait 2500
+pages cleanup
+tap @exact_duplicates
+wait 800
+shot dupes
+back
+wait 500
+back
+wait 500
+hook pick1
+wait 500
+tap @delete
+wait 700
+tap @more_options
+tap @bin
+wait 700
+shot bin
+hook firstbin
+wait 500
+shot binitem
+back
+wait 400
+tap @more_options
+shot binmenu
+tap @empty_the_bin
+wait 400
+shot emptybin
+tap @cancel
+wait 300
+tap @more_options
+tap @put_everything_back
+wait 1500
+shot putback
+back
+wait 600
+tap @more_options
+tap @places
+wait 4000
+shot places
+start uk.jj.lightbox.ui.MainActivity open_photo=/storage/emulated/0/DCIM/Camera/PXL_real.jpg
+wait 2500
+shot viewer
+tap @more_options
+shot viewmenu
+back
+tap @act_details
+wait 1500
+pages details
+back
+wait 600
+tap @act_make_safe
+wait 500
+hook copies
+wait 300
+shot safeone
+tap @cancel
+wait 400
+tap @act_edit
+wait 1500
+shot edcrop
+tap @tool_adjust
+wait 400
+shot edadjust
+tap @tool_filters
+wait 900
+shot edfilters
+tap @tool_draw
+wait 400
+shot eddraw
+tap @tool_blur
+wait 400
+shot edblur
+tap @tool_text
+wait 400
+shot edtext
+tap @add_text_button
+wait 500
+shot edaddtext
+type 0 Hello
+tap @add
+wait 600
+shot edtext2
+tap @save
+wait 800
+pages edsave
+tap @cancel
+wait 400
+tap @close_the_editor
+wait 400
+shot edleave
+start uk.jj.lightbox.ui.MainActivity open_photo=/storage/emulated/0/DCIM/Camera/VID_0002.mp4
+wait 2500
+shot video
+tap @act_trim
+wait 1200
+shot trim
+start uk.jj.lightbox.ui.PickActivity android.intent.extra.ALLOW_MULTIPLE=true
+wait 1500
+shot pick
