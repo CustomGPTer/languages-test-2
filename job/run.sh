@@ -8,6 +8,7 @@ API=$(T shell getprop ro.build.version.sdk | tr -d '\r'); echo "api $API abis $(
 for k in window_animation_scale transition_animation_scale; do T shell settings put global $k 0; done
 T shell settings put secure immersive_mode_confirmations confirmed; T shell svc power stayon true; T shell input keyevent 82; T shell settings put system accelerometer_rotation 0; T shell wm size 1080x2340; T shell wm density 420
 shot() { T exec-out screencap -p > $OUT/shots/$1.png; }
+full() { mkdir -p $OUT/full; T exec-out screencap -p > $OUT/full/$1.png; cp $OUT/full/$1.png $OUT/shots/$1.png; }
 U() { python3 ui.py "$@" >> $OUT/$N-steps.txt 2>&1; }
 start() { T shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
 alive() { T shell pidof $P | tr -d '\r'; }
