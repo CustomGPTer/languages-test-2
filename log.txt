@@ -1,1 +1,2 @@
 19:35:12  12/31/2026 7:35:12 PM
+19:35:15  Microsoft Windows Server 2022 Datacenter
