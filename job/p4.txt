@@ -1,0 +1,177 @@
+start
+wait 1500
+hook s0
+shot setup0
+hook s1
+pages setup1
+hook s2
+pages setup2
+hook s3
+pages setup3
+hook s4
+pages setup4
+hook s5
+pages setup5
+hook seed
+start
+wait 2500
+hook home
+wait 700
+pages home_off
+hook on
+hook home
+wait 900
+shot home_on
+hook apps
+wait 1500
+shot apps
+hook filters
+wait 700
+pages filters
+hook trouble
+wait 700
+pages trouble
+hook missed
+wait 500
+pages missed
+hook health
+wait 500
+pages health
+hook activity
+wait 1200
+pages activity
+hook settings
+wait 500
+pages settings
+hook help
+wait 500
+pages help
+hook priv
+hook home
+wait 900
+pages phome
+hook apps
+wait 500
+shot papps
+hook activity
+wait 900
+shot pactivity
+hook settings
+wait 500
+pages psettings
+hook filters
+wait 500
+shot pfilters
+hook missed
+wait 500
+shot pmissed
+hook health
+wait 500
+shot phealth
+hook dPrivate
+wait 500
+shot d_private
+dismiss
+hook dSwitch
+wait 500
+shot d_switch
+dismiss
+hook local
+hook on
+hook home
+hook dPause
+wait 500
+shot d_pause
+dismiss
+hook dApprove
+wait 500
+shot d_approve
+dismiss
+hook dAllow
+wait 500
+shot d_allow
+dismiss
+hook dItem
+wait 500
+shot d_item
+dismiss
+hook bad
+hook home
+wait 900
+shot home_bad
+hook lost
+hook home
+wait 900
+shot home_lost
+hook on
+hook paused
+hook home
+wait 900
+shot home_paused
+hook local
+hook checking
+hook filters
+wait 600
+shot filters_checking
+hook settings
+wait 400
+hook dLanguage
+wait 500
+shot d_language
+dismiss
+hook dTheme
+wait 400
+shot d_theme
+dismiss
+hook dInterval
+wait 400
+shot d_interval
+dismiss
+hook dKeep
+wait 400
+shot d_keep
+dismiss
+hook dProfile
+wait 400
+shot d_profile
+dismiss
+hook dClear
+wait 400
+shot d_clear
+dismiss
+hook dExport
+wait 400
+shot d_export
+dismiss
+hook dRestore
+wait 400
+shot d_restore
+dismiss
+hook dPath
+wait 400
+shot d_path
+dismiss
+hook off
+hook dTests
+wait 9000
+shot d_tests
+dismiss
+hook dUpdate
+wait 5000
+shot d_update
+dismiss
+hook widgets
+wait 600
+pages widgets
+dismiss
+hook engine
+wait 500
+pages engine
+dismiss
+hook light
+hook home
+wait 900
+shot light_home
+hook settings
+wait 500
+shot light_settings

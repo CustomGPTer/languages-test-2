@@ -1,0 +1,39 @@
+start
+wait 1500
+hook s0
+shot setup0
+hook seed
+start
+wait 2500
+hook on
+hook apps
+wait 900
+shot apps
+hook trouble
+wait 500
+shot trouble
+hook missed
+wait 500
+shot missed
+hook health
+wait 500
+shot health
+hook activity
+wait 900
+pages activity
+hook priv
+hook home
+wait 900
+pages phome
+hook local
+hook settings
+wait 400
+shot settings
+hook widgets
+wait 600
+pages widgets
+dismiss
+hook engine
+wait 500
+shot engine
+dismiss
