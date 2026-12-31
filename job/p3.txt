@@ -1,0 +1,68 @@
+pref retag string templates [{"name":"My copyright","ops":[{"t":"field","k":"COPYRIGHT","v":"2024 Jane Doe"},{"t":"shift","v":95400},{"t":"rm","v":["LOCATION"]},{"t":"tag","k":"exif:EXIF:9209","v":"16"}]}]
+pref retag string presets [{"name":"Before selling","cats":["LOCATION","DATES","AUTHOR"]}]
+pref retag string places [{"name":"Home","lat":54.486,"lon":-0.615}]
+pref retag string profiles [{"id":"custom:1","brand":"My phones","name":"Old phone","make":"Nokia","model":"7.2","software":["10"],"fNumber":1.8,"focal":4.7,"focal35":26,"isoMin":50,"isoMax":3200}]
+start
+wait 3000
+sh appops set --uid uk.jj.retag MANAGE_EXTERNAL_STORAGE allow
+hook files
+wait 1800
+start
+wait 3000
+shot home
+tap @settings_button
+wait 700
+pages settings
+top
+tap @language
+shot language
+tap @cancel
+tap @back
+wait 500
+tap @tools
+wait 500
+shot tools
+tap @phone_profiles
+wait 500
+tap iPhone 11
+tap @make_a_copy_to_edit
+wait 400
+pages profedit
+tap @cancel
+tap @back
+wait 400
+tap @back
+wait 500
+tap @photos
+wait 1500
+tap Holiday
+wait 1800
+shot list
+hold Beach.jpg
+wait 300
+tap @more
+tap @remove_metadata
+wait 400
+shot remove1
+tap @cancel
+tap Beach.jpg
+wait 400
+tap Beach.jpg
+wait 2000
+shot editor
+tap @captured_time
+shot date
+tap @cancel
+tap @geolocation
+wait 4000
+shot map
+tap @back
+wait 500
+tap @more
+shot editormenu
+tap @shift_all_dates
+shot shift
+type 0 1
+tap @ok
+wait 700
+shot editor2
