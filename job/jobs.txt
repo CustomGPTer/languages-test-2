@@ -1,0 +1,2 @@
+en_phone en w360dp-h780dp-xhdpi p1.txt
+en_small en w320dp-h640dp-xhdpi p1.txt
