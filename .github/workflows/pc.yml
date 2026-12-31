@@ -7,13 +7,14 @@ permissions: {contents: write}
 jobs:
   pc:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix: {os: [windows-latest, windows-11-arm]}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
+        timeout-minutes: 14
         run: ./win/run.ps1
       - if: always()
         shell: bash
