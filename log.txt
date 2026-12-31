@@ -22,3 +22,4 @@
 12:39:00  PASS  ds4: nothing left held
 12:39:01  PASS  ds4: a late packet is ignored
 12:39:03  PASS  ds4: packet numbers starting over is fine
+12:39:05  15 passed, 0 failed
