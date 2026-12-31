@@ -92,12 +92,12 @@ adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(45); sh('input ke
 print('Android API', API, W, H)
 
 def old_build():
-    r = adb('install', '-r', 'job/old.apk'); check('Stage 3 build installs', 'Success' in r, r[-80:]); start()
+    r = adb('install', '-r', 'job/old.apk'); check('1.0.0 installs', 'Success' in r, r[-80:]); start()
     for w in ('Get started', 'Next', 'Next'): tap(w)
-    tap('Migraine and headaches', scroll=3); tap('Next'); tap('Next', must=False); tap('Open my diary'); check('Stage 3 build opens', on('Log a symptom'))
-    tap('Migraine', scroll=3); time.sleep(1); tap('Save', scroll=4); time.sleep(1); tab('Diary'); check('entry made in the Stage 3 build', on('Migraine'))
+    tap('Migraine and headaches', scroll=3); tap('Next'); tap('Next', must=False); tap('Open my diary'); check('1.0.0 opens', on('Log a symptom'))
+    tap('Migraine', scroll=3); time.sleep(1); tap('Save', scroll=4); time.sleep(1); tab('Diary'); check('entry made in 1.0.0', on('Migraine'))
 def update():
-    r = adb('install', '-r', 'job/app.apk'); check('1.0.0 installs over it', 'Success' in r, r[-80:]); start(); check('the diary opens after the update', on('Log a symptom')); tab('Diary'); check('the old entry is still there', on('Migraine')); tab('Today'); v = sh(f'dumpsys package {PKG} | grep -m1 versionName'); check('version 1.0.0', '1.0.0' in v, v)
+    r = adb('install', '-r', 'job/app.apk'); check('1.0.1 installs over it', 'Success' in r, r[-80:]); start(); check('the diary opens after the update', on('Log a symptom')); tab('Diary'); check('the old entry is still there', on('Migraine')); tab('Today'); v = sh(f'dumpsys package {PKG} | grep -m1 versionName'); check('version 1.0.0', '1.0.0' in v, v)
 def privacy():
     check('screenshots blocked by default', dark()); tap('Settings'); tap('Screen privacy', scroll=6); time.sleep(1); back(); time.sleep(1); check('screenshots work once turned on', not dark()); shot('today')
 def body():
@@ -125,15 +125,20 @@ def fields(): return [e for e in dump() if 'EditText' in (e.get('class') or '')]
 def backup():
     tab('More'); tap('Backup', scroll=5); time.sleep(1); shot('backup_password'); f = fields(); check('two password boxes', len(f) == 2, len(f)); mid(f[0]); type_(PW); f = fields(); mid(f[1]); type_(PW); shot('backup_typed'); tap('Set the password', scroll=2); time.sleep(7); tap('Save a backup', scroll=2); save_in_picker('backup'); time.sleep(3); shot('backup_done')
     f = files(); check('backup written', any('.pdf' not in l and 'ymptom' in l and int(l.split()[4]) > 500 for l in f.splitlines()), f); check('backup says when it was made', on('Last backup')); adb('pull', '/sdcard/Download/', 'out/download')
-def restore():
-    tap('Restore a backup', scroll=4); time.sleep(5); shot('restore_picker'); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
+def pick_backup(kill=False):
+    tap('Restore a backup', scroll=4); time.sleep(5); shot('restore_picker')
+    if kill: check('Android closes the app behind the backup picker', killed())
+    q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
     if e is None: tap('Show roots', must=False); tap('Downloads', must=False); time.sleep(3); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
     check('the backup is offered in the picker', e is not None, words(q))
-    if e is None: back(); return
+    if e is None: back(); return False
     mid(e); time.sleep(4)
     if not front(): b = box(e); sh(f'input swipe {(b[0] + b[2]) // 2} {b[1] - 170} {(b[0] + b[2]) // 2} {b[1] - 170} 110'); time.sleep(5)
     if not front(): sh('input keyevent 61; input keyevent 61; input keyevent 61; input keyevent 66'); time.sleep(4)
     shot('restore_after_pick'); print('after picking:', words()[:14], sh('dumpsys activity activities | grep -iE "resumedactivity"').strip()[:160])
+    return True
+def restore():
+    if not pick_backup(): return
     for _ in range(4):
         f = fields()
         if f: break
@@ -143,6 +148,25 @@ def restore():
     tap('Replace my diary', scroll=2); time.sleep(2); tap(['Replace', 'Replace it'], must=False, wait=1); time.sleep(5)
     if not front(): start()
     tab('Diary'); check('the diary is back', on('Migraine') and on('Bruising')); shot('restored')
+def killed():
+    """What Android does to an app out of sight when it's short of memory."""
+    for _ in range(12):
+        sh(f'am kill {PKG}'); time.sleep(2)
+        if not sh(f'pidof {PKG}').strip(): return True
+    return False
+def kept(ext): return [l for l in files().splitlines() if 'ymptom' in l and ('.pdf' in l) == (ext == 'pdf')]
+def thrown_away():
+    start(); tab('More'); tap('Backup', scroll=5); time.sleep(1); n = len(kept('backup')); tap('Save a backup'); time.sleep(5); check('Android closes the app behind the save picker', killed()); tap(['SAVE', 'Save']); time.sleep(12); shot('killed_backup')
+    l = kept('backup'); check('the backup is made all the same, not left empty', len(l) == n + 1 and all(int(x.split()[4]) > 500 for x in l), l)
+    start(); tab('More'); tap('PDF for a doctor', scroll=4); time.sleep(6); n = len(kept('pdf')); tap('Save'); time.sleep(5); check('Android closes the app behind the PDF picker', killed()); tap(['SAVE', 'Save']); time.sleep(4); shot('killed_pdf'); time.sleep(4)
+    l = kept('pdf'); check('no empty PDF is left', len(l) == n and all(int(x.split()[4]) > 500 for x in l), l)
+    start(); tab('More'); tap('Backup', scroll=5); time.sleep(1); pick_backup(kill=True); time.sleep(4); shot('killed_restore'); check('the backup that was picked is opened all the same', on('The backup') and len(fields()) == 1, words()[:12]); back()
+def bigger():
+    """Text size, display size and a keyboard can all change with an entry half filled in."""
+    start(); tab('Today'); tap('Log a symptom'); tap('Yours', must=False); time.sleep(1); tap('Migraine', scroll=3); tap('Rate 1 symptom'); time.sleep(1); tap('Still going', scroll=6); time.sleep(1); check('the entry is half filled in', on('It will stay on Today'))
+    d = re.findall(r'\d+', sh('wm density'))[-1]; sh('settings put system font_scale 1.3'); time.sleep(5); swipe(); swipe(); shot('bigger_text'); check('still there after the text size changes', on('It will stay on Today'), words()[:12]); sh('settings put system font_scale 1.0'); time.sleep(3)
+    sh(f'wm density {int(int(d) * 1.15)}'); time.sleep(5); swipe(); swipe(); check('still there after the display size changes', on('It will stay on Today'), words()[:12]); sh('wm density reset'); time.sleep(4)
+    back(); check('it asks before an entry is thrown away', on('Leave without saving?')); tap('Leave', must=False); time.sleep(1)
 S = ['Settings', 'Einstellungen', 'Настройки', '设置', 'सेटिंग']; L = ['Language', 'Sprache', 'Язык', '语言', 'भाषा']
 def pick_language(name):
     if not front(): start()
@@ -217,6 +241,6 @@ def monkey():
     if not front(): start()
     r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
 STEPS = open('job/steps.txt').read().split() if os.path.exists('job/steps.txt') else []
-for f in [globals()[x] for x in STEPS] or (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
+for f in [globals()[x] for x in STEPS] or (old_build, update, privacy, body, camera, screens, pdf, backup, restore, thrown_away, bigger, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
 check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
 print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
