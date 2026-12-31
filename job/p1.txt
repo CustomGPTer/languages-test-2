@@ -1,0 +1,107 @@
+start
+wait 3000
+shot home0
+wait 1500
+shot home00
+hook lib0
+wait 400
+shot lib0
+hook lib1
+shot queue0
+hook lib2
+shot dl0
+hook lib3
+shot bm0
+hook player
+wait 600
+shot player0
+hook noplayer
+hook newer
+hook fill
+wait 400
+hook home
+wait 2500
+shot home
+tapn 0 @more_options
+wait 400
+shot rowmenu
+back
+wait 300
+hook lib0
+wait 1500
+shot lib
+hook lib1
+wait 700
+shot queue
+hook lib2
+wait 900
+shot dl
+hook lib3
+wait 600
+shot bm
+tapn 0 @edit_note
+wait 600
+shot bmnote
+tap @cancel
+wait 500
+hook pod
+wait 1500
+shot pod
+tapn 0 @more_options
+wait 400
+shot podmenu
+back
+wait 300
+tap @hide_played
+wait 400
+tap @search_episodes
+wait 400
+type 0 zzz
+wait 500
+shot podfind
+tap @settings_for_this_podcast
+wait 500
+pages tune
+back
+wait 500
+hook pop
+hook ep
+wait 1500
+pages ep
+hook pop
+hook play
+hook player
+wait 1500
+shot player
+tap ×
+wait 500
+pages speed
+tap @done
+wait 400
+tap @player_sleep
+wait 400
+shot sleep
+tap @close
+wait 400
+hook sleeping
+wait 400
+tap The empty frame
+wait 400
+shot chapters
+tap @close
+wait 400
+tap @player_bookmark
+wait 600
+shot bookmark
+tap @cancel
+wait 500
+shot player2
+hook atend
+wait 500
+shot player3
+hook intro
+wait 500
+shot player4
+hook noplayer
+wait 300
+toast added_to_my_podcasts bookmark_saved_find_it_in_library downloading_waits_for_wi_fi cant_read_this_backup_no_changes couldnt_restore_this_backup_check_available couldnt_refresh_check_your_internet needs_the_nearby_devices_permission nothing_on_this_phone_can_open couldnt_save_the_backup backup_saved added_to_queue plays_next playing_from
