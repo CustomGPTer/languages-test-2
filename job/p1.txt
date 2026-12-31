@@ -1,0 +1,53 @@
+pref audio-split bool introSeen true
+start
+wait 3200
+hook seed
+finish
+start
+wait 3600
+pages home
+tap @tab_projects
+wait 900
+pages proj
+tap @manage_2
+shot manage
+item 2
+shot delete
+dismiss
+tap @batch_separation
+shot batch
+dismiss
+tap @sort_recent
+tap @search
+shot search
+dismiss
+tap @tab_mixer
+wait 900
+pages mixer
+tap @mix_presets
+shot presets
+dismiss
+tap @pan_equaliser
+shot eq
+dismiss
+tap @set_trim_loop_range
+shot trim
+dismiss
+tap @export_stems
+shot export
+dismiss
+tap @tab_settings
+wait 600
+pages settings
+tap @clear_temporary_previews_exports
+shot clear
+dismiss
+call languageDialog
+shot language
+dismiss
+tap @manage_separation_models
+wait 600
+pages models
+tap @remove
+shot remove
+dismiss

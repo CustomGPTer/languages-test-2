@@ -1,0 +1,25 @@
+start
+wait 3400
+shot intro
+dismiss
+shot empty
+tap @tab_projects
+wait 600
+shot noproj
+tap @tab_mixer
+wait 600
+shot nomixer
+hook seed2
+finish
+start
+wait 3600
+pages homeint
+hook processing
+wait 900
+pages homebusy
+hook cancelling
+wait 900
+tap @tab_projects
+wait 900
+shot projbusy
+hook free
