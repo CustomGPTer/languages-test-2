@@ -29,7 +29,7 @@ def lockon():
         sh('input keyevent 4'); time.sleep(2)
     ui.tap('Settings',True); time.sleep(3)
     if P=='uk.jj.seeder': ui.tap('App lock'); time.sleep(2); ui.tap('New PIN'); typ('7391'); ui.tap('Type it again'); typ('7391'); sh('input keyevent 111'); time.sleep(1); ui.tap('Turn on app lock'); time.sleep(8); see('lock-on',200)
-    else: ui.tap('Turn on the lock'); time.sleep(3); ui.tap('Turn on the lock',True); time.sleep(3); ui.tap('PIN',True); ui.tap('Choose a PIN'); typ('739164'); ui.tap('Type it again'); typ('739164'); sh('input keyevent 111'); time.sleep(1); ui.tap('Save',True); time.sleep(12); has(names(),'Not now') and ui.tap('Not now'); see('lock-on',200)
+    else: ui.tap('Turn on the lock'); time.sleep(3); ui.tap('Turn on the lock',True); time.sleep(3); ui.tap('PIN',True); ui.tap('Choose a PIN'); typ('739164'); ui.tap('Type it again'); typ('739164'); ui.shot('pin-'+P.split('.')[-1]); ui.tap('Save',True); time.sleep(12); has(names(),'Not now') and ui.tap('Not now'); see('lock-on',200)
 def rounds(v):
     typed('one.png'); log(v,'first file:',on('one.png')); typed('two.png'); log(v,'second file, page still open:',on('two.png'),names()[:5])
 def lockround(v):
