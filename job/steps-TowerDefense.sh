@@ -1,12 +1,13 @@
-full $N-a-home; U tap 'Campaign'; sleep 3; U tap '^1 .*Lantern Vale|Lantern Vale'; sleep 3; U tap '1 .*First Light|First Light'; sleep 3; U tap '^START$'; sleep 12
-T shell input tap 2010 174; sleep 2; full $N-b-battle; crash battle
+T shell settings put global sysui_demo_allowed 1; T shell am force-stop $P; start; sleep 5; full $N-a-op5; sleep 2; full $N-a-op7; sleep 9; full $N-a-home
+X=0; [ "$API" -ge 34 ] && X=125
+U tap 'Campaign'; sleep 3; full $N-b-worlds; U tap 'Lantern Vale'; sleep 3; full $N-b-levels; U tap 'First Light'; sleep 3; full $N-b-mission; U tap '^START$'; sleep 12; full $N-c-battle; T shell input tap 2010 174; sleep 2; crash battle
 I() { T shell input tap $1 $2; sleep 2; }
-# spot, then the first tower in the ring, then the gold Build button
-I 1069 421; full $N-c-ring; I 1069 190; shot $N-d-tower; U gold 0 150 2340 940; sleep 2; full $N-e-built1; crash build
-I 1167 559; I 1167 328; shot $N-d-tower2; U gold 0 150 2340 940; sleep 2; full $N-e-built2
-I 2107 1015; sleep 9; full $N-f-wave1; I 772 1015; sleep 12; full $N-f-wave1b; crash wave1
-for w in 2 3 4 5 6 7; do I 2107 1015; sleep 3; for s in "627 450" "824 556" "1355 393" "1404 546" "1560 658"; do set -- $s; I $1 $2; y=$(( $2<323?323:$2 )); I $1 $((y-231)); U gold 0 150 2340 940; T shell input tap 100 700; sleep 1; [ "$w" -gt 3 ] && break; done; shot $N-g-wave$w-a; sleep 9; full $N-g-wave$w; crash wave$w; done
-sleep 25; full $N-h-end; U list; crash end
-T shell input keyevent 4; sleep 3; shot $N-i-back; U list
-T shell am force-stop $P; start; sleep 14; shot $N-j-home
-for p in 'HOW TO PLAY' AWARDS STATS SETTINGS ABOUT; do U tap "^$p$"; sleep 3; shot "$N-k-$(echo $p | tr -dc A-Z)"; U list; crash "$(echo $p | tr -dc A-Z)"; T shell input keyevent 4; sleep 2; done
+# spot at (x,y) for a screen with the hole on the left; the top tower of the ring is 231 above its middle
+B() { x=$1; y=$2; I $x $y; m=$y; [ $m -lt 323 ] && m=323; [ $m -gt 626 ] && m=626; [ -n "$4" ] && full $N-$4-ring; case $3 in 0) I $x $((m-231));; 1) I $((x+200)) $((m-115));; 2) I $((x+200)) $((m+115));; 3) I $x $((m+231));; 4) I $((x-200)) $((m+115));; 5) I $((x-200)) $((m-115));; esac; [ -n "$4" ] && full $N-$4-tower; U gold 0 150 2340 940; sleep 1; }
+S=0; [ "$X" = 0 ] && S=-62
+B $((1130+S)) 422 0 d; full $N-d-built; crash build; B $((1232+S)) 562 1 e; full $N-e-built
+I 2107 1015; sleep 9; full $N-f-wave1; sleep 8; full $N-f-wave1b; crash wave1
+for w in 2 3 4 5 6 7; do case $w in 2) B $((1418+S)) 392 0;; 3) B $((1468+S)) 544 2;; 4) B $((886+S)) 556 1;; 5) B $((1222+S)) 248 3;; 6) B $((1620+S)) 658 0;; esac; sleep 2; I 2107 1015; sleep 7; full $N-g-wave$w; sleep 9; full $N-g-wave${w}b; crash wave$w; done
+sleep 40; full $N-h-end; U list; crash end
+T shell am force-stop $P; start; sleep 14; full $N-j-home
+for p in 'HOW TO PLAY' AWARDS SETTINGS ABOUT Daily Endless; do U tap "^$p$"; sleep 3; full "$N-k-$(echo $p | tr -dc A-Za-z)"; U list; T shell input keyevent 4; sleep 2; done; crash pages
