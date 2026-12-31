@@ -11,3 +11,4 @@
 20:38:12  PASS  a game sees a PlayStation controller  [1.0s]
 20:38:14  PASS  ds4: every quick press is seen  [400 of 400 seen, 0 let go late]
 20:38:15  PASS  ds4: nothing left held
+20:38:17  PASS  ds4: a late packet is ignored
