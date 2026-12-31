@@ -18,23 +18,22 @@ def first():
         time.sleep(2)
         if has(N,'Torrents') and has(N,'Publish'): break
     see('first-'+kit.P.split('.')[-1],260)
-for app in ('seeder','seederpro'):
-    kit.P=P='uk.jj.'+app; copy='Copy into app' if app=='seeder' else 'Private copy'
-    log('=====',app); log('install live',adb('install','-r','-g',app+'-old.apk')[-20:]); sh(f'dumpsys deviceidle whitelist +{P}'); first()
-    log('LIVE',sh(f'dumpsys package {P} | grep -m1 versionName'),'no type:',share('holiday.mp4')); go(8)
-    log('LIVE shared folder:',share('folder')); go(8)
-    sh(f'am force-stop {P}'); log('update over it',adb('install','-r',app+'-new.apk')[-20:]); go(10)
-    log('NEW',sh(f'dumpsys package {P} | grep -m1 versionName'),'no type:',share('holiday.mp4')); N=see(app+'-where',420); ui.shot(app+'-where')
-    ui.tap(copy); time.sleep(1.5); ui.tap('Continue'); time.sleep(4); see(app+'-details',200)
-    for k in range(6):
-        if 'Create torrent' in names(): break
-        ui.scroll()
-    ui.tap('Create torrent'); time.sleep(20); N=see(app+'-made',420); ui.shot(app+'-made'); log('MADE',app,has(N,'magnet:') or has(N,'holiday.mp4'))
-    log('copy matches:',sh(f"find /data/data/{P}/files/copies -type f | while read f; do sha1sum \"$f\" | cut -c1-40; done").split(),'original',sh('sha1sum /data/data/t.sender/cache/holiday.mp4')[:40])
-    log('NEW several:',share('a.bin,b.flac,c')); see(app+'-several',260)
-    log('NEW shared folder:',share('folder')); see(app+'-folder',260)
+def stop(): sh(f'am force-stop {kit.P}'); time.sleep(2)
+def make_(copy,n):
     ui.tap(copy); time.sleep(1.5); ui.tap('Continue'); time.sleep(4)
     for k in range(6):
         if 'Create torrent' in names(): break
         ui.scroll()
-    ui.tap('Create torrent'); time.sleep(10); see(app+'-folder-said',420); ui.shot(app+'-folder-said'); crash(app)
+    ui.tap('Create torrent'); time.sleep(14); N=see(n,520); ui.shot(n); return N
+for app in ('seeder','seederpro'):
+    kit.P=P='uk.jj.'+app; copy='Copy into app' if app=='seeder' else 'Private copy'
+    log('=====',app); log('install live',adb('install','-r','-g',app+'-old.apk')[-20:]); sh(f'dumpsys deviceidle whitelist +{P}'); first()
+    sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; mkdir -p /sdcard/Pictures; screencap -p /sdcard/Pictures/typed.png; content call --uri content://media --method scan_file --arg /storage/emulated/0/Pictures/typed.png'); time.sleep(4)
+    mid=re.search(r'_id=(\d+)',sh("content query --uri content://media/external/images/media --projection _id --where \"_display_name='typed.png'\"")); log('typed picture id',mid and mid[1])
+    def typed(): sh(f"am start -a android.intent.action.SEND -t image/png --grant-read-uri-permission --eu android.intent.extra.STREAM content://media/external/images/media/{mid[1]} -n {P}/{P}.ui.MainActivity"); time.sleep(6)
+    # a second share while the first is still open: is that new, or was it there before?
+    stop(); go(8); typed(); log('LIVE first typed share:',has(names(),'Where to keep the files')); typed(); log('LIVE second typed share, page still open:',has(names(),'Where to keep the files'),names()[:4])
+    stop(); log('update over it',adb('install','-r',app+'-new.apk')[-20:]); go(10)
+    log('NEW',sh(f'dumpsys package {P} | grep -m1 versionName'),'shared folder:',share('folder')); see(app+'-folder',200); make_(copy,app+'-folder-said')
+    stop(); log('NEW several:',share('a.bin,b.flac,c',9)); see(app+'-several',200); make_(copy,app+'-several-made')
+    stop(); go(8); typed(); log('NEW typed share:',has(names(),'Where to keep the files')); typed(); log('NEW second typed share, page still open:',has(names(),'Where to keep the files'),names()[:4]); crash(app)
