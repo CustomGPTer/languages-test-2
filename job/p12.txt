@@ -1,0 +1,8 @@
+sh settings put global animator_duration_scale 5
+pref loadwise string state {"theme":"light","splash":true}
+start
+wait 5600
+shot splash1
+wait 1200
+shot splash2
+sh settings put global animator_duration_scale 0
