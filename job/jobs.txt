@@ -1,0 +1,13 @@
+ru_e ru w360dp-h780dp-xhdpi p1.txt
+de_e de w360dp-h780dp-xhdpi p1.txt
+ru_se ru w320dp-h640dp-xhdpi p1.txt
+de_be de w360dp-h780dp-xhdpi p1.txt font=1.3
+es_be es w360dp-h780dp-xhdpi p1.txt font=1.3
+fr_be fr w360dp-h780dp-xhdpi p1.txt font=1.3
+it_be it w360dp-h780dp-xhdpi p1.txt font=1.3
+pt_be pt-BR w360dp-h780dp-xhdpi p1.txt font=1.3
+id_be id w360dp-h780dp-xhdpi p1.txt font=1.3
+tr_be tr w360dp-h780dp-xhdpi p1.txt font=1.3
+en_phonea en w360dp-h780dp-xhdpi p2.txt
+en_phoneb en w360dp-h780dp-xhdpi p3.txt
+en_smalla en w320dp-h640dp-xhdpi p2.txt
