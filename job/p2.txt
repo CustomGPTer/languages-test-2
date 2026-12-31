@@ -1,0 +1,39 @@
+pref snookermastertv_language string app_language @LANG@
+pref tv bool seen true
+start
+wait 16000
+hook phones
+wait 2000
+key 20
+key 23
+wait 4000
+shot n_career
+key 20
+shot n_career2
+key 20
+key 20
+key 20
+key 20
+wait 300
+shot o_career_kit
+key 4
+wait 1500
+key 20
+key 20
+key 23
+wait 3000
+shot p_practice
+key 20
+shot p_practice2
+key 20
+key 20
+shot p_practice4
+key 4
+wait 1500
+key 19
+key 23
+wait 4000
+shot q_knockout
+key 23
+wait 7000
+shot r_draw
