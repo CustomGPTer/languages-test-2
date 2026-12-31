@@ -1,0 +1,21 @@
+de_360c de w360dp-h780dp-xhdpi p1.txt
+fr_360c fr w360dp-h780dp-xhdpi p1.txt
+pt_360c pt-BR w360dp-h780dp-xhdpi p1.txt
+tr_360c tr w360dp-h780dp-xhdpi p1.txt
+id_360c id w360dp-h780dp-xhdpi p1.txt
+de_360a de w360dp-h780dp-xhdpi p2.txt
+tr_360a tr w360dp-h780dp-xhdpi p2.txt
+zh_360a zh-CN w360dp-h780dp-xhdpi p2.txt
+de_320b de w320dp-h640dp-xhdpi p3.txt
+ru_320a ru w320dp-h640dp-xhdpi p2.txt
+ru_320c ru w320dp-h640dp-xhdpi p1.txt
+hi_320b hi w320dp-h640dp-xhdpi p3.txt
+tr_320a tr w320dp-h640dp-xhdpi p2.txt
+tr_320c tr w320dp-h640dp-xhdpi p1.txt
+fr_320b fr w320dp-h640dp-xhdpi p3.txt
+de_biga de w360dp-h780dp-xhdpi p2.txt font=1.3
+hi_bigc hi w360dp-h780dp-xhdpi p1.txt font=1.3
+hi_landc hi w780dp-h360dp-land-xhdpi p1.txt
+en_360a en w360dp-h780dp-xhdpi p2.txt
+en_360c en w360dp-h780dp-xhdpi p1.txt
+en_320b en w320dp-h640dp-xhdpi p3.txt
