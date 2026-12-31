@@ -1,0 +1,18 @@
+start
+wait 5000
+hook pre
+wait 600
+shot 01home
+tap Belajar
+wait 800
+shot 03course
+tap Semua_lagu
+wait 500
+shot 10songs
+wait 200
+shot 10songsb
+back
+wait 700
+tap Tema
+wait 900
+pages 50themes

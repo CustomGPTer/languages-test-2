@@ -1,0 +1,45 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Práctica
+wait 900
+tap Acordes_y_escalas
+wait 700
+tap Ver_en_mis_teclas
+wait 1200
+shot 40play
+hook split
+wait 500
+shot 41split
+tap Sonido
+wait 600
+pages 42sound
+back
+wait 500
+tap Teclas
+wait 600
+pages 43keys
+hook layer
+wait 400
+top
+pages 44keysl
+hook duet
+wait 400
+top
+pages 45keysd
+back
+wait 500
+shot 46duet
+hook single
+wait 400
+tap Piano_de_cola
+wait 700
+pages 47sounds
+tap Cerrar
+wait 500
+hook loading
+wait 700
+shot 48loading
+hook ready
+wait 900

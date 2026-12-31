@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Rekaman
+wait 900
+shot 20rec
+tap Sembunyikan_tuts
+wait 400
+tap Rekaman_1
+wait 700
+shot 20recb
+tap Mikrofon_2
+wait 600
+shot 21edit
+tap Batal
+wait 400
+tap Hapus_trek_Piano_1
+wait 500
+shot 22deleted
+tap Urungkan
+wait 400
+tap Tampilkan_tuts
+wait 300
+tap Rekaman_3
+wait 500
+tap Hapus_trek_Take
+wait 500
+shot 23lasttrack
+tap Pertahankan
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

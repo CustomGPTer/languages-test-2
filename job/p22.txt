@@ -1,0 +1,36 @@
+start
+wait 5000
+hook pre
+wait 600
+tap Studio
+wait 900
+shot 20rec
+tap Nascondi_tasti
+wait 400
+tap Registrazione_1
+wait 700
+shot 20recb
+tap Microfono_2
+wait 600
+shot 21edit
+tap Annulla
+wait 400
+tap Elimina_la_traccia_Piano_1
+wait 500
+shot 22deleted
+tap Annulla
+wait 400
+tap Mostra_tasti
+wait 300
+tap Registrazione_3
+wait 500
+tap Elimina_la_traccia_Ripresa
+wait 500
+shot 23lasttrack
+tap Mantieni
+wait 400
+hook savefail
+wait 500
+shot 24message
+back
+wait 700

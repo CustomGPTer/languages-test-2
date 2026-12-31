@@ -1,0 +1,41 @@
+hi_r_prac hi w360dp-h780dp-xhdpi p1.txt grant=RECORD_AUDIO
+hi_r_rec hi w360dp-h780dp-xhdpi p2.txt grant=RECORD_AUDIO
+hi_r_play hi w360dp-h780dp-xhdpi p3.txt grant=RECORD_AUDIO
+hi_r_them hi w360dp-h780dp-xhdpi p4.txt grant=RECORD_AUDIO
+zh_r_prac zh-CN w360dp-h780dp-xhdpi p5.txt grant=RECORD_AUDIO
+zh_r_rec zh-CN w360dp-h780dp-xhdpi p6.txt grant=RECORD_AUDIO
+zh_r_play zh-CN w360dp-h780dp-xhdpi p7.txt grant=RECORD_AUDIO
+zh_r_them zh-CN w360dp-h780dp-xhdpi p8.txt grant=RECORD_AUDIO
+es_r_prac es w360dp-h780dp-xhdpi p9.txt grant=RECORD_AUDIO
+es_r_rec es w360dp-h780dp-xhdpi p10.txt grant=RECORD_AUDIO
+es_r_play es w360dp-h780dp-xhdpi p11.txt grant=RECORD_AUDIO
+es_r_them es w360dp-h780dp-xhdpi p12.txt grant=RECORD_AUDIO
+fr_r_prac fr w360dp-h780dp-xhdpi p13.txt grant=RECORD_AUDIO
+fr_r_rec fr w360dp-h780dp-xhdpi p14.txt grant=RECORD_AUDIO
+fr_r_play fr w360dp-h780dp-xhdpi p15.txt grant=RECORD_AUDIO
+fr_r_them fr w360dp-h780dp-xhdpi p16.txt grant=RECORD_AUDIO
+tr_r_prac tr w360dp-h780dp-xhdpi p17.txt grant=RECORD_AUDIO
+tr_r_rec tr w360dp-h780dp-xhdpi p18.txt grant=RECORD_AUDIO
+tr_r_play tr w360dp-h780dp-xhdpi p19.txt grant=RECORD_AUDIO
+tr_r_them tr w360dp-h780dp-xhdpi p20.txt grant=RECORD_AUDIO
+it_r_prac it w360dp-h780dp-xhdpi p21.txt grant=RECORD_AUDIO
+it_r_rec it w360dp-h780dp-xhdpi p22.txt grant=RECORD_AUDIO
+it_r_play it w360dp-h780dp-xhdpi p23.txt grant=RECORD_AUDIO
+it_r_them it w360dp-h780dp-xhdpi p24.txt grant=RECORD_AUDIO
+pt_r_prac pt-BR w360dp-h780dp-xhdpi p25.txt grant=RECORD_AUDIO
+pt_r_rec pt-BR w360dp-h780dp-xhdpi p26.txt grant=RECORD_AUDIO
+pt_r_play pt-BR w360dp-h780dp-xhdpi p27.txt grant=RECORD_AUDIO
+pt_r_them pt-BR w360dp-h780dp-xhdpi p28.txt grant=RECORD_AUDIO
+id_r_prac id w360dp-h780dp-xhdpi p29.txt grant=RECORD_AUDIO
+id_r_rec id w360dp-h780dp-xhdpi p30.txt grant=RECORD_AUDIO
+id_r_play id w360dp-h780dp-xhdpi p31.txt grant=RECORD_AUDIO
+id_r_them id w360dp-h780dp-xhdpi p32.txt grant=RECORD_AUDIO
+tr_r_tile tr w360dp-h780dp-xhdpi p33.txt grant=RECORD_AUDIO
+hi_r_tile hi w360dp-h780dp-xhdpi p34.txt grant=RECORD_AUDIO
+zh_r_tile zh-CN w360dp-h780dp-xhdpi p35.txt grant=RECORD_AUDIO
+ru_r_prac ru w360dp-h780dp-xhdpi p36.txt grant=RECORD_AUDIO
+ru_r_them ru w360dp-h780dp-xhdpi p37.txt grant=RECORD_AUDIO
+de_f_prac de w360dp-h780dp-xhdpi p38.txt grant=RECORD_AUDIO font=1.3
+de_f_play de w360dp-h780dp-xhdpi p39.txt grant=RECORD_AUDIO font=1.3
+hi_f_prac hi w360dp-h780dp-xhdpi p1.txt grant=RECORD_AUDIO font=1.3
+hi_f_play hi w360dp-h780dp-xhdpi p3.txt grant=RECORD_AUDIO font=1.3

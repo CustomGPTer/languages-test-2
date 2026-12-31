@@ -1,0 +1,18 @@
+start
+wait 5000
+hook pre
+wait 600
+tap 曲目
+wait 800
+tap 热十字面包
+wait 700
+hook fast
+tap 钢琴块
+wait 1300
+shot 60tiles
+hook lap
+wait 200
+shot 61lap
+hook over
+wait 800
+shot 62over
