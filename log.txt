@@ -12,3 +12,4 @@
 20:38:14  PASS  ds4: every quick press is seen  [400 of 400 seen, 0 let go late]
 20:38:15  PASS  ds4: nothing left held
 20:38:17  PASS  ds4: a late packet is ignored
+20:38:18  PASS  ds4: packet numbers starting over is fine
