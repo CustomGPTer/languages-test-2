@@ -1,0 +1,65 @@
+sh settings put secure enabled_accessibility_services uk.jj.callguard/uk.jj.callguard.capture.GuardService
+start
+hook open
+sh settings put secure enabled_accessibility_services uk.jj.callguard/uk.jj.callguard.capture.GuardService
+hook fill
+start
+wait 2400
+pages home
+hook rhelp
+wait 600
+pages help
+hook rsigns
+wait 600
+shot signs
+hook rrights
+wait 600
+shot rights
+hook rsettings
+wait 600
+pages settings
+hook rcapture
+wait 600
+pages capture
+hook rtrusted
+wait 600
+pages trusted
+tapto Add someone
+wait 700
+shot addperson
+back
+hook rwords
+wait 600
+shot words
+hook call1
+wait 800
+pages call1
+tapto Make evidence pack
+wait 2500
+shot packready
+back
+wait 400
+tapto Ask someone I trust to ring me
+wait 700
+shot askcall
+back
+wait 400
+tapto Check it now
+wait 1500
+shot checked
+tapto Delete this recording
+wait 700
+shot delete1
+tap Delete anyway
+wait 700
+shot delete2
+back
+hook call2
+wait 800
+shot call2
+hook call4
+wait 800
+pages call4
+hook call5
+wait 800
+pages call5
