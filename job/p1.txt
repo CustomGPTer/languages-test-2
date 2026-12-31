@@ -1,0 +1,104 @@
+start
+wait 3000
+shot home0
+hook lib0
+wait 400
+shot lib0
+hook lib1
+shot queue0
+hook lib2
+shot dl0
+hook lib3
+shot bm0
+hook player
+wait 600
+shot player0
+hook noplayer
+hook newer
+hook fill
+wait 400
+hook home
+wait 2500
+shot home
+tapn 0 More
+wait 400
+shot rowmenu
+back
+wait 300
+hook lib0
+wait 1500
+shot lib
+hook lib1
+wait 700
+shot queue
+hook lib2
+wait 900
+shot dl
+hook lib3
+wait 600
+shot bm
+tapn 0 Edit note
+wait 600
+shot bmnote
+tap Cancel
+wait 500
+hook pod
+wait 1500
+shot pod
+tapn 0 More
+wait 400
+shot podmenu
+back
+wait 300
+tap Hide played
+wait 400
+tap Search episodes
+wait 400
+type 0 zzz
+wait 500
+shot podfind
+tap Settings for this podcast
+wait 500
+pages tune
+back
+wait 500
+hook pop
+hook ep
+wait 1500
+pages ep
+hook pop
+hook play
+hook player
+wait 1500
+shot player
+tap ×
+wait 500
+pages speed
+tap Done
+wait 400
+tap Sleep
+wait 400
+shot sleep
+tap Close
+wait 400
+hook sleeping
+wait 400
+tap The empty frame
+wait 400
+shot chapters
+tap Close
+wait 400
+tap Bookmark
+wait 600
+shot bookmark
+tap Cancel
+wait 500
+shot player2
+hook atend
+wait 500
+shot player3
+hook intro
+wait 500
+shot player4
+hook noplayer
+wait 300

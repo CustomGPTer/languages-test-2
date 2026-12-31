@@ -1,0 +1,2 @@
+en_land1 en w780dp-h360dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_big1 en w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS font=1.3
