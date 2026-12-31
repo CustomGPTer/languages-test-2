@@ -1,0 +1,34 @@
+name: check
+on:
+  push:
+    branches: [chat-onepad]
+permissions: {contents: write}
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: {api: ["29", "36"]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: pip install -q pillow; bash job/boot.sh ${{ matrix.api }} google_apis && bash job/run.sh
+      - if: always()
+        run: |
+          mkdir -p out; tar czf res.tgz -C out .; mkdir /tmp/r; cd /tmp/r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
+          split -b 45M $GITHUB_WORKSPACE/res.tgz res.tgz.part-; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-${{ matrix.api }}
+  pc:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: "10.0.x"}
+      - shell: pwsh
+        run: ./win/run.ps1
+      - if: always()
+        shell: bash
+        run: |
+          mkdir -p out; tar czf res.tgz -C out .; mkdir r; cd r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
+          cp ../res.tgz res.tgz.part-aa; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-pc
