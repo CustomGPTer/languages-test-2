@@ -1,0 +1,203 @@
+start
+wait 4500
+shot explore_1
+tap Articles near me
+wait 800
+shot nearby_ask
+tap Back
+wait 600
+tap Search
+wait 800
+shot search_empty
+type 0 quantum
+wait 3000
+shot search_results
+type 0 zzqqzzqq
+wait 2500
+shot search_none
+tap Clear
+wait 400
+tap Saved
+wait 700
+shot saved_empty
+tap History
+wait 700
+shot history_empty
+tap Settings
+wait 700
+pages settings
+tapto Wikipedia language
+wait 900
+shot wikilang
+act Dismiss
+wait 700
+top
+top
+hook fill
+wait 400
+hook earth
+wait 6000
+shot article
+tap Save for offline
+wait 7000
+shot saved_sheet
+act Dismiss
+wait 700
+tap More
+wait 600
+shot article_menu
+tap Read in another language
+wait 3500
+shot otherlang
+act Dismiss
+wait 700
+tap Reading settings
+wait 800
+act Expand
+wait 700
+shot reading
+act Dismiss
+wait 700
+tap Contents
+wait 900
+shot contents
+act Dismiss
+wait 700
+js WikiMe.ref('{"label":"12","text":"Petsko, Gregory A. (2011). The blue marble.","links":[{"t":"The blue marble","u":"https://www.example.org/a","a":""},{"t":"","u":"","a":"Genome_Biology"}]}')
+wait 900
+shot source
+act Dismiss
+wait 700
+js WikiMe.external('https://www.example.org/a','x')
+wait 700
+shot leave
+tap Stay here
+wait 500
+js WikiMe.preview('Moon')
+wait 3500
+act Expand
+wait 700
+shot preview
+tap Close
+wait 700
+js WikiMe.highlight('h1')
+wait 900
+act Expand
+wait 700
+shot highlight
+act Dismiss
+wait 700
+tap More
+wait 500
+tap Share
+wait 900
+act Expand
+wait 700
+shot share
+act Dismiss
+wait 700
+tap More
+wait 500
+tap Find in article
+wait 700
+type 0 zzqq
+wait 800
+shot find_none
+tap Close find
+wait 500
+hook speak
+wait 600
+shot reading_aloud
+hook hush
+wait 300
+back
+wait 800
+tap Saved
+wait 800
+shot saved_full
+hook notes
+wait 800
+shot highlights
+tap Back
+wait 600
+tap History
+wait 700
+shot history_full
+tap Clear
+wait 600
+shot dlg_history
+tap Cancel
+wait 500
+tap Private reading
+wait 700
+shot history_private
+tap Private reading is on
+wait 600
+tap Search
+wait 600
+shot search_recent
+hook widgetsEmpty
+wait 500
+shot widgets_empty
+hook unbox
+hook widgets
+wait 500
+shot widgets
+hook unbox
+hook offline
+hook missing2
+wait 1500
+shot article_offline
+back
+wait 600
+hook online
+hook missing
+wait 3500
+shot no_article
+back
+wait 600
+tap Settings
+wait 700
+top
+hook torOn
+wait 600
+hook torClock
+wait 400
+pages settor
+hook torWait
+top
+tap Explore
+wait 900
+shot explore_tor
+hook torOff
+wait 600
+tap Settings
+wait 700
+top
+tapto PIN
+wait 700
+shot pinset
+type 0 4821
+type 1 4821
+wait 300
+tap Set PIN
+wait 4000
+top
+pages setlock
+sh input keyevent 3
+wait 1500
+start
+wait 2500
+shot lock
+tap 1
+tap 1
+tap 1
+tap 1
+wait 300
+tap Unlock
+wait 3000
+shot lock_wrong
+tap Forgot PIN
+wait 700
+shot dlg_forgot
+tap Cancel
