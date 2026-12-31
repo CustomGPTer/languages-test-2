@@ -1,0 +1,1 @@
+en_e en w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS

@@ -1,0 +1,83 @@
+start
+wait 3500
+shot empty
+tap Add_your_first_alarm
+wait 900
+pages ed_new
+tapto Backup_tone
+wait 600
+shot tones
+tap Cancel
+wait 300
+tapto Label_(optional)
+top
+tapto Choose_a_station
+wait 3500
+shot pick
+type 0 Classic FM
+wait 1800
+shot search
+tapn 1 Classic_FM
+wait 1500
+pages ed_station
+tapto Shift_rota
+wait 400
+shot shift
+tapto Days_of_the_week
+tapto Save_alarm
+wait 1200
+pages alarms
+tapn 0 More
+wait 500
+shot menu
+back
+wait 400
+tap Stations
+wait 1500
+tap UK
+wait 1500
+shot st_uk
+tap Genres
+wait 1200
+shot st_genres
+tap Countries
+wait 1200
+shot st_countries
+tap Stats
+wait 600
+shot stats
+tap Settings
+wait 600
+tapto Wake-up_puzzles
+tapto UK_bank_holidays
+wait 400
+top
+pages settings
+tapto See_the_dates
+wait 600
+shot holidays
+back
+wait 500
+tapto How_Radio_Alarm_works
+wait 600
+pages help
+back
+wait 500
+tapto About
+wait 600
+shot about
+back
+wait 500
+top
+tap Alarm_health
+wait 600
+pages health
+back
+wait 500
+top
+tap Light
+wait 500
+shot settings_light
+tap Alarms
+wait 500
+shot alarms_light
