@@ -1,0 +1,55 @@
+sh appops set com.jonjackson.ishred MANAGE_EXTERNAL_STORAGE allow
+start
+hook fresh
+hook files
+start
+wait 500
+shot welcome
+call opening
+hook prep
+start
+wait 400
+pages home
+hook browse
+wait 900
+pages browser
+call browserOptions
+shot browseoptions
+dismiss
+hook select
+wait 400
+pages erase
+call prepare
+wait 1200
+pages review
+dismiss
+call go tools
+wait 300
+pages tools
+hook history
+wait 500
+pages reports
+hook guard
+pages protected
+hook presets
+wait 500
+pages presets
+hook running
+wait 500
+pages running
+hook stopask
+shot stopask
+dismiss
+hook finished
+wait 500
+pages finished
+hook detail
+wait 700
+pages report
+dismiss
+call go settings
+wait 300
+pages settings
+call go help
+wait 300
+pages help

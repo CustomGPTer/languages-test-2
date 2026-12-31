@@ -1,0 +1,70 @@
+sh appops set com.jonjackson.ishred MANAGE_EXTERNAL_STORAGE allow
+start
+hook prep
+hook files
+start
+wait 300
+call methodMenu false
+shot methods
+item 8
+wait 300
+shot custom
+pos neg
+call methodMenu false
+item 9
+wait 300
+shot sequence
+pos neg
+call mediaMenu
+shot media
+dismiss
+call messaging
+shot messaging
+dismiss
+call volumes
+shot volumes
+dismiss
+call freeSpaceMenu
+shot freemenu
+item 0
+wait 300
+pages freebefore
+pos
+wait 400
+pages freereview
+dismiss
+call clearClipboard
+shot clipboard
+dismiss
+hook browseall
+wait 800
+call analysisMenu true
+shot dupask
+pos
+wait 1500
+shot dupes
+dismiss
+call analysisMenu false
+shot largeask
+pos
+wait 1200
+shot nolarge
+dismiss
+hook select
+hook readonly
+wait 400
+shot readonly
+dismiss
+call setupLock
+shot locksetup
+dismiss
+hook lock
+wait 300
+pages locksettings
+hook locked
+wait 300
+shot locked
+start
+hook interrupted
+wait 300
+shot interrupted

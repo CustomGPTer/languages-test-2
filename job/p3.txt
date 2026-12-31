@@ -1,0 +1,29 @@
+sh appops set com.jonjackson.ishred MANAGE_EXTERNAL_STORAGE allow
+sh content insert --uri content://com.android.contacts/raw_contacts --bind aggregation_mode:i:3
+sh content insert --uri content://com.android.contacts/raw_contacts --bind aggregation_mode:i:3
+sh content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:1 --bind mimetype:s:vnd.android.cursor.item/name --bind data1:s:Sam
+start
+hook prep
+start
+wait 300
+call contacts
+wait 800
+shot contacts
+item 0
+pos
+wait 300
+pages contactdelete
+dismiss
+hook interrupted
+wait 300
+shot interrupted
+dismiss
+hook files
+hook reallyErase
+wait 3500
+hook gone
+pages reallydone
+hook detail
+wait 600
+pages realreport
+dismiss
