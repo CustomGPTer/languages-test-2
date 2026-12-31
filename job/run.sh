@@ -8,7 +8,7 @@ adb shell settings put secure show_ime_with_hard_keyboard 0; adb shell settings 
 adb shell settings put global hide_error_dialogs 1; adb shell settings put global hidden_api_policy 1; adb shell svc power stayon true; adb shell input keyevent 82
 [ -f app.apk ] || cat app.apk.part-* > app.apk
 [ -f old.apk ] || { ls old.apk.part-* >/dev/null 2>&1 && cat old.apk.part-* > old.apk; }
-for f in plan*.txt; do adb push $f /data/local/tmp/$f >/dev/null; done
+for f in plan*.txt; do true >/dev/null; done
 [ -d push ] && adb push push/. ${PUSHTO:-/sdcard/Download/} >/dev/null
 walk() { # tag plan shots
   timeout ${LIMIT:-400} adb shell am instrument -r -w -e tag "$1" -e plan "/data/local/tmp/$2" -e shots "$3" -e scale "${SCALE:-0.5}" $4 ${WPKG:-uk.jj.walk}/uk.jj.walk.Walker > run.txt 2>&1
