@@ -1,0 +1,2 @@
+de_phoneA de w360dp-h780dp-xhdpi p1.txt
+ru_phoneA ru w360dp-h780dp-xhdpi p1.txt
