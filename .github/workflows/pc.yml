@@ -12,10 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-latest, kind: gyro, name: gyro-server}
-          - {os: windows-11-arm, kind: gyro, name: gyro-win11}
-          - {os: windows-latest, kind: onepad, name: onepad-server}
-          - {os: windows-11-arm, kind: onepad, name: onepad-win11}
+          - {os: windows-11-arm, kind: type, name: type-win11}
+          - {os: windows-11-arm, kind: type, name: type-win11b}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
