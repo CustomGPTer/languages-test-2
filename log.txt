@@ -18,3 +18,4 @@
 20:38:25  PASS  New had no failures  
 20:38:27  starts with Windows: "C:\Program Files\GyroPad Desk\GyroPadDesk.exe" --tray
 20:38:28  settings kept: True
+20:38:43  PASS  Installs over a running copy  
