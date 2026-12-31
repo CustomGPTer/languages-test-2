@@ -9,8 +9,8 @@ function Front { $sh=New-Object -ComObject WScript.Shell; for($i=0;$i -lt 40;$i+
 function Read-It { $e=[System.Windows.Automation.AutomationElement]::FocusedElement; $v=''; try { $v=$e.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern).DocumentRange.GetText(600) } catch { try { $v=$e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value } catch {} }; return (($v -replace "`r`n|`r|`n",'|').Trim()) }
 Say (Get-CimInstance Win32_OperatingSystem).Caption
 $score=@{}
-for($turn=1;$turn -le 4;$turn++) { foreach($caps in $true,$false) {
-  Caps $false; Start-Process notepad; $ok=Front; [System.Windows.Forms.SendKeys]::SendWait('^a{DEL}'); Start-Sleep 1; Caps $caps
+for($turn=1;$turn -le 6;$turn++) { foreach($caps in $true,$false) {
+  Caps $false; Start-Process notepad; $ok=Front; [System.Windows.Forms.SendKeys]::SendWait('^a{DEL}'); Start-Sleep 5; Caps $caps
   $said=& "$PWD\win\phone\TypeTest.exe" note 2>&1; $t=[Diagnostics.Stopwatch]::StartNew(); $v=''; $at=-1; while($t.ElapsedMilliseconds -lt 6000){ $n=Read-It; if($n -ne $v){ $v=$n; $at=$t.ElapsedMilliseconds }; Start-Sleep -Milliseconds 150 }
   $right=$v -ceq $want; $k="caps $caps"; if(-not $score[$k]){ $score[$k]=@(0,0) }; $score[$k][1]++; if($right){ $score[$k][0]++ }
   Say "turn $turn, $k, front ${ok}: $(if($right){'RIGHT'}else{'wrong'}), $said, still changing $at ms after, caps back $([System.Windows.Forms.Control]::IsKeyLocked(20) -eq $caps)"; if(-not $right){ Say "   $v" }
