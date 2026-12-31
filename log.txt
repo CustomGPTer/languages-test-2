@@ -11,3 +11,4 @@
 19:36:25  0 passed, 2 failed
 19:36:26  PASS  Old is still running  processor 2.2s, memory 282 MB
 19:36:32  PASS  Old had no failures  
+19:36:33  ==== New
