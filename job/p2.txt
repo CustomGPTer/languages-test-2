@@ -1,0 +1,179 @@
+pref retag string templates [{"name":"My copyright","ops":[{"t":"field","k":"COPYRIGHT","v":"2024 Jane Doe"},{"t":"shift","v":95400},{"t":"rm","v":["LOCATION"]},{"t":"tag","k":"exif:EXIF:9209","v":"16"}]}]
+pref retag string presets [{"name":"Before selling","cats":["LOCATION","DATES","AUTHOR"]}]
+pref retag string places [{"name":"Home","lat":54.486,"lon":-0.615}]
+pref retag string profiles [{"id":"custom:1","brand":"My phones","name":"Old phone","make":"Nokia","model":"7.2","software":["10"],"fNumber":1.8,"focal":4.7,"focal35":26,"isoMin":50,"isoMax":3200}]
+start
+wait 3000
+sh appops set --uid uk.jj.retag MANAGE_EXTERNAL_STORAGE allow
+hook files
+wait 1800
+start
+wait 3000
+tap @photos
+wait 1500
+shot albums
+tap @all_photos
+wait 2500
+shot list
+hold Beach.jpg
+wait 300
+tap @more
+shot listmenu
+tap @remove_metadata
+wait 400
+shot remove1
+tap @choose_what_to_remove
+tap @e_location
+pages remove2
+tap @cancel
+tap @more
+tap @rename_from_date_taken
+shot rename
+tap @cancel
+tap @more
+tap @export_metadata
+shot export
+tap @cancel
+tap @more
+tap @share_clean_copies
+wait 400
+tap @share
+wait 3500
+pages jobshare
+tap @close
+tap @more
+tap @convert_to_jpeg
+wait 2000
+shot convert
+tap @done
+wait 1500
+hold Beach.jpg
+wait 300
+tap @more
+tap @remove_metadata
+wait 400
+tap @remove
+wait 3500
+pages jobremove
+tap @done
+wait 1500
+tap @home
+wait 800
+shot home2
+tap @undo_button
+shot undoask
+tap @undo
+wait 2500
+shot undone
+tap @done
+wait 500
+tap @photos
+wait 1200
+tap Holiday
+wait 1500
+hold Harbour.jpg
+hold Bridge.jpg
+wait 300
+tap @more
+tap @compare_these_two
+wait 1500
+shot compare
+tap @back
+wait 800
+tap @edit_selected
+wait 2000
+shot multi
+tap @back
+wait 800
+tap Harbour.jpg
+tap Bridge.jpg
+wait 500
+tap Beach.jpg
+wait 2000
+pages editor
+top
+tap @captured_time
+shot date
+tap @calendar
+shot datepick
+tap @cancel
+tap @clock
+shot timepick
+tap @cancel
+tap @cancel
+tap @geolocation
+wait 4000
+shot map
+tap @saved_places
+shot places
+tap @close
+tap @back
+wait 500
+tapto @exposure_time
+wait 300
+shot exptime
+tap @cancel
+tapto @metering_mode
+wait 300
+shot metering
+tap @cancel
+tap @see_everything
+wait 1200
+pages meta
+top
+tapto ISO
+wait 300
+shot metatag
+back
+tap @export
+shot exportmenu
+back
+tap @search
+wait 300
+type 0 GPS
+wait 500
+shot metasearch
+back
+wait 400
+back
+wait 600
+tap @more
+shot editormenu
+tap @phone_details
+wait 400
+shot profile
+tap @surprise_me_random_phone
+wait 700
+tap @more
+tap @shift_all_dates
+shot shift
+type 0 1
+type 1 2
+tap @ok
+wait 600
+tap @more
+tap @use_a_template
+shot template
+tap My copyright
+wait 1500
+top
+shot editor2
+hook changes
+wait 400
+shot pending
+tap @close
+tap @more
+tap @before_and_after
+wait 800
+shot diff
+back
+wait 400
+tap @save
+wait 400
+shot save
+tap @overwrite_the_original
+shot saveover
+tap @save
+wait 4000
+pages jobsave
+tap @done

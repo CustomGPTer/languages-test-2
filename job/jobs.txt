@@ -1,0 +1,5 @@
+en_phoneA en w360dp-h780dp-xhdpi p1.txt
+en_phoneB en w360dp-h780dp-xhdpi p2.txt
+de_phoneA de w360dp-h780dp-xhdpi p1.txt
+de_phoneB de w360dp-h780dp-xhdpi p2.txt
+hi_landC hi w780dp-h360dp-land-xhdpi p3.txt
