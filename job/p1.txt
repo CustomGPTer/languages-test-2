@@ -1,0 +1,131 @@
+sh appops set uk.jj.lightbox MANAGE_EXTERNAL_STORAGE allow
+start
+wait 2200
+pages setup
+tapto Open my photos
+hook media
+wait 5000
+hook marks
+wait 1500
+shot photos
+tap More
+shot menu
+back
+hook three
+wait 600
+shot photos3
+hook four
+sh input swipe 100 700 100 700 900
+wait 500
+shot select
+tap More
+shot selmenu
+tap Tags, note and stars
+wait 900
+shot tags1
+tap Cancel
+wait 600
+sh input swipe 100 700 100 700 900
+wait 300
+sh input tap 300 700
+wait 500
+tap Share
+wait 900
+shot sharesheet
+back
+wait 600
+sh input swipe 100 700 100 700 900
+wait 300
+sh input tap 300 700
+wait 500
+tap More
+tap Make safe
+wait 500
+shot makesafe
+tap Cancel
+wait 500
+sh input swipe 100 700 100 700 900
+wait 300
+sh input tap 300 700
+wait 500
+tap More
+tap Rename as a set
+wait 500
+shot renameset
+tap Cancel
+wait 500
+sh input swipe 100 700 100 700 900
+wait 300
+sh input tap 300 700
+wait 500
+tap More
+tap Make a PDF report
+wait 500
+shot pdfask
+tap Make PDF
+wait 2500
+shot pdfmade
+tap Done
+wait 500
+sh input swipe 100 700 100 700 900
+wait 300
+sh input tap 300 700
+wait 500
+tap More
+tap Move to album
+wait 900
+shot movesheet
+back
+wait 700
+sh input swipe 100 700 100 700 900
+wait 500
+tap Delete
+wait 700
+shot deleted
+tap Undo
+wait 1500
+shot undone
+tap Albums
+wait 700
+shot albums
+side
+shot albums_side
+hold Holiday
+wait 700
+shot albumsheet
+tap Delete album
+wait 700
+shot albumdelete
+tap Cancel
+wait 400
+tap Sort albums
+wait 400
+shot sortalbums
+back
+tap New album
+wait 400
+shot newalbum
+tap Cancel
+wait 400
+tapto Holiday
+wait 700
+shot album
+tap More
+shot albummenu
+tap Sort by
+wait 400
+shot sortitems
+back
+back
+wait 600
+tap Search
+wait 600
+pages hints
+type 0 zzz
+wait 600
+shot nofind
+side
+shot chips
+type 0 inv
+wait 900
+shot found
