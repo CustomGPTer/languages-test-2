@@ -43,7 +43,7 @@ if what=='lesson':
             continue
         gone=0; st,sp,x,y=ls; x/=20; y/=20
         if st not in seen:
-            seen.append(st); print('step',st,'spot',sp,'at',round(x,1),round(y,1),'coins',[p[0] for p in W.get('p',[])][:1] if isinstance(W.get('p'),list) else ''); time.sleep(2.2); subprocess.run(f'adb exec-out screencap -p > {d}-{st}.png',shell=True)
+            seen.append(st); print('step',st,'spot',sp,'at',round(x,1),round(y,1),'coins',[p[0] for p in W.get('p',[])][:1] if isinstance(W.get('p'),list) else ''); pump(2.2); subprocess.Popen(f'adb exec-out screencap -p > {d}-{st}.png',shell=True); pump(3)
             if st==0: say(t='do',c='build',s=sp,k=0)
             if st==1: say(t='do',c='build',s=sp,k=1)
             if st==2: say(t='do',c='call')
