@@ -40,7 +40,7 @@ for k in range(12):
 else:print('never reached the table',[t for t,_ in n][:12])
 P
 sleep 3; }
-mid() { a=$(shots); fire; sleep $3; adb shell input keyevent 3; sleep 7; b=$(shots); adb shell am force-stop $PKG; resume; c=$(shots); $U shot $2; log "$1, left $3 s after pressing Shoot: shots saved before $a, on leaving $b, after opening again $c"; }
-adb install old.apk; go 14; load; resume; $U shot o0; mid 1.14.1 o1 1.2; mid 1.14.1 o2 1.2
-stop; adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; load; resume; $U shot n0; mid 1.14.2 n1 1.2; mid 1.14.2 n2 1.2; mid 1.14.2 n3 2.0
+mid() { load; resume; $U shot $2-before; a=$(shots); fire; sleep $3; adb shell input keyevent 3; sleep 7; b=$(shots); $U shot $2-left; adb shell am force-stop $PKG; go 12; log "$1, left $3 s after pressing Shoot: shots saved before $a, on leaving $b"; }
+adb install old.apk; go 14; mid 1.14.1 o1 1.2; mid 1.14.1 o2 1.2; mid 1.14.1 o3 2.0
+stop; adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; mid 1.14.2 n1 1.2; mid 1.14.2 n2 1.2; mid 1.14.2 n3 2.0; resume; $U shot n4-opened
 adb logcat -d -b crash | tail -60 > $OUT/crash-$API.txt; adb logcat -d | grep -iE "ANR in|FATAL" | tail -20 >> $OUT/crash-$API.txt; cat $OUT/log.txt; true
