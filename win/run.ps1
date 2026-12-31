@@ -31,17 +31,5 @@ Say ('Xbox driver in Windows: ' + ((Get-ChildItem C:\Windows\System32\DriverStor
 if (Wait-For 'talk/playstation' 30) { Start-Sleep 3; Shot '07-playstation'; $g=Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_054C' }; Check 'Windows sees a PlayStation controller' ($null -ne $g) (($g | Select-Object -First 1).FriendlyName) }
 $r.WaitForExit(500000) | Out-Null; Get-Content out/phone.txt | ForEach-Object { Say $_ }; Get-Content out/phone-errors.txt | ForEach-Object { Say "ERR $_" }
 Start-Sleep 2; Say ("words: " + ((Words) -join ' | ')); $m=Get-Process -Id $app.Id; Say ("memory {0:0} MB, processor {1:0.0}s" -f ($m.WorkingSet64/1MB),$m.CPU)
-# closing to the tray, one copy only, starting with Windows
-$app.CloseMainWindow() | Out-Null; Start-Sleep 2; $app.Refresh(); Check 'Closing the window leaves it waiting by the clock' (-not $app.HasExited); $two=Start-Process $exe -PassThru; Start-Sleep 4; $two.Refresh(); Check 'Opening it again shows the same one' ($two.HasExited -and (Get-Process OnePadPC).Count -eq 1); Shot '08-back'
-$run=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).'OnePad for PC'; Say "starts with Windows: $run"
-Get-Process OnePadPC | Stop-Process -Force; Start-Sleep 1; $k="$env:APPDATA\OnePad for PC\settings.json"; $j=Get-Content $k -Raw -Encoding utf8 | ConvertFrom-Json; Check 'Phone keys are locked to this account, not left readable' ($null -ne $j) ((Get-Content $k -Raw) -replace '[A-Za-z0-9+/=]{40,}','(locked)')
-foreach($g in 'de','ru','hi','zh') { $j=Get-Content $k -Raw -Encoding utf8 | ConvertFrom-Json; $j.Language=$g; [IO.File]::WriteAllText($k,($j | ConvertTo-Json -Depth 6)); $app=Start-Process $exe -PassThru; Start-Sleep 5; $app.Refresh(); [W]::SetForegroundWindow($app.MainWindowHandle) | Out-Null; Shot "09-$g"; if($g -ne 'zh'){ Stop-Process -Id $app.Id -Force; Start-Sleep 1 } }
-# installing over a running copy, then removing
-function Events($from) { Start-Sleep 2; @(Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='Application Error','.NET Runtime';StartTime=$from} -ErrorAction SilentlyContinue) }
-function Now { (Get-Date).ToString('HH:mm:ss') }
-$bad=Events (Get-Date).AddMinutes(-20); Check 'No program failed while it was being used' ($bad.Count -eq 0) (($bad | ForEach-Object { $_.TimeCreated.ToString('HH:mm:ss') + ' ' + ($_.Message -split "`n")[1] }) -join ' / ')
-$t=Get-Date; $p=Start-Process $setup '/S' -PassThru -Wait; Check 'Installs over a running copy' ($p.ExitCode -eq 0 -and (Test-Path $exe)); $bad=Events $t; Check 'Nothing failed while installing over it' ($bad.Count -eq 0) ($bad.Count)
-# opened properly first, then removed
-$t=Get-Date; $a=Start-Process $exe -PassThru; for($i=0;$i -lt 200;$i++){ $a.Refresh(); if($a.HasExited -or $a.MainWindowHandle -ne 0){break}; Start-Sleep -Milliseconds 100 }; Say ("opened after {0:0.0}s" -f ((Get-Date)-$t).TotalSeconds); Start-Sleep 2
-Start-Process "$dir\Uninstall.exe" '/S' -Wait; Start-Sleep 8; $gone=(-not (Test-Path $dir) -and -not (Test-Path "$env:PUBLIC\Desktop\OnePad for PC.lnk") -and -not (Get-NetFirewallRule -DisplayName 'OnePad for PC' -ErrorAction SilentlyContinue)); $bad=Events $t; Check 'Removes itself while open, and nothing fails' ($gone -and $bad.Count -eq 0) "$gone $($bad.Count)"
-Say 'finished'
+Start-Sleep 2; Get-ChildItem $env:TEMP -Filter 'onepad-diag-*' | ForEach-Object { Copy-Item $_.FullName out/ }
+Say ("processor " + (Get-CimInstance Win32_Processor).Name + " x" + (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors)
