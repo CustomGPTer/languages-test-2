@@ -1,0 +1,2 @@
+hi_a10 hi w360dp-h780dp-xhdpi p1.txt grant=READ_CONTACTS,WRITE_CONTACTS
+de_a10 de w360dp-h780dp-xhdpi p2.txt grant=READ_CONTACTS,WRITE_CONTACTS
