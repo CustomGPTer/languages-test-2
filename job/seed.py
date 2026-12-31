@@ -1,5 +1,5 @@
 import kit; from kit import *
-P=kit.P='uk.jj.seederpro'; ABI=os.environ.get('ABI',''); KEY='SECRETKEY0123456789abcdef'; import ssl
+APP=os.environ['APP']; P=kit.P='uk.jj.'+APP; ABI=os.environ.get('ABI',''); KEY='SECRETKEY0123456789abcdef'; import ssl
 # complete= tells the phone how many full copies the tracker counts, itself included
 FULL={'private':5,'plain':1}
 def tserver(port,kind,cert=None):
@@ -63,16 +63,28 @@ def home():
         sh('input keyevent 4'); time.sleep(2)
 def page(n):
     home(); ui.tap('Torrents',True); time.sleep(3); ui.tap(n); time.sleep(4)
+def first():
+    go(12)
+    for i in range(14):
+        N=names()
+        if has(N,'Skip tour'): ui.tap('Skip tour'); time.sleep(2); break
+        if 'I understand' in N and i<6:
+            b=[b for n,b in ui.nodes() if n=='I understand'][0]; sh(f'input tap {b[0]-50} {(b[1]+b[3])//2}'); time.sleep(1)
+            ui.tap('Continue'); time.sleep(2)
+            if 'I understand' in names(): ui.tap('I understand'); time.sleep(1); ui.tap('Continue'); time.sleep(2)
+            continue
+        if 'Continue' in N: ui.tap('Continue'); time.sleep(2.5); continue
+        if 'Start' in N: ui.tap('Start'); time.sleep(4); continue
+        time.sleep(2)
+        if has(N,'Torrents') and has(N,'Publish'): break
+    see('first-'+kit.P.split('.')[-1],260)
 adb('logcat','-c','-b','crash'); a=['install','-r','-g']+(['--abi',ABI] if ABI else [])
-log('install',adb(*a,'old.apk')[-20:]); sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); go(12)
-for t in ('Continue','I understand','Continue','Continue','Start'): ui.tap(t); time.sleep(2.5)
-time.sleep(4); 
-if has(names(),'Skip tour'): ui.tap('Skip tour'); time.sleep(2)
+log('install',adb(*a,APP+'-old.apk')[-20:]); sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow; appops set {P} MANAGE_EXTERNAL_STORAGE allow; dumpsys deviceidle whitelist +{P}'); first()
 see('first-run',300)
 mk('private.bin',[f'{B}8199/announce/{KEY}/private'],True); mk('plain.bin',[f'{B}8199/announce/plain',f'{B}8198/announce/plain'],web=[WEB+'plain.bin'])
 mk('secure.bin',[f'https://{PUB}:8443/announce']); mk('wrong.bin',[f'https://{PUB}:8444/announce'])
-log('######## on 1.0.1'); [reseed(n) for n in ('private.bin','plain.bin','secure.bin','wrong.bin')]; time.sleep(60); home(); see('old-home',500); log('servers reached:',hits()); log('other people got:',got()); crash('old')
-HITS.clear(); log('######## after updating'); sh('input keyevent 3'); time.sleep(3); log('update',adb(*a,'new.apk')[-20:],sh(f'dumpsys package {P} | grep -m1 versionName'),sh(f'dumpsys package {P} | grep -m1 primaryCpuAbi')); go(16); time.sleep(75); home(); see('new-home',500)
+log('######## on the live version'); [reseed(n) for n in ('private.bin','plain.bin','secure.bin','wrong.bin')]; time.sleep(60); home(); see('old-home',500); log('servers reached:',hits()); log('other people got:',got()); crash('old')
+HITS.clear(); log('######## after updating'); sh('input keyevent 3'); time.sleep(3); log('update',adb(*a,APP+'-new.apk')[-20:],sh(f'dumpsys package {P} | grep -m1 versionName'),sh(f'dumpsys package {P} | grep -m1 primaryCpuAbi')); go(16); time.sleep(75); home(); see('new-home',500)
 log('servers reached:',hits()); log('other people got:',got()); crash('update')
 ui.tap('Torrents',True); time.sleep(3); see('list',700)
 page('private.bin'); time.sleep(20); N=see('private-page',900); 
@@ -81,6 +93,9 @@ log('full copies line:',[x for x in N if 'full cop' in x.lower()][:4]); log('lin
 page('private.bin'); ui.tap('QR'); time.sleep(3); log('QR note shown:',has(see('qr',300),'private tracker key is left out')); sh('input keyevent 4'); time.sleep(2)
 page('private.bin'); ui.tap('QR',True) and sh('input keyevent 4'); time.sleep(2); ui.tap('Share',True); time.sleep(4); N=see('share-sheet',500); log('KEY IN SHARE SHEET (should be False):',has(N,KEY),'link seen',has(N,'magnet:')); sh('input keyevent 4'); time.sleep(2)
 page('plain.bin'); time.sleep(3); N=see('plain-page',600); log('plain full copies:',[x for x in N if 'full cop' in x.lower()][:4])
+mk('damaged.bin',[f'{B}8199/announce/{KEY}/damaged'],True); open('/tmp/bad','wb').write(os.urandom(2_000_000)); adb('push','/tmp/bad','/sdcard/AASeeds/damaged.bin'); t=time.time(); reseed('damaged.bin'); time.sleep(20); page('damaged.bin'); N=see('damaged',500); log('SAYS IT DOES NOT MATCH:',has(N,'files match this torrent'),'| tracker told (should be none):',{k:v for k,v in hits(since=t).items() if 'damaged' in k})
+t=time.time(); log('check again',ui.tap('Check again')); time.sleep(15); log('STILL SAYS SO:',has(names(),'files match this torrent'),'| tracker told (should be none):',{k:v for k,v in hits(since=t).items() if 'damaged' in k})
+adb('push','/tmp/web/src-damaged.bin','/sdcard/AASeeds/damaged.bin'); time.sleep(2); t=time.time(); log('right file back, check again',ui.tap('Check again')); time.sleep(20); log('told now:',{k:v for k,v in hits(since=t).items() if 'damaged' in k},'problem gone:',not has(names(),'files match this torrent'),got().get('damaged.bin'))
 log('######## VPN'); adb('install','-r','-g','hole.apk'); sh('appops set t.mini.envv ACTIVATE_VPN allow'); home(); ui.tap('Settings',True); time.sleep(3); ui.tap('Seed only when a VPN is on'); time.sleep(12); t=time.time(); mk('later.bin',[f'{B}8199/announce/{KEY}/later',f'https://{PUB}:8443/announce'],True); reseed('later.bin'); time.sleep(40); home(); see('no-vpn',400); log('REACHED WITH NO VPN (should be none):',hits(since=t))
 sh('am start -n t.mini.envv/t.mini.M --es vpn start'); time.sleep(8); log('vpn on',sh('ip addr show tun0 | grep inet | head -1')); t=time.time(); sh(f'am start -n {P}/{P}.ui.MainActivity'); time.sleep(60); home(); see('vpn-on',400); log('REACHED OUTSIDE THE VPN (should be none):',hits(since=t),got(),'tunnel packets',sh('cat /sys/class/net/tun0/statistics/tx_packets'))
 sh('am force-stop t.mini.envv'); time.sleep(3); t=time.time(); sh(f'am start -n {P}/{P}.ui.MainActivity'); time.sleep(40); log('REACHED AFTER THE VPN DROPPED (should be none):',hits(since=t)); home(); ui.tap('Settings',True); time.sleep(3); ui.tap('Seed only when a VPN is on'); time.sleep(3); t=time.time(); time.sleep(45); log('with the rule off again:',hits(since=t),got())
