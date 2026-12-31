@@ -20,20 +20,21 @@ adb push c.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/
 match() { $U tap "Choose a game"; sleep 2; $U tap "$1"; sleep 2; see $2-setup; $U tap "New game" last; sleep 8; see $2-table; }
 shoot() { $U tap Shoot; }
 leave() { adb shell input keyevent 4; sleep 2; $U tap Home; sleep 4; }
-adb install old.apk; go 16; see old-0; adb shell input keyevent 3; sleep 2; edit int:delivery:2 boolean:offered14:true boolean:motion:true
-go; see old-1-home; match "English 8-Ball · World" old-2; shoot; sleep 22; see old-3-broken; save old-broken
-adb logcat -b events -c; b=$(made); adb shell cmd uimode night yes; sleep 9; log "1.14.1 dark mode: screens rebuilt $(made)"; see old-4-dark; adb shell cmd uimode night no; sleep 9
-leave; see old-5-home; save old
-adb shell am force-stop $PKG; adb install -r app.apk; adb shell dumpsys package $PKG | grep -E 'versionName|versionCode' >> $OUT/log.txt
-go; see new-1-home; $U tap Resume; sleep 8; see new-2-resumed; save new-resumed; sleep 14; see new-2b
-P1=$(adb shell pidof $PKG); adb logcat -b events -c; adb shell cmd uimode night yes; sleep 9; log "1.14.2 dark mode: screens rebuilt $(made) same process $([ "$P1" = "$(adb shell pidof $PKG)" ] && echo yes || echo no)"; see new-3-dark
-adb logcat -b events -c; adb shell settings put system font_scale 1.3; sleep 10; log "1.14.2 larger text: screens rebuilt $(made)"; see new-4-large; adb shell settings put system font_scale 1.0; sleep 9
-save before-leave; for i in 1 2 3; do shoot; sleep 1.2; adb shell input keyevent 3; sleep 5; save leave-$i; adb shell am force-stop $PKG; go; $U tap Resume; sleep 9; see new-5-return-$i; save return-$i; sleep 16; done
-leave; match Blackball new-6; shoot; sleep 20; see new-7-blackball; adb shell input keyevent 4; sleep 2; $U tap Rules; sleep 3; see new-8-rules; adb shell input keyevent 4; sleep 2; $U tap Home; sleep 4; see new-9-home
-$U tap About; sleep 3; see new-10-about; $U tap "Check for updates"; sleep 9; see new-11-checked; adb shell svc wifi disable; adb shell svc data disable; sleep 5; $U tap "up to date"; sleep 12; see new-12-offline; adb shell svc wifi enable; adb shell svc data enable; adb shell input keyevent 4; sleep 2
-adb shell am force-stop $PKG; edit string:x:y; adb shell cat $X > c.xml; python3 - <<'P'
+shots() { adb shell cat $X | grep -o 'name="match.WORLD.1">[^<]*' | sed 's/&#124;/|/g' | cut -d'|' -f6; }
+fresh() { adb shell input keyevent 3; sleep 3; adb shell am force-stop $PKG; go; }
+mid() { a=$(shots); $U tap Shoot; sleep ${2:-0.4}; adb shell input keyevent 3; sleep 6; b=$(shots); adb shell am force-stop $PKG; go; $U tap "Resume"; sleep 9; $U tap "3D"; sleep 2; c=$(shots); log "$1: shots saved before $a, after leaving mid-shot $b, after opening again $c"; }
+adb install old.apk; go 16; adb shell input keyevent 3; sleep 2; edit int:delivery:2 boolean:offered14:true boolean:motion:true
+go; $U tap "Choose a game"; sleep 2; $U tap "English 8-Ball · World"; sleep 2; $U tap "Pass and play"; sleep 1; see a-setup; $U tap "New game" last; sleep 9; $U tap "Pinch to zoom"; see a-table; shoot; sleep 20; adb shell input keyevent 3; sleep 4; log "after the break: $(shots)"; adb shell am force-stop $PKG; go; $U tap Resume; sleep 9
+mid "1.14.1"; mid "1.14.1 again"; adb shell input keyevent 3; sleep 2; adb shell am force-stop $PKG
+adb install -r app.apk; adb shell dumpsys package $PKG | grep versionName >> $OUT/log.txt; go; $U tap Resume; sleep 9; see b-resumed
+mid "1.14.2"; mid "1.14.2 again"; mid "1.14.2 third"; see b-after
+fresh; $U tap "Choose a game"; sleep 2; $U tap Blackball; sleep 2; see c-setup; $U tap "Pass and play"; sleep 1; $U tap "New game" last; sleep 9; see c-table; adb shell input keyevent 4; sleep 2; see c-pause; $U tap Rules; sleep 3; see c-rules
+fresh; $U tap "Choose a game"; sleep 2; $U tap "English pub pool"; sleep 2; see p-setup; $U tap "New game" last; sleep 9; see p-table; adb shell input keyevent 4; sleep 2; $U tap Rules; sleep 3; see p-rules
+fresh; $U tap About; sleep 3; see d-about; $U tap "Check for updates"; sleep 10; see d-checked; adb shell svc wifi disable; adb shell svc data disable; sleep 5; $U tap "up to date"; sleep 14; see d-offline; adb shell svc wifi enable; adb shell svc data enable; sleep 4
+fresh; adb logcat -b events -c; adb shell settings put system font_scale 1.3; sleep 4; $U shot e-large-4s; sleep 15; see e-large-20s; log "home, larger text: rebuilt $(made)"; adb shell settings put system font_scale 1.0; sleep 12
+adb shell am force-stop $PKG; adb shell cat $X > c.xml; python3 - <<'P'
 import re
-s=open('c.xml',encoding='utf-8').read();s=re.sub(r'\s*<string name="(x|language)"[^>]*(/>|>.*?</string>)','',s);s=s.replace('</map>','    <string name="language">de</string>\n</map>');open('c.xml','w',encoding='utf-8').write(s)
+s=open('c.xml',encoding='utf-8').read();s=re.sub(r'\s*<string name="language"[^>]*(/>|>.*?</string>)','',s);s=s.replace('</map>','    <string name="language">de</string>\n</map>');open('c.xml','w',encoding='utf-8').write(s)
 P
-adb push c.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/c.xml > $X"; go; see de-1-home; adb shell input keyevent 3; sleep 2
+adb push c.xml /data/local/tmp/c.xml >/dev/null; adb shell "cat /data/local/tmp/c.xml > $X"; go; see g-home; $U tap Info; sleep 2; $U tap "Nach Updates suchen"; sleep 10; see g-checked
 adb logcat -d -b crash | tail -60 > $OUT/crash-$API.txt; adb logcat -d | grep -iE "ANR in|FATAL" | tail -20 >> $OUT/crash-$API.txt; cat $OUT/log.txt; true
