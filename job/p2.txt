@@ -1,0 +1,88 @@
+start
+wait 3000
+tap @discover
+wait 3000
+shot disc
+tap @genre_sports
+wait 1500
+shot sports
+side
+wait 400
+shot sports2
+side
+wait 400
+shot sports3
+side
+wait 400
+shot sports4
+tap @chart_today
+wait 5000
+shot chart
+tap ▾
+wait 600
+shot countries
+back
+wait 400
+type 0 history
+wait 4000
+shot search
+type 0 zzqqxx
+wait 4000
+shot search0
+hook podnew
+wait 12000
+shot podnew
+hook pop
+hook home
+hook newer
+hook rollback
+wait 400
+tap @settings
+wait 500
+pages settings
+tap @chart_country
+wait 500
+shot country
+back
+wait 400
+hook help
+wait 500
+shot help
+tap @help_queue
+tap @help_sleep
+wait 300
+shot help2
+hook pop
+hook eq
+wait 2500
+shot eq
+tap @equaliser
+wait 700
+shot eq2
+hook pop
+hook add
+wait 500
+shot add
+type 0 history
+tap @search
+wait 3000
+shot addres
+hook pop
+hook page
+wait 4000
+shot addpage
+hook pop
+hook opml
+wait 4000
+shot addopml
+hook pop
+hook restore
+wait 900
+shot restore
+back
+wait 400
+hook pop
+hook airwave
+wait 900
+shot airwave
+back
