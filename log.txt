@@ -12,3 +12,4 @@
 19:36:26  PASS  Old is still running  processor 2.2s, memory 282 MB
 19:36:32  PASS  Old had no failures  
 19:36:33  ==== New
+19:36:43  PASS  New installs  1.0.4.0
