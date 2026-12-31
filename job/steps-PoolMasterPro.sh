@@ -1,14 +1,21 @@
 T shell settings put global sysui_demo_allowed 1; D() { T shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
 D enter; D clock -e hhmm 1000; D battery -e level 100 -e plugged false; D network -e wifi show -e level 4 -e mobile hide; D notifications -e visible false
-U tap '^Skip$'; sleep 2; T shell input keyevent 111; sleep 4; full $N-a-home
-U tap '^Choose a game$'; sleep 3; full $N-b-games; T shell input keyevent 4; sleep 2
-U tap '^Start practice$'; sleep 32; full $N-c-practice; U list
-U drag '^Power' .2 .97 700; sleep 2; full $N-d-rolling; sleep 16; full $N-d-spread
-for p in "300 900" "500 1100" "420 1400"; do set -- $p; T shell input tap $1 $2; sleep 5; full $N-e-aim$1; T shell input tap 850 118; sleep 4; full $N-e-top$1; T shell input tap 850 118; sleep 2; done
-U tap '^Spin'; sleep 3; full $N-f-spin; U list; T shell input keyevent 4; sleep 2
-T shell settings put system user_rotation 1; sleep 12; full $N-g-wide; T shell input tap 1100 420; sleep 6; full $N-g-wide2; U list; T shell settings put system user_rotation 0; sleep 8; crash practice
-U tap '^Home$|^Menu$'; sleep 3; U tap '^Home$'; sleep 5; T shell am force-stop $P; start; sleep 12; full $N-h-home; U list
-for p in Career Tournaments Statistics 'Training and challenges' 'Play with friends'; do U tap "$p"; sleep 4; full "$N-k-$(echo $p | tr -dc A-Za-z | cut -c1-8)"; T shell input keyevent 4; sleep 2; done
-U tap '^Table'; sleep 7; full $N-l-table; T shell input keyevent 4; sleep 4; U tap '^Cue'; sleep 7; full $N-l-cue; T shell input keyevent 4; sleep 3; crash pages
-U tap '^Next$'; sleep 6; full $N-m-venue2; U tap '^Next$'; sleep 6; full $N-m-venue3; U tap '^Next$'; sleep 6; U tap '^Next$'; sleep 6; full $N-m-venue5
-U tap 'Choose a game'; sleep 3; U tap 'English 8-Ball . World'; sleep 3; full $N-n-setup; U seek '^New game$'; sleep 30; full $N-n-break; U drag '^Power' .2 .97 700; for k in 1 2 3 4 5 6; do sleep 9; full $N-o-match$k; done; crash match
+U tap '^Skip$'; sleep 3; U tap '^Choose a game$'; sleep 3; U tap 'American pool'; sleep 2; full $N-a-american; U tap 'American 8-Ball|9-Ball'; sleep 3; U tap '^Pass and play$'; sleep 1; U seek '^New game$'; sleep 40; full $N-b-rack; U list
+U drag '^Power' .2 .75 700; sleep 75; full $N-c-open; U list
+# find a coloured ball and tap it: the view drops behind the white
+cat > /tmp/ball.py <<'Q'
+import subprocess,io,sys
+from PIL import Image
+im=Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,stdin=subprocess.DEVNULL).stdout)).convert('RGB'); w,h=im.size
+best=None
+for y in range(int(h*.3),int(h*.62),6):
+    for x in range(int(w*.12),int(w*.72),6):
+        r,g,b=im.getpixel((x,y))
+        if (r>190 and g>140 and b<80) or (r>190 and g<70 and b<70) or (r>200 and 90<g<140 and b<60): best=(x,y); break
+    if best: break
+print('ball',best)
+if best: subprocess.run(['adb','shell',f'input tap {best[0]} {best[1]}'],stdin=subprocess.DEVNULL)
+Q
+python3 /tmp/ball.py >> $OUT/$N-steps.txt; sleep 9; full $N-d-aim; U list; crash aim
+U tap '^3D$'; sleep 9; full $N-d-aim3d; U tap '^Spin'; sleep 4; T shell input tap 540 1150; sleep 1; full $N-e-spin; U tap '^APPLY$'; sleep 4; full $N-e-aimspin
+T shell settings put system accelerometer_rotation 0; T shell settings put system user_rotation 1; sleep 20; full $N-f-wide; T shell wm user-rotation lock 1; sleep 12; full $N-f-wide2; U list; crash wide
