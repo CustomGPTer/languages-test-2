@@ -18,3 +18,4 @@
 12:38:53  PASS  the controller goes when the phone does
 12:38:54  PASS  ds4: connects and gets a controller
 12:38:56  PASS  a game sees a PlayStation controller  [1.0s]
+12:38:58  PASS  ds4: every quick press is seen  [400 of 400 seen, 0 let go late]
