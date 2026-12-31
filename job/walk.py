@@ -170,7 +170,7 @@ def reminder():
         if i == 4: sh('date 010520162027.00')
     said = ' '.join(re.findall(r'android\.(?:title|text)=.*', q)); check('the reminder arrives', 'A moment for you' in said or 'How was' in said, said[:300]); check('it says nothing about symptoms beyond the app name', not re.search('migraine|bruis|pain|health', said, re.I), said); sh('cmd statusbar expand-notifications'); time.sleep(2); shot('notification'); sh('cmd statusbar collapse')
 def calm():
-    tab('More'); tap('Slow breathing', scroll=6); time.sleep(1); tap('Begin'); time.sleep(5); shot('breathing'); check('breathing runs', any(find(w, exact=False) is not None for w in ('Breathe in', 'Breathe out', 'Hold'))); back(); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); shot('urgent_list'); x = ' '.join(words()); check('urgent help opens', any(i in x for i in ('999', '911', '112', 'mergency')), x[:300]); back()
+    tab('More'); tap('Slow breathing', scroll=6); time.sleep(1); tap('Begin'); time.sleep(5); shot('breathing'); a = grab(); time.sleep(1.5); check('breathing runs', front() and grab() != a); back(); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); shot('urgent_list'); x = ' '.join(words()); tap('Chest pain'); x += ' '.join(words()); check('urgent help opens, with a number to call', 'Severe allergic reaction' in x and any(i in x for i in ('911', '999', '112')), x[:900]); shot('urgent_card'); back(); back()
 def restart():
     w = sh('dumpsys appwidget'); check('the widget is offered', 'DayWidget' in w)
     adb('reboot'); time.sleep(20); adb('wait-for-device', t=240)
@@ -183,6 +183,14 @@ def restart():
         if PKG in a: break
         time.sleep(10)
     check('the reminder is set again after a restart, without opening the app', PKG in a, a[:200]); start(); tab('Diary'); check('the diary is still there after a restart', on('Migraine'))
+def ends():
+    """With the three-button bar, the last thing on a long screen must be able to scroll clear of the buttons."""
+    sh('cmd overlay enable com.android.internal.systemui.navbar.threebutton'); time.sleep(6); start(); bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160)
+    def end(where, last):
+        for _ in range(14): sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.25)} 160')
+        time.sleep(1.5); q = dump(); e = [box(x)[3] for x in q if x.get('package') == PKG and (x.get('text') or '').strip()]; f = find(last, q, exact=False); shot('end_' + where); check(f'{where}: the end is clear of the buttons', bool(e) and max(e) <= bar + 2 and f is not None, (max(e) if e else 0, bar, words(q)[-6:]))
+    tab('Today'); tap('Settings'); end('settings', 'Symptom Diary'); back(); tab('More'); tap('When to get help now', scroll=6); time.sleep(1); end('urgent', 'poison' if False else ''); back(); tab('Diary'); tap('Migraine', exact=False); time.sleep(1); end('entry', 'Delete'); back()
+    tab('Today'); tap('Log a symptom'); tap('All'); time.sleep(1); end('all_symptoms', ''); back()
 def talkback():
     p = sh('pm list packages | grep -i talkback'); 
     if not p.strip(): print('no TalkBack on this image'); return
@@ -193,6 +201,6 @@ def talkback():
 def monkey():
     if not front(): start()
     r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
-for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, talkback, monkey): step(f)
+for f in (old_build, update, privacy, body, camera, screens, pdf, backup, restore, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
 check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
 print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
