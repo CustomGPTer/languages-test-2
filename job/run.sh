@@ -2,7 +2,7 @@
 # For each app in apps.txt: name|package|live download (or -)|orientation
 export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
 cd job; export OUT=../out; mkdir -p $OUT/shots; L=$OUT/log.txt
-T() { timeout 90 adb "$@"; }
+T() { timeout 90 adb "$@" </dev/null; }
 T root >/dev/null 2>&1; sleep 3; adb wait-for-device
 API=$(T shell getprop ro.build.version.sdk | tr -d '\r'); echo "api $API abis $(T shell getprop ro.product.cpu.abilist)" >> $L
 for k in window_animation_scale transition_animation_scale; do T shell settings put global $k 0; done
@@ -11,7 +11,7 @@ shot() { T exec-out screencap -p > $OUT/shots/$1.png; }
 start() { T shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
 alive() { T shell pidof $P | tr -d '\r'; }
 crash() { T logcat -d -b crash > /tmp/c.txt; T logcat -d | grep -E "ANR in $P|FATAL EXCEPTION|Force finishing activity.*$P|Input dispatching timed out.*$P" | tail -5 >> /tmp/c.txt; if grep -q "$P" /tmp/c.txt; then echo "  CRASH/ANR at $1" >> $L; cat /tmp/c.txt >> $OUT/crash-$N-$1.txt; else echo "  ok $1 pid=$(alive)" >> $L; fi; T logcat -c; T logcat -b crash -c; }
-while IFS='|' read -r N P URL ORI; do
+while IFS="|" read -r N P URL ORI <&3; do
   [ -z "$N" ] && continue
   echo "== $N $P" >> $L
   ls $N.apk.part* >/dev/null 2>&1 && cat $N.apk.part* > $N.apk
@@ -36,7 +36,7 @@ while IFS='|' read -r N P URL ORI; do
   T shell am force-stop $P
   T shell dumpsys package $P | grep -E "android.permission.*granted" | sort -u > $OUT/$N-perms.txt
   [ -n "$KEEP" ] || T uninstall $P >/dev/null
-done < apps.txt
+done 3< apps.txt
 python3 - <<'Q'
 import glob,os
 from PIL import Image
