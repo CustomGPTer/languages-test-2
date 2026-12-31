@@ -1,0 +1,22 @@
+en_taba en w800dp-h1280dp-xhdpi p1.txt
+en_tabb en w800dp-h1280dp-xhdpi p2.txt
+en_landa en w780dp-h360dp-land-xhdpi p1.txt
+en_landb en w780dp-h360dp-land-xhdpi p2.txt
+en_fonta en w360dp-h780dp-xhdpi p1.txt font=1.3
+en_fontb en w360dp-h780dp-xhdpi p2.txt font=1.3
+de_taba de w800dp-h1280dp-xhdpi p3.txt
+de_tabb de w800dp-h1280dp-xhdpi p4.txt
+de_landa de w780dp-h360dp-land-xhdpi p3.txt
+de_landb de w780dp-h360dp-land-xhdpi p4.txt
+de_fonta de w360dp-h780dp-xhdpi p3.txt font=1.3
+de_fontb de w360dp-h780dp-xhdpi p4.txt font=1.3
+hi_taba hi w800dp-h1280dp-xhdpi p5.txt
+hi_tabb hi w800dp-h1280dp-xhdpi p6.txt
+hi_landa hi w780dp-h360dp-land-xhdpi p5.txt
+hi_landb hi w780dp-h360dp-land-xhdpi p6.txt
+hi_fonta hi w360dp-h780dp-xhdpi p5.txt font=1.3
+hi_fontb hi w360dp-h780dp-xhdpi p6.txt font=1.3
+hi_phonea hi w360dp-h780dp-xhdpi p5.txt
+hi_phoneb hi w360dp-h780dp-xhdpi p6.txt
+hi_smalla hi w320dp-h640dp-xhdpi p5.txt
+hi_smallb hi w320dp-h640dp-xhdpi p6.txt
