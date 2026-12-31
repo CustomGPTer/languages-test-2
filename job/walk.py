@@ -131,7 +131,8 @@ def restore():
     check('the backup is offered in the picker', e is not None, words(q))
     if e is None: back(); return
     mid(e); time.sleep(4)
-    if not front(): b = box(e); at((b[0] + b[2]) // 2, b[1] - 170); time.sleep(4)
+    if not front(): b = box(e); sh(f'input swipe {(b[0] + b[2]) // 2} {b[1] - 170} {(b[0] + b[2]) // 2} {b[1] - 170} 110'); time.sleep(5)
+    if not front(): sh('input keyevent 61; input keyevent 61; input keyevent 61; input keyevent 66'); time.sleep(4)
     shot('restore_after_pick'); print('after picking:', words()[:14], sh('dumpsys activity activities | grep -iE "resumedactivity"').strip()[:160])
     for _ in range(4):
         f = fields()
