@@ -130,7 +130,9 @@ def restore():
     if e is None: tap('Show roots', must=False); tap('Downloads', must=False); time.sleep(3); q = dump(); e = next((e for e in q if 'ymptom' in (e.get('text') or '') and '.pdf' not in e.get('text')), None)
     check('the backup is offered in the picker', e is not None, words(q))
     if e is None: back(); return
-    mid(e); time.sleep(5); shot('restore_after_pick'); print('after picking:', words()[:14], sh('dumpsys activity activities | grep -iE "resumedactivity"').strip()[:160])
+    mid(e); time.sleep(4)
+    if not front(): b = box(e); at((b[0] + b[2]) // 2, b[1] - 170); time.sleep(4)
+    shot('restore_after_pick'); print('after picking:', words()[:14], sh('dumpsys activity activities | grep -iE "resumedactivity"').strip()[:160])
     for _ in range(4):
         f = fields()
         if f: break
@@ -190,7 +192,7 @@ def restart():
     check('the reminder is set again after a restart, without opening the app', PKG in a, a[:200]); start(); tab('Diary'); check('the diary is still there after a restart', on('Migraine'))
 def ends():
     """With the three-button bar, the last thing on a long screen must be able to scroll clear of the buttons."""
-    sh('cmd overlay enable com.android.internal.systemui.navbar.threebutton'); time.sleep(6); start(); bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160)
+    sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(6); start(); bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160)
     def end(where, last):
         for _ in range(14): sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.25)} 160')
         time.sleep(1.5); q = dump(); e = [box(x)[3] for x in q if x.get('package') == PKG and (x.get('text') or '').strip()]; f = find(last, q, exact=False); shot('end_' + where); check(f'{where}: the end is clear of the buttons', bool(e) and max(e) <= bar + 2 and f is not None, (max(e) if e else 0, bar, words(q)[-6:]))
@@ -198,11 +200,11 @@ def ends():
     tab('Today'); tap('Log a symptom'); tap('All'); time.sleep(1); end('all_symptoms', ''); back()
 def buttons_first():
     """A phone that has always used three buttons, so the app starts with them."""
-    sh('cmd overlay enable com.android.internal.systemui.navbar.threebutton'); time.sleep(8); sh(f'am force-stop {PKG}'); start(); print(sh('dumpsys window | grep -iE "navigationbars|NavigationBar.*frame" | head -6')); shot('three_fresh')
+    sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(8); sh(f'am force-stop {PKG}'); start(); print(sh('dumpsys window | grep -iE "navigationbars|NavigationBar.*frame" | head -6')); shot('three_fresh')
     bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160); e = low('More'); check('the bar sits above the three buttons', e is not None and max(box(x)[3] for x in dump() if x.get('text') == 'More') <= bar + 2, box(e) if e is not None else ''); tab('More'); check('More opens', on('Your symptoms') or on('YOUR SYMPTOMS')); shot('three_more')
 def buttons_later():
     """Changed in the phone's settings while the app is open."""
-    sh('cmd overlay disable com.android.internal.systemui.navbar.threebutton; cmd overlay enable com.android.internal.systemui.navbar.gestural'); time.sleep(8); sh(f'am force-stop {PKG}'); start(); shot('gesture'); sh('cmd overlay enable com.android.internal.systemui.navbar.threebutton'); time.sleep(8); shot('three_live'); sh('input keyevent 3'); time.sleep(3); start(); time.sleep(3); shot('three_back'); bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160); m = [box(x)[3] for x in dump() if x.get('text') == 'More']; check('the bar moves up when the buttons change', bool(m) and max(m) <= bar + 2, m); print(sh('dumpsys window | grep -iE "navigationbars|NavigationBar.*frame" | head -6'))
+    sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural'); time.sleep(8); sh(f'am force-stop {PKG}'); start(); shot('gesture'); sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(8); shot('three_live'); sh('input keyevent 3'); time.sleep(3); start(); time.sleep(3); shot('three_back'); bar = H - round(48 * int(re.findall(r'\d+', sh('wm density'))[-1]) / 160); m = [box(x)[3] for x in dump() if x.get('text') == 'More']; check('the bar moves up when the buttons change', bool(m) and max(m) <= bar + 2, m); print(sh('dumpsys window | grep -iE "navigationbars|NavigationBar.*frame" | head -6'))
 def talkback():
     p = sh('pm list packages | grep -i talkback'); 
     if not p.strip(): print('no TalkBack on this image'); return
