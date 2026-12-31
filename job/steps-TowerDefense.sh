@@ -5,7 +5,7 @@ I() { T shell input tap $1 $2; sleep 2; }
 I 1069 421; full $N-c-ring; I 1069 190; shot $N-d-tower; U gold 0 150 2340 940; sleep 2; full $N-e-built1; crash build
 I 1167 559; I 1167 328; shot $N-d-tower2; U gold 0 150 2340 940; sleep 2; full $N-e-built2
 I 2107 1015; sleep 9; full $N-f-wave1; I 772 1015; sleep 12; full $N-f-wave1b; crash wave1
-for w in 2 3 4 5 6 7; do I 2107 1015; sleep 3; for s in "627 450" "824 556" "1355 393" "1404 546" "1560 658"; do set -- $s; I $1 $2; y=$(( $2<323?323:$2 )); I $1 $((y-231)); U gold 0 150 2340 940; T shell input keyevent 4; sleep 1; [ "$w" -gt 3 ] && break; done; shot $N-g-wave$w-a; sleep 9; full $N-g-wave$w; crash wave$w; done
+for w in 2 3 4 5 6 7; do I 2107 1015; sleep 3; for s in "627 450" "824 556" "1355 393" "1404 546" "1560 658"; do set -- $s; I $1 $2; y=$(( $2<323?323:$2 )); I $1 $((y-231)); U gold 0 150 2340 940; T shell input tap 100 700; sleep 1; [ "$w" -gt 3 ] && break; done; shot $N-g-wave$w-a; sleep 9; full $N-g-wave$w; crash wave$w; done
 sleep 25; full $N-h-end; U list; crash end
 T shell input keyevent 4; sleep 3; shot $N-i-back; U list
 T shell am force-stop $P; start; sleep 14; shot $N-j-home

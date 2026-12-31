@@ -1,1 +1,1 @@
-PoolMasterPro|uk.jj.poolmasterpro|-|portrait
+TowerDefense|uk.jj.towerdefense|-|landscape
