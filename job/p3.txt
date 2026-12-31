@@ -1,0 +1,50 @@
+start
+wait 3000
+hook fill
+wait 500
+hook home
+tap Settings
+wait 500
+tap Language
+wait 500
+pages lang
+back
+wait 400
+hook pop
+sh appwidget grantbind --package uk.jj.earshot --user 0
+wait 500
+hook widget1
+wait 1500
+shot widget1
+hook nowidget
+wait 300
+hook widget0
+wait 1500
+shot widget0
+hook nowidget
+hook fill
+hook notify
+wait 800
+sh cmd statusbar expand-notifications
+wait 1500
+shot notes
+sh cmd statusbar collapse
+wait 800
+hook help
+wait 500
+tapto Find a podcast (Discover)
+tapto Add your own podcast
+tapto Bring your podcasts over from Airwave or another app
+tapto The player
+tapto Speed, trim silence and voice boost
+tapto Skip the start and end of episodes
+tapto Show notes and chapters
+tapto Downloads and storage
+tapto Episode lists: sort, hide, search
+tapto Car, Bluetooth, casting and the widget
+tapto Backup and moving to a new phone
+tapto Privacy
+tapto If something isn't working
+top
+wait 300
+pages helpall

@@ -1,0 +1,8 @@
+en_phone1 en w360dp-h780dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_small1 en w320dp-h640dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_phone2 en w360dp-h780dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+en_small2 en w320dp-h640dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
+en_phone3 en w360dp-h780dp-xhdpi p3.txt grant=POST_NOTIFICATIONS
+en_small3 en w320dp-h640dp-xhdpi p3.txt grant=POST_NOTIFICATIONS
+en_tablet1 en w800dp-h1280dp-xhdpi p1.txt grant=POST_NOTIFICATIONS
+en_tablet2 en w800dp-h1280dp-xhdpi p2.txt grant=POST_NOTIFICATIONS
