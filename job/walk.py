@@ -92,12 +92,12 @@ adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(45); sh('input ke
 print('Android API', API, W, H)
 
 def old_build():
-    r = adb('install', '-r', 'job/old.apk'); check('1.0.0 installs', 'Success' in r, r[-80:]); start()
+    r = adb('install', '-r', 'job/old.apk'); check('1.0.1 installs', 'Success' in r, r[-80:]); start()
     for w in ('Get started', 'Next', 'Next'): tap(w)
-    tap('Migraine and headaches', scroll=3); tap('Next'); tap('Next', must=False); tap('Open my diary'); check('1.0.0 opens', on('Log a symptom'))
-    tap('Migraine', scroll=3); time.sleep(1); tap('Save', scroll=4); time.sleep(1); tab('Diary'); check('entry made in 1.0.0', on('Migraine'))
+    tap('Migraine and headaches', scroll=3); tap('Next'); tap('Next', must=False); tap('Open my diary'); check('1.0.1 opens', on('Log a symptom'))
+    tap('Migraine', scroll=3); time.sleep(1); tap('Save', scroll=4); time.sleep(1); tab('Diary'); check('entry made in 1.0.1', on('Migraine'))
 def update():
-    r = adb('install', '-r', 'job/app.apk'); check('1.0.1 installs over it', 'Success' in r, r[-80:]); start(); check('the diary opens after the update', on('Log a symptom')); tab('Diary'); check('the old entry is still there', on('Migraine')); tab('Today'); v = sh(f'dumpsys package {PKG} | grep -m1 versionName'); check('version 1.0.0', '1.0.0' in v, v)
+    r = adb('install', '-r', 'job/app.apk'); check('1.0.2 installs over it', 'Success' in r, r[-80:]); start(); check('the diary opens after the update', on('Log a symptom')); tab('Diary'); check('the old entry is still there', on('Migraine')); tab('Today'); v = sh(f'dumpsys package {PKG} | grep -m1 versionName'); check('version 1.0.2', '1.0.2' in v, v)
 def privacy():
     check('screenshots blocked by default', dark()); tap('Settings'); tap('Screen privacy', scroll=6); time.sleep(1); back(); time.sleep(1); check('screenshots work once turned on', not dark()); shot('today')
 def body():
@@ -241,6 +241,6 @@ def monkey():
     if not front(): start()
     r = sh(f'monkey -p {PKG} --throttle 60 --pct-syskeys 0 --pct-appswitch 4 --pct-flip 0 -s 7 6000', 700); i = r.find('Events injected'); check('6,000 random taps went in without stopping', 'Events injected: 6000' in r, r[-400:]); time.sleep(3); start(); q = dump(); check('it still opens afterwards', front() and any(e.get('package') == PKG for e in q), words(q)); shot('after_monkey')
 STEPS = open('job/steps.txt').read().split() if os.path.exists('job/steps.txt') else []
-for f in [globals()[x] for x in STEPS] or (old_build, update, privacy, body, camera, screens, pdf, backup, restore, thrown_away, bigger, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
+for f in [globals()[x] for x in STEPS] or (old_build, update, privacy, body, camera, screens, backup, restore, pdf, thrown_away, bigger, languages, reminder, restart, calm, ends, talkback, monkey): step(f)
 check('no crashes', not crashed, crashed); a = sh(f'logcat -d | grep -iE "ANR in {PKG}" | head'); check('no freezes', not a.strip(), a)
 print('PASSED:', good[0], ' PROBLEMS:', len(bad)); [print(' -', b[:300]) for b in bad]
