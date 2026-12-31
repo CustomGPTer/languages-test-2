@@ -1,0 +1,19 @@
+de_bigQ de w360dp-h780dp-xhdpi p1.txt font=1.3
+de_smallQ de w320dp-h640dp-xhdpi p1.txt
+ru_smallQ ru w320dp-h640dp-xhdpi p1.txt
+fr_smallQ fr w320dp-h640dp-xhdpi p1.txt
+es_smallQ es w320dp-h640dp-xhdpi p1.txt
+pt_smallQ pt-BR w320dp-h640dp-xhdpi p1.txt
+it_smallQ it w320dp-h640dp-xhdpi p1.txt
+id_smallQ id w320dp-h640dp-xhdpi p1.txt
+de_phoneQ de w360dp-h780dp-xhdpi p1.txt
+ru_phoneQ ru w360dp-h780dp-xhdpi p1.txt
+fr_phoneQ fr w360dp-h780dp-xhdpi p1.txt
+es_phoneQ es w360dp-h780dp-xhdpi p1.txt
+pt_phoneQ pt-BR w360dp-h780dp-xhdpi p1.txt
+it_phoneQ it w360dp-h780dp-xhdpi p1.txt
+tr_phoneQ tr w360dp-h780dp-xhdpi p1.txt
+id_phoneQ id w360dp-h780dp-xhdpi p1.txt
+ru_phoneX ru w360dp-h780dp-xhdpi p2.txt
+en_bigQ en w360dp-h780dp-xhdpi p1.txt font=1.3
+en_smallQ en w320dp-h640dp-xhdpi p1.txt

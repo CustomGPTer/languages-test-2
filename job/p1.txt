@@ -1,0 +1,26 @@
+pref audio-split bool introSeen true
+start
+wait 3200
+hook seed
+finish
+start
+wait 3600
+pages home
+tap @tab_projects
+wait 900
+shot proj
+tap @tab_mixer
+wait 900
+pages mixer
+tap @mix_presets
+shot presets
+dismiss
+tap @export_stems
+shot export
+dismiss
+tap @tab_settings
+wait 600
+shot settings
+tap @manage_separation_models
+wait 600
+pages models
