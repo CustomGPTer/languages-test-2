@@ -1,0 +1,323 @@
+hook fresh
+start
+wait 1500
+pages explore
+tap @articles_near_me
+wait 600
+shot nearby_ask
+hook near
+tap @back
+wait 500
+tap @tab_search
+wait 500
+shot search_empty
+type 0 quantum
+wait 900
+shot search_results
+act PerformImeAction
+wait 900
+shot search_full
+type 0 zzz
+wait 900
+shot search_none
+act PerformImeAction
+wait 900
+shot search_none2
+tap @clear
+wait 300
+tap @tab_saved
+wait 500
+shot saved_empty
+tap @new_list
+wait 500
+shot newlist
+tap @cancel
+wait 400
+tap @tab_history
+wait 500
+shot history_empty
+tap @tab_settings
+wait 500
+pages settings
+tapto @wikipedia_language
+wait 700
+shot wikilang
+back
+wait 500
+top
+tapto @lock_pin
+wait 600
+shot pinset
+tap @cancel
+wait 400
+hook fill
+wait 400
+tap @tab_history
+wait 600
+shot history_full
+tap @clear
+wait 500
+shot dlg_history
+tap @cancel
+wait 400
+tap @private_reading
+wait 600
+shot history_private
+tap @private_reading_is_on
+wait 500
+tap @tab_search
+wait 600
+shot search_recent
+tap @tab_saved
+wait 700
+shot saved_full
+tap @more
+wait 500
+shot saved_menu
+tap @lists
+wait 700
+shot lists
+back
+wait 500
+hook notes
+wait 700
+shot highlights
+tap @back
+wait 500
+tap @tab_settings
+wait 500
+top
+tapto @delete_all_saved_articles
+wait 500
+shot dlg_saved
+tap @cancel
+wait 400
+top
+tapto @clear_history_2
+wait 500
+tap @cancel
+wait 400
+top
+hook torOn
+wait 500
+tapto @hide_from_recent_apps
+top
+wait 300
+pages settor
+hook torClock
+wait 300
+shot tor_clock
+hook torBad
+top
+tap @tab_explore
+wait 700
+shot explore_torbad
+hook torWait
+wait 500
+shot explore_torwait
+hook torUp
+wait 1200
+shot explore_tor
+hook torOff
+wait 1500
+
+hook fresh
+start
+wait 800
+hook earth
+wait 1200
+hook ready
+hook hideweb
+wait 500
+shot article
+tap @save_for_offline
+real 1500
+wait 900
+shot saved_sheet
+back
+wait 500
+tap @more
+wait 500
+shot article_menu
+tap @read_in_another_language
+wait 900
+shot otherlang
+back
+wait 500
+tap @reading_settings
+wait 700
+shot reading
+act Expand
+wait 600
+shot reading2
+act Dismiss
+wait 500
+tap @contents
+wait 700
+shot contents
+back
+wait 500
+hook ref
+wait 700
+shot source
+act Expand
+wait 600
+shot source2
+act Dismiss
+wait 500
+hook ref0
+wait 700
+shot source0
+back
+wait 500
+hook external
+wait 600
+shot leave
+tap @stay_here
+wait 400
+hook preview
+wait 900
+shot preview
+act Expand
+wait 600
+shot preview2
+tap @close
+wait 500
+hook fill
+wait 300
+hook highlight
+wait 700
+shot highlight
+act Expand
+wait 600
+shot highlight2
+act Dismiss
+wait 500
+tap @more
+wait 400
+tap @share
+wait 700
+shot share
+act Expand
+wait 600
+shot share2
+act Dismiss
+wait 500
+tap @more
+wait 400
+tap @find_in_article
+wait 500
+shot find
+type 0 zz
+wait 400
+shot find_none
+tap @close_find
+wait 400
+hook speak
+wait 500
+shot reading_aloud
+hook speakErr
+wait 500
+shot reading_error
+hook hush
+hook note
+hook widgetsEmpty
+wait 400
+shot widgets_empty
+dismiss
+hook widgets
+wait 500
+shot widgets
+dismiss
+hook dump
+hook missing
+wait 900
+hook hideweb
+wait 100
+shot no_article
+back
+wait 400
+back
+wait 400
+hook offline
+hook missing2
+wait 900
+hook hideweb
+wait 100
+shot article_offline
+tap @try_again
+wait 600
+back
+wait 500
+tap @tab_search
+wait 500
+type 0 quantum
+wait 900
+shot search_offline
+tap @tab_explore
+wait 400
+tap @random_article
+wait 500
+
+hook fresh
+hook metered
+hook offline
+start
+wait 700
+shot lock
+tap 1
+tap 1
+tap 1
+tap 1
+wait 200
+tap @unlock
+real 2500
+wait 900
+shot lock_wrong
+tap @forgot_pin
+wait 500
+shot dlg_forgot
+tap @cancel
+wait 300
+tap 1
+tap 2
+tap 3
+tap 4
+wait 200
+tap @unlock
+real 2500
+wait 1500
+shot explore_offline
+tap @tab_settings
+wait 500
+tapto @change_pin
+wait 500
+tap @cancel
+wait 400
+top
+pages setlock
+hook online
+hook fresh
+start uk.jj.wikime.LookupActivity android.intent.extra.PROCESS_TEXT=quantum
+wait 1200
+shot lookup
+finish
+start uk.jj.wikime.LookupActivity android.intent.extra.PROCESS_TEXT=zzz
+wait 1200
+shot lookup_none
+finish
+hook wait30
+start
+wait 500
+shot lock_wait
+
+hook fresh
+start
+wait 1200
+tap @tab_settings
+wait 400
+tapto @app_language
+wait 700
+shot applang
+back
+wait 300

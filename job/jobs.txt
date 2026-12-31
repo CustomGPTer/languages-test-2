@@ -1,0 +1,4 @@
+de_tablet de w800dp-h1280dp-xhdpi p1.txt frames=1 web=0 grant=POST_NOTIFICATIONS
+de_land de w780dp-h360dp-land-xhdpi p1.txt frames=1 web=0 grant=POST_NOTIFICATIONS
+zh_phone zh-CN w360dp-h780dp-xhdpi p1.txt frames=1 web=0 grant=POST_NOTIFICATIONS
+de_phone de w360dp-h780dp-xhdpi p1.txt frames=1 web=0 grant=POST_NOTIFICATIONS
