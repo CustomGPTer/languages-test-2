@@ -1,0 +1,90 @@
+pref garble_settings bool screenshots true
+pref garble_settings bool opening false
+start
+hook clipEmpty
+wait 700
+tap @get_started
+wait 700
+type 0 correct horse battery
+type 1 correct horse battery
+tapto @create_vault
+wait 6000
+shot c01_chats
+tap @tab_decrypt
+wait 500
+shot c02_decrypt
+tap @tab_contacts
+wait 500
+pages c03_contacts
+tap @tab_settings
+wait 500
+pages c04_settings
+hook fill
+wait 700
+tap @tab_contacts
+wait 600
+tapto @pair_a_contact
+wait 900
+pages c05_codes
+back
+wait 600
+top
+tapto Family
+wait 900
+tap Family
+wait 700
+tapto @show_group_code
+wait 700
+pages c06_groupcode
+back
+wait 500
+back
+wait 500
+back
+wait 500
+tap @chats
+wait 500
+tap Sarah_Whitfield
+wait 900
+shot c07_chat
+back
+wait 600
+hook practice
+wait 600
+tap @practice_partner
+wait 800
+shot c08_practice
+back
+wait 600
+tap @tab_contacts
+wait 600
+tapto @practice_partner
+wait 700
+pages c09_partner
+back
+wait 500
+hook sheetText
+wait 1300
+tap @options
+wait 400
+shot c10_sheet
+back
+wait 600
+hook quick
+wait 500
+shot c11_quick
+hook pairCheck
+wait 900
+pages c12_check
+hook pairCheckNoName
+wait 900
+shot c13_check
+hook pairMismatch
+wait 900
+pages c14_mismatch
+hook pairLook
+wait 900
+pages c15_look
+hook opening
+wait 900
+shot c16_opening
