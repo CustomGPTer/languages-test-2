@@ -1,0 +1,51 @@
+start
+wait 4500
+shot explore_1
+tap @tab_search
+wait 700
+type 0 quantum
+wait 3500
+shot search_results
+tap @clear
+wait 400
+tap @tab_settings
+wait 700
+pages settings
+top
+tapto @wikipedia_language
+wait 900
+shot wikilang
+act Dismiss
+wait 700
+top
+hook fill
+wait 400
+hook earth
+wait 6000
+shot article
+tap @reading_settings
+wait 800
+act Expand
+wait 700
+shot reading
+act Dismiss
+wait 700
+js WikiMe.preview('Moon')
+wait 3500
+act Expand
+wait 700
+shot preview
+tap @close
+wait 700
+js WikiMe.highlight('h1')
+wait 900
+act Expand
+wait 700
+shot highlight
+act Dismiss
+wait 700
+back
+wait 800
+tap @tab_saved
+wait 800
+shot saved_full
