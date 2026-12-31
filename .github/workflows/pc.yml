@@ -7,20 +7,21 @@ permissions: {contents: write}
 jobs:
   pc:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-latest, which: Old, name: old}
-          - {os: windows-latest, which: New, name: new}
-          - {os: windows-2022, which: "Old,New", name: w22}
+          - {os: windows-latest, kind: gyro, name: gyro-server}
+          - {os: windows-11-arm, kind: gyro, name: gyro-win11}
+          - {os: windows-latest, kind: onepad, name: onepad-server}
+          - {os: windows-11-arm, kind: onepad, name: onepad-win11}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
-        timeout-minutes: 9
-        env: {WHICH: "${{ matrix.which }}", NAME: "${{ matrix.name }}", LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"}
-        run: ./win/run.ps1
+        timeout-minutes: 25
+        env: {WHICH: "New", NAME: "${{ matrix.name }}", LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"}
+        run: ./win/${{ matrix.kind }}/run.ps1
       - if: always()
         shell: bash
         run: |
