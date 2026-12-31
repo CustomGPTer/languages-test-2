@@ -15,3 +15,4 @@
 19:36:43  PASS  New installs  1.0.4.0
 19:36:44  driver: 
 19:36:46  PASS  New opens  
+19:37:21    so far: FAIL  xbox: connects and gets a controller
