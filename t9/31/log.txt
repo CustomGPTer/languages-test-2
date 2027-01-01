@@ -1,0 +1,45 @@
+20:14:01 Android 31 x86_64,arm64-v8a Unknown command: get-role-holders
+policy files ['/vendor/etc/r_submix_audio_policy_configuration.xml', '/vendor/etc/primary_audio_policy_configuration.xml', '/vendor/etc/audio_effects.xml']
+skip /vendor/etc/r_submix_audio_policy_configuration.xml False
+edited /vendor/etc/primary_audio_policy_configuration.xml 1
+skip /vendor/etc/audio_effects.xml False
+20:14:35 locale 
+20:14:35 earpiece known to the phone: 19 telecom: []
+20:14:40 contact Row: 0 display_name=Mum, data1=07700900111
+20:14:40 -- no CallGuard
+20:14:45     0.5s earpiece | forced=- | telecom=-
+20:14:52    ==> no CallGuard, incoming speaker stayed off: earpiece
+20:14:52 source:android.os.Binder@989fe0b -- pack: com.android.server.telecom -- client: AudioFocus_For_Phone_Ring_And_Calls -- gain: GAIN_TRANSIENT -- flags: LOCK -- loss: none -- notified: true -- limbofalse -- uid: 1000 -- attr: AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x800 tags= bundle=null -- sdk:0
+01-01 20:14:45:293 requestAudioFocus() from uid/pid 1000/2026 AA=USAGE_VOICE_COMMUNICATION/CONTENT_TYPE_SPEECH clientId=AudioFocus_For_Phone_Ring_And_Calls callingPack=com.android.server.telecom req=2 flags=0x4 sdk=0
+Communication route clients:
+Computed Preferred communication device: null
+Applied Preferred communication device: null
+Active communication device: AudioDeviceAttributes: role:output type:earpiece addr:
+mCommunicationStrategyId: 15
+01-01 20:14:10:421 onUpdateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSc
+20:15:36 ##### many calls
+20:15:43 install new.apk Performing Streamed Install
+Success 
+20:16:32 home: ['CallGuard', 'Needs a quick fix', 'The call keeper is off.', 'Fix it now', 'Had a worrying call?', 'Hang up. Then get help.', 'What to do now', 'Call my bank on 159', 'KEPT CALLS']
+20:16:53    out0: ON  [(0.0, 'speaker')]
+20:17:21    out1: ON  [(0.0, 'speaker')]
+20:17:49    out2: ON  [(0.0, 'speaker')]
+20:18:17    out3: ON  [(0.0, 'speaker')]
+20:18:45    out4: ON  [(0.0, 'speaker')]
+20:19:13    out5: ON  [(0.0, 'speaker')]
+20:19:41    out6: ON  [(0.0, 'speaker')]
+20:20:08    out7: ON  [(0.0, 'speaker')]
+20:20:36    out8: ON  [(0.0, 'speaker')]
+20:21:04    out9: ON  [(0.0, 'speaker')]
+20:21:32    out10: ON  [(0.0, 'speaker')]
+20:22:00    out11: ON  [(0.0, 'speaker')]
+20:22:28    out12: ON  [(0.0, 'speaker')]
+20:22:56    out13: ON  [(0.0, 'speaker')]
+20:23:06    ==> out 14 of 14
+20:23:27    in0: ON  [(0.0, 'earpiece'), (2.8, 'speaker')]
+20:23:56    in1: ON  [(0.0, 'earpiece'), (3.0, 'speaker')]
+20:24:25    in2: ON  [(0.0, 'earpiece'), (3.0, 'speaker')]
+20:24:54    in3: ON  [(0.0, 'earpiece'), (3.2, 'speaker')]
+20:25:22    in4: ON  [(0.0, 'earpiece'), (3.0, 'speaker')]
+20:25:31    ==> in 5 of 5
+20:25:31 crashes: 

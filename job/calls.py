@@ -130,13 +130,16 @@ def mic(): return [l.strip()[:200] for l in sh('dumpsys','audio').splitlines() i
 _w=watch
 def watch(sec,name,every=1.5):
     x=_w(sec*.6,name,every); log('   mic:',mic()); return x+_w(sec*.4,name,every)
-sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### many calls'); wake(); unstick(dump()); setup('new.apk',True)
+sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### many calls, phone app starting cold'); wake(); unstick(dump()); setup('new.apk',True)
 sh('logcat','-G','16M'); sh('setprop','log.tag.Telecom','VERBOSE')
 KEEP=r'Telecom|CallAudio|AudioRoute|InCall|Dialer|dialer|ommunicationDevice|AudioDeviceBroker|callguard|Accessib'
 def many(n,kind):
     ok=0
     for k in range(n):
-        num='0207946%04d'%(2000+k+(500 if kind=='in' else 0)); sh('logcat','-c'); name=f'{kind}{k}'
+        num='0207946%04d'%(2000+k+(500 if kind=='in' else 0)); name=f'{kind}{k}'
+        for q in ('com.google.android.dialer','com.android.dialer'): sh('am','force-stop',q)
+        if k%2: service(); time.sleep(2)
+        sh('logcat','-c')
         if kind=='out': sh('am','start','-a','android.intent.action.CALL','-d','tel:'+num); time.sleep(2); emu('gsm','accept',num)
         else: emu('gsm','call',num); time.sleep(4); sh('input','keyevent','5')
         t0=time.time(); seen=[]
@@ -149,5 +152,5 @@ def many(n,kind):
         if oncall(): sh('input','keyevent','6'); time.sleep(1)
         time.sleep(5); wake(); sh('input','keyevent','3'); time.sleep(1)
     log('   ==>',kind,ok,'of',n)
-many(14,'out'); many(5,'in')
+many(20,'out'); many(6,'in')
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])

@@ -1,0 +1,399 @@
+01-01 20:16:35.898 I/TelecomFramework( 8169): UserCallIntentProcessor: sendIntentToDestination: trampoline to Telecom.: UCA.oC@AAA
+01-01 20:16:35.898 I/Telecom ( 2026): : handleCallIntent: handling call intent: TSI.hCI@API
+01-01 20:16:35.899 I/Telecom ( 2026): TelecomSystem: CallerInfoAsyncQuery.startQuery number=*** cookie=TSI.hCI->CILH.sL->CILH.sL@API: TSI.hCI->CILH.sL@API
+01-01 20:16:35.906 I/Telecom ( 2026): TelecomAnalytics: Starting analytics for call TC@2: TSI.hCI@API
+01-01 20:16:35.906 I/Telecom ( 2026): LogUtils: EventRecord added as Call: [Call id=TC@2, state=NEW, tpac=null, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]]: TSI.hCI@API
+01-01 20:16:35.906 I/Telecom ( 2026): Event: RecordEntry TC@2: CREATED, null: TSI.hCI@API
+01-01 20:16:35.907 I/Telecom ( 2026): CallerInfoLookupHelper: There is a previously incomplete query for handle tel:*********00. Adding to listeners for this query.: TSI.hCI@API
+01-01 20:16:35.907 I/Telecom ( 2026): CallerInfoLookupHelper: CI query for handle tel:*********00 has completed; notifying all listeners.: TSI.hCI->CILH.sL->CILH.oQC@API
+01-01 20:16:35.907 I/Telecom ( 2026): Call: CallerInfo received for tel:*********00: android.telecom.CallerInfo@e7b0176 { name null, phoneNumber non-null }: TSI.hCI->CILH.sL->CILH.oQC@API
+01-01 20:16:35.907 I/Telecom ( 2026): CallerInfoLookupHelper: There is no photo for this contact, skipping photo query: TSI.hCI->CILH.sL->CILH.oQC@API
+01-01 20:16:35.908 I/Telecom ( 2026): CallsManager: call outgoing call suggestion service stage: TSI.hCI->CM.fOCP->CM.cOCSS@API
+01-01 20:16:35.908 I/Telecom ( 2026): CallsManager: set outgoing call phone acct stage: TSI.hCI->CM.fOCP->CM.sOCPA@API
+01-01 20:16:35.908 I/Telecom ( 2026): CallsManager: make room for outgoing call stage: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP@API
+01-01 20:16:35.908 I/Telecom ( 2026): CallsManager: dialer phone acct select stage: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA@API
+01-01 20:16:35.908 I/Telecom ( 2026): CallsManager: post acct selection stage: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.908 I/Telecom ( 2026): Event: RecordEntry TC@2: SET_CONNECTING, ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.910 I/Telecom ( 2026): CallsManager: addCall([Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]]): TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.910 I/Telecom ( 2026): TelecomWakeLock: WakeLock already released with id: 26: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.910 I/Telecom ( 2026): InCallWakeLockController: Releasing full wake lock: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.910 I/Telecom ( 2026): CallAudioRouteStateMachine: Message received: UPDATE_SYSTEM_AUDIO_ROUTE=1201, arg1=0: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE@API
+01-01 20:16:35.910 I/Telecom ( 2026): QuiescentEarpieceRoute: Processing message UPDATE_SYSTEM_AUDIO_ROUTE: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE@API
+01-01 20:16:35.913 I/Telecom ( 2026): CallAudioModeStateMachine: Message received: NEW_ACTIVE_OR_DIALING_CALL.: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001@API
+01-01 20:16:35.913 I/Telecom ( 2026): CallAudioModeStateMachine: Audio focus entering SIM CALL state: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001@API
+01-01 20:16:35.913 I/Telecom ( 2026): IncomingCallNotifier: updateIncomingCall: foundIncomingcall = null: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.913 I/Telecom ( 2026): CallDiagnosticServiceController: bindCallDiagnosticService: no package; skip binding.: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.913 I/Telecom ( 2026): InCallController: onCallAdded: [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]]; not bound or connected.: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.914 I/Telecom ( 2026): InCallController: defaultDialer: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl} supportsExternal? true supportsSelfMg?false]: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.914 I/Telecom ( 2026): InCallController: defaultDialer: null: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.914 I/Telecom ( 2026): CarSwappingInCallServiceConnection: chooseInitialInCallService: false => false: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.914 I/Telecom ( 2026): EmergencyCallHelper: ShouldGrantTemporaryLocationPermission, not emergency: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.914 I/Telecom ( 2026): EmergencyInCallServiceConnection: Attempting to bind to InCall [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl} supportsExternal? true supportsSelfMg?false], with Intent { act=android.telecom.InCallService cmp=com.android.dialer/com.android.incallui.InCallServiceImpl (has extras) }: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.915 I/Telecom ( 2026): EmergencyInCallServiceConnection: mCall: [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]], mIsConnected: true: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.915 I/Telecom ( 2026): InCallServiceBindingConnection: Attempting to bind to InCall [ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService} supportsExternal? false supportsSelfMg?true], with Intent { act=android.telecom.InCallService cmp=com.android.bluetooth/.telephony.BluetoothInCallService (has extras) }: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.916 I/Telecom ( 2026): InCallServiceBindingConnection: mCall: [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]], mIsConnected: true: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP@API
+01-01 20:16:35.916 I/Telecom ( 2026): CallRedirectionProcessorHelper: formatNumberToE164, original number: ***: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.916 I/BluetoothInCallService( 2576): BluetoothInCallService is created
+01-01 20:16:35.917 D/BluetoothInCallService( 2576): onCreate
+01-01 20:16:35.918 I/TelecomFramework( 8169): UserCallActivity: onCreate done
+01-01 20:16:35.918 I/BluetoothInCallService( 2576): onBind. Intent: Intent { act=android.telecom.InCallService cmp=com.android.bluetooth/.telephony.BluetoothInCallService (has extras) }
+01-01 20:16:35.919 I/Telecom ( 2026): CallRedirectionProcessorHelper: formatNumberToE164, formatted E164 number: null: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.919 I/Telecom ( 2026): CallRedirectionProcessorHelper: removePostDialDigits, number after being extracted post dial digits: ***: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.919 I/Telecom ( 2026): CallRedirectionProcessorHelper: PackageName is empty. Not performing user-defined call redirection.: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.920 I/Telecom ( 2026): CallRedirectionProcessorHelper: Cannot get carrier componentNameString.: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.920 I/Telecom ( 2026): CallRedirectionProcessor: Can make call redirection with any available service: false: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.920 I/Telecom ( 2026): NewOutgoingCallIntentBroadcaster: Sending NewOutgoingCallBroadcast for [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]] to UserHandle{0}: TSI.hCI->CIP.sNOCI@API
+01-01 20:16:35.920 W/Telecom ( 2026): Logging: Log.endSession was called with no session active.
+01-01 20:16:35.920 I/Telecom ( 2026): CallsManager: Outgoing caller ID complete: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pCSB@API
+01-01 20:16:35.921 I/Telecom ( 2026): InCallController: onConnected to ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}: ICSBC.oSC(cab)@APM
+01-01 20:16:35.921 I/Telecom ( 2026): InCallController: Adding 1 calls to InCallService after onConnected: ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}, including external calls: ICSBC.oSC(cab)@APM
+01-01 20:16:35.921 W/Telecom ( 2026): Call: maybeOnInCallServiceTrackingChanged() request on a call without a connection service.: ICSBC.oSC(cab)@APM
+01-01 20:16:35.921 I/Telecom ( 2026): InCallController: 1 calls sent to InCallService.: ICSBC.oSC(cab)@APM
+01-01 20:16:35.924 I/Telecom ( 2026): CallAudioRouteStateMachine: setSystemAudioState: changing from [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] to [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE@API
+01-01 20:16:35.924 I/Telecom ( 2026): InCallController: Calling onAudioStateChanged, audioState: [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] -> [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE@API
+01-01 20:16:35.924 I/Telecom ( 2026): CallAudioRouteStateMachine: Message received: SWITCH_FOCUS=4001, arg1=2: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.924 I/Telecom ( 2026): QuiescentEarpieceRoute: Processing message SWITCH_FOCUS: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.924 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE, Leaving state QuiescentEarpieceRoute: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.924 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE, Entering state ActiveEarpieceRoute: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.924 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE_EARPIECE, null: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.924 I/Telecom ( 2026): CallAudioRouteStateMachine: turning speaker phone false: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:35.925 D/BluetoothInCallService( 2576): onCallAdded
+01-01 20:16:35.925 D/BluetoothInCallService( 2576): onCallAudioStateChanged, audioState == [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]
+01-01 20:16:35.939 I/Dialer  ( 2698): AudioModeProvider.getApproximatedAudioRoute - Routing to earpiece
+01-01 20:16:35.939 I/Dialer  ( 2698): ProximitySensor.updateProximitySensorMode - screenOnImmediately: false, dialPadVisible: false, offHook: false, horizontal: false, uiShowing: false, audioRoute: EARPIECE
+01-01 20:16:35.939 I/Dialer  ( 2698): ProximitySensor.turnOffProximitySensor - wake lock already released
+01-01 20:16:35.939 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: NO_CALLS -> NO_CALLS
+01-01 20:16:35.939 I/Dialer  ( 2698): VideoPauseController.setUp - enter
+01-01 20:16:35.943 I/Dialer  ( 2698): InCallPresenter.setBoundAndWaitingForOutgoingCall - setBoundAndWaitingForOutgoingCall: true
+01-01 20:16:35.956 I/ActivityTaskManager( 2026): START u0 {act=android.intent.action.MAIN flg=0x10040000 cmp=com.android.dialer/com.android.incallui.InCallActivity (has extras)} from uid 10097
+01-01 20:16:35.956 W/ActivityTaskManager( 2026): Background activity start for com.android.dialer allowed because SYSTEM_ALERT_WINDOW permission is granted.
+01-01 20:16:36.006 I/Telecom ( 2026): CallAudioRouteStateMachine: setSystemAudioState: changing from [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] to [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:36.006 I/Telecom ( 2026): InCallController: Calling onAudioStateChanged, audioState: [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] -> [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: TSI.hCI->CM.fOCP->CM.sOCPA->CM.dSMCP->CM.dSPA->CM.pASP->CAMSM.pM_2001->CARSM.pM_SWITCH_FOCUS@API
+01-01 20:16:36.021 I/BluetoothInCallService( 2576): updateHeadsetWithCallState numActive 0, numHeld 0, callState 2, ringing type 128
+01-01 20:16:36.021 I/BluetoothInCallService( 2576): updateHeadsetWithCallState numActive 0, numHeld 0, callState 3, ringing type 128
+01-01 20:16:36.022 V/SplashScreenExceptionList( 2026): SplashScreen checking exception for package com.android.dialer (target sdk:29) -> false
+01-01 20:16:36.022 D/StartingSurfaceDrawer( 2185): addSplashScreen com.android.dialer theme=7f1201c6 task=13 suggestType=3
+01-01 20:16:36.041 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:36.041 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:36.041 I/Dialer  ( 2698): StubFeedbackModule.provideCallFeedbackListener - returning stub
+01-01 20:16:36.067 I/Telecom ( 2026): InCallController: onConnected to ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}: ICSBC.oSC(cad)@APY
+01-01 20:16:36.067 I/Telecom ( 2026): InCallController: trackCallingUserInterfaceStarted: com.android.dialer is now calling UX.: ICSBC.oSC(cad)@APY
+01-01 20:16:36.067 I/Telecom ( 2026): InCallController: Adding 1 calls to InCallService after onConnected: ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, including external calls: ICSBC.oSC(cad)@APY
+01-01 20:16:36.067 W/Telecom ( 2026): Call: maybeOnInCallServiceTrackingChanged() request on a call without a connection service.: ICSBC.oSC(cad)@APY
+01-01 20:16:36.067 I/Telecom ( 2026): InCallController: 1 calls sent to InCallService.: ICSBC.oSC(cad)@APY
+01-01 20:16:36.085 I/Dialer  ( 2698): UiListener.create - creating new UiListener for preferredAccountWorkerResultListener
+01-01 20:16:36.128 I/Dialer  ( 2698): InCallActivity.getShouldShowVideoUi - null call
+01-01 20:16:36.128 I/Dialer  ( 2698): InCallActivity.getShouldShowRttUi - null call
+01-01 20:16:36.128 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: false, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:36.132 I/Dialer  ( 2698): InCallFragment.onCreateView
+01-01 20:16:36.144 I/Telecom ( 2026): NewOutgoingCallBroadcastIntentReceiver: Received new-outgoing-call-broadcast for [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=null, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]] with data ***: NOCBIR.oR@APc
+01-01 20:16:36.146 I/Telecom ( 2026): NewOutgoingCallIntentBroadcaster: Placing call immediately instead of waiting for OutgoingCallBroadcastReceiver: NOCBIR.oR@APc
+01-01 20:16:36.146 I/Telecom ( 2026): CallsManager: Creating a new outgoing call with handle: tel:*********00: NOCBIR.oR@APc
+01-01 20:16:36.170 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: NOCBIR.oR@APc
+01-01 20:16:36.170 I/Telecom ( 2026): CreateConnectionProcessor: Trying attempt CallAttemptRecord(ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0},ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}): NOCBIR.oR@APc
+01-01 20:16:36.170 I/Telecom ( 2026): ConnectionServiceFocusManager: handleRequestFocus req = com.android.server.telecom.ConnectionServiceFocusManager$FocusRequest@e140899: NOCBIR.oR->CSFM.rF@APc
+01-01 20:16:36.170 I/Telecom ( 2026): Logging.Events: Non-call EVENT: BIND_CS, ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}: NOCBIR.oR->CSFM.rF@APc
+01-01 20:16:36.171 I/Dialer  ( 2698): InCallFragment.onViewCreated
+01-01 20:16:36.171 I/Dialer  ( 2698): CallCardPresenter.constructor
+01-01 20:16:36.172 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 2, connectionLabel: null
+01-01 20:16:36.173 I/Dialer  ( 2698): CallCardPresenter.onInCallScreenReady
+01-01 20:16:36.173 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:36.173 I/Dialer  ( 2698): InCallPresenter.updateActivity - UI Initialized
+01-01 20:16:36.327 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: PENDING_OUTGOING -> PENDING_OUTGOING
+01-01 20:16:36.331 I/Dialer  ( 2698): ProximitySensor.updateProximitySensorMode - screenOnImmediately: false, dialPadVisible: false, offHook: true, horizontal: false, uiShowing: false, audioRoute: EARPIECE
+01-01 20:16:36.332 I/Dialer  ( 2698): ProximitySensor.turnOnProximitySensor - acquiring wake lock
+01-01 20:16:36.332 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 2, connectionLabel: null
+01-01 20:16:36.332 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:36.333 I/Dialer  ( 2698): ProximitySensor.updateProximitySensorMode - screenOnImmediately: false, dialPadVisible: false, offHook: true, horizontal: false, uiShowing: true, audioRoute: EARPIECE
+01-01 20:16:36.333 I/Dialer  ( 2698): ProximitySensor.turnOnProximitySensor - wake lock already acquired
+01-01 20:16:36.333 I/Dialer  ( 2698): InCallPresenter.refreshMuteState - refreshMuteStateAfterAddCall: false addCallClicked: false
+01-01 20:16:36.333 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:36.333 I/Dialer  ( 2698): InCallActivity.getShouldShowVideoUi - null call
+01-01 20:16:36.333 I/Dialer  ( 2698): InCallActivity.getShouldShowRttUi - null call
+01-01 20:16:36.333 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:36.334 I/Dialer  ( 2698): InCallActivity.onPseudoScreenStateChanged - isOn: true
+01-01 20:16:36.337 I/Dialer  ( 2698): InCallFragment.setPrimary - PrimaryInfo, number: null, name: null, location: null, label: null, photo: null, photoType: 0, isPhotoVisible: false, MultimediaData: null
+01-01 20:16:36.359 I/Telecom ( 2026): ConnectionServiceWrapper: createConnection([Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]]) via ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}.: NOCBIR.oR->CSFM.rF@APc
+01-01 20:16:36.430 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:36.441 I/Telecom ( 2026): ServiceBinderConnection: Service bound ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}: SBC.oSC(cap)@APk
+01-01 20:16:36.441 I/Telecom ( 2026): Logging.Events: Non-call EVENT: CS_BOUND, ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}: SBC.oSC(cap)@APk
+01-01 20:16:36.443 I/Telecom ( 2026): Event: RecordEntry TC@2: START_CONNECTION, tel:*********00 via:com.android.phone: SBC.oSC(cap)@APk
+01-01 20:16:36.446 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:36.446 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, CONNECTING, [Capabilities:], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:36.446 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: PENDING_OUTGOING -> PENDING_OUTGOING
+01-01 20:16:36.448 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:36.448 I/Dialer  ( 2698): InCallFragment.setPrimary - PrimaryInfo, number: ***********, name: Redacted-11-chars, location: null, label: null, photo: null, photoType: 0, isPhotoVisible: true, MultimediaData: null
+01-01 20:16:36.448 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:36.451 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:36.451 I/Dialer  ( 2698): InCallFragment.setPrimary - PrimaryInfo, number: ***********, name: Redacted-11-chars, location: null, label: null, photo: null, photoType: 0, isPhotoVisible: true, MultimediaData: null
+01-01 20:16:36.451 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:36.452 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 13, connectionLabel: 
+01-01 20:16:36.452 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:36.454 I/Dialer  ( 2698): CallCardPresenter.maybeSendAccessibilityEvent - schedule accessibility announcement
+01-01 20:16:36.454 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: true, videoCanPause: false, isInBackground: false
+01-01 20:16:36.454 I/Dialer  ( 2698): VideoPauseController.onPrimaryCallChanged - new call: [DialerCall_1, CONNECTING, [Capabilities:], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1], old call: null, mIsInBackground: false
+01-01 20:16:36.454 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:36.455 I/Dialer  ( 2698): InCallPresenter.setBoundAndWaitingForOutgoingCall - setBoundAndWaitingForOutgoingCall: false
+01-01 20:16:36.455 I/Dialer  ( 2698): ProximitySensor.updateProximitySensorMode - screenOnImmediately: false, dialPadVisible: false, offHook: true, horizontal: false, uiShowing: true, audioRoute: EARPIECE
+01-01 20:16:36.455 I/Dialer  ( 2698): ProximitySensor.turnOnProximitySensor - wake lock already acquired
+01-01 20:16:36.455 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:36.462 I/Dialer  ( 2698): InCallFragment.onButtonGridCreated - InCallUiReady
+01-01 20:16:36.464 I/Dialer  ( 2698): InCallFragment.setAudioState - audioState: [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]
+01-01 20:16:36.493 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: (...->CS.aCSA->H.CS.aCSA)->CSW.qRCS(cap)@E-E-APk
+01-01 20:16:36.493 W/Telecom ( 2026): ConnectionServiceWrapper: call provider also detected as SIM call manager: [ConnectionServiceWrapper componentName=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}]: (...->CS.aCSA->H.CS.aCSA)->CSW.qRCS(cap)@E-E-APk
+01-01 20:16:36.562 I/TelecomFramework( 2353): TelephonyConnectionService: createConnection, callManagerAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, callId: TC@2_1, request: ConnectionRequest xxxxxxxxxxxxxxx Bundle[android.telecom.extra.START_CALL_WITH_VIDEO_STATE=0, android.telecom.extra.CALL_TELECOM_ROUTING_END_TIME_MILLIS=188385, android.telecom.extra.CALL_TELECOM_ROUTING_START_TIME_MILLIS=188384, ] isAdhocConf: N, isIncoming: false, isUnknown: false, isLegacyHandover: false, isHandover: false,  addSelfManaged: true: (SBC.oSC)->CS.crCo->H.CS.crCo->H.CS.crCo.pICR(cap/cast)@E-APk
+01-01 20:16:36.741 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): Event: RecordEntry TC@2: CAPABILITY_CHANGE, Current: [[ sup_hld mut !v2a]], Removed [[]], Added [[ sup_hld mut !v2a]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.742 I/Telecom ( 2026): CallAudioModeStateMachine: Message received: FOREGROUND_VOIP_MODE_CHANGE.: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CAMSM.pM_4001(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.743 I/Telecom ( 2026): CallsManager: setCallState CONNECTING -> DIALING, call: [Call id=TC@2, state=CONNECTING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.744 I/Telecom ( 2026): Event: RecordEntry TC@2: SET_DIALING, successful outgoing call: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.745 I/Telecom ( 2026): TelecomWakeLock: WakeLock already released with id: 26: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.745 I/Telecom ( 2026): InCallWakeLockController: Releasing full wake lock: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.745 I/Telecom ( 2026): CallAudioModeStateMachine: Message received: NEW_ACTIVE_OR_DIALING_CALL.: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CAMSM.pM_2001(cap/cast)@E-E-APk
+01-01 20:16:36.747 I/Telecom ( 2026): PhoneStateBroadcaster: Broadcasted state change: 2: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.747 I/Telecom ( 2026): IncomingCallNotifier: updateIncomingCall: foundIncomingcall = null: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.747 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.747 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.747 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.748 I/Telecom ( 2026): CallAudioRouteStateMachine: Message received: UPDATE_SYSTEM_AUDIO_ROUTE=1201, arg1=0: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE(cap/cast)@E-E-APk
+01-01 20:16:36.748 I/Telecom ( 2026): ActiveEarpieceRoute: Processing message UPDATE_SYSTEM_AUDIO_ROUTE: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE(cap/cast)@E-E-APk
+01-01 20:16:36.748 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.748 I/Telecom ( 2026): CallsManager: setCallState DIALING -> DIALING, call: [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-APk
+01-01 20:16:36.752 I/Telecom ( 2026): CallAudioRouteStateMachine: setSystemAudioState: changing from [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] to [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE(cap/cast)@E-E-APk
+01-01 20:16:36.752 I/Telecom ( 2026): InCallController: Calling onAudioStateChanged, audioState: [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] -> [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: (...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE(cap/cast)@E-E-APk
+01-01 20:16:36.800 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sSH(cap)@AQQ
+01-01 20:16:36.800 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sSH(cap)@AQQ
+01-01 20:16:36.801 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AQU
+01-01 20:16:36.801 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AQU
+01-01 20:16:36.802 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AQY
+01-01 20:16:36.802 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AQY
+01-01 20:16:36.853 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sSH(cap)@AQc
+01-01 20:16:36.854 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sSH(cap)@AQc
+01-01 20:16:36.854 I/TelecomFramework( 2353): TelephonyConnectionService: notifyCreateConnectionComplete TC@2_1: (...->CSW.hCCC)->CS.crCoC->H.CS.crCoC(cap/cast)@E-E-E-APk
+01-01 20:16:36.855 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AQg
+01-01 20:16:36.855 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AQg
+01-01 20:16:36.855 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AQk
+01-01 20:16:36.855 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AQk
+01-01 20:16:36.856 I/TelecomFramework( 2353): TelephonyConnectionService: onAudioStateChanged TC@2_1 [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: (...->CSW.hCCC->CARSM.pM_UPDATE_SYSTEM_AUDIO_ROUTE)->CS.cASC->H.CS.cASC(cap/cast/cast)@E-E-E-APk
+01-01 20:16:37.075 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:37.075 I/Dialer  ( 2698): InCallFragment.setPrimary - PrimaryInfo, number: ***********, name: Redacted-11-chars, location: Redacted-0-chars, label: null, photo: null, photoType: 0, isPhotoVisible: true, MultimediaData: null
+01-01 20:16:37.075 I/Dialer  ( 2698): CallCardPresenter.getLocationFragment - shouldn't show location
+01-01 20:16:37.083 W/InputManager-JNI( 2026): Input channel object '17872d6 Splash Screen com.android.dialer (client)' was disposed without first being removed with the input manager!
+01-01 20:16:37.100 I/Dialer  ( 2698): CallCardPresenter.sendAccessibilityEventRunnable - still should send: false
+01-01 20:16:37.104 I/ActivityTaskManager( 2026): Displayed com.android.dialer/com.android.incallui.InCallActivity: +1s127ms
+01-01 20:16:37.119 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.139 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.139 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, DIALING, [Capabilities: CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:37.139 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: PENDING_OUTGOING -> OUTGOING
+01-01 20:16:37.178 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.197 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - notificationType=1
+01-01 20:16:37.197 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - displaying notification for 1
+01-01 20:16:37.210 I/ActivityManager( 2026): Background started FGS: Allowed [callingPackage: uk.jj.callguard; callingUid: 10145; uidState: BFGS; intent: Intent { act=uk.jj.callguard.START cmp=uk.jj.callguard/.capture.RecordService }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null]
+01-01 20:16:37.243 W/ProcessStats( 2026): Tracking association SourceState{73a84ad system/1000 BTopFgs #11679} whose proc state 2 is better than process ProcessState{32563e2 uk.jj.callguard/10145 pkg=uk.jj.callguard} proc state 3 (34 skipped)
+01-01 20:16:37.250 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.251 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.251 I/Dialer  ( 2698): CallCardPresenter.maybeSendAccessibilityEvent - schedule accessibility announcement
+01-01 20:16:37.251 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:37.251 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.253 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.254 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.255 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.255 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.263 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.263 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, DIALING, [Capabilities: CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:37.263 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: OUTGOING -> OUTGOING
+01-01 20:16:37.270 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.276 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.277 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.277 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:37.278 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.278 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.279 D/InterruptionStateProvider( 2185): No bubble up: not allowed to bubble: 0|com.android.dialer|1|null|10097
+01-01 20:16:37.279 D/InterruptionStateProvider( 2185): No heads up: unimportant notification: 0|com.android.dialer|1|null|10097
+01-01 20:16:37.279 D/PeopleSpaceWidgetMgr( 2185): Sbn doesn't contain valid PeopleTileKey: null/0/com.android.dialer
+01-01 20:16:37.282 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.283 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.283 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.284 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.284 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, DIALING, [Capabilities: CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:37.284 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: OUTGOING -> OUTGOING
+01-01 20:16:37.287 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.295 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.295 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.295 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:37.296 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.296 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.318 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.318 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.318 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.319 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.319 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, DIALING, [Capabilities: CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:37.319 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: OUTGOING -> OUTGOING
+01-01 20:16:37.320 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.322 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.323 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.323 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:37.323 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.323 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.326 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:37.326 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, DIALING, [Capabilities: CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:37.327 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: OUTGOING -> OUTGOING
+01-01 20:16:37.327 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.339 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.339 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.340 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:37.340 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.341 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:37.342 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 6, connectionLabel: 
+01-01 20:16:37.343 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:37.666 I/Dialer  ( 2698): CallButtonPresenter.setAudioRoute - sending new audio route: SPEAKER
+01-01 20:16:37.667 I/Telecom ( 2026): CallAudioRouteStateMachine: Message received: USER_SWITCH_SPEAKER=1104, arg1=0: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.667 I/Telecom ( 2026): ActiveEarpieceRoute: Processing message USER_SWITCH_SPEAKER: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.667 I/Telecom ( 2026): CallAudioRouteStateMachine: turning speaker phone true: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.698 I/AS.AudioDeviceBroker( 2026): setCommunicationRouteForClient for pid: 2026 device: AudioDeviceAttributes: role:output type:speaker addr: from API: setSpeakerphoneOn(true) from u/pid:1000/2026
+01-01 20:16:37.698 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE, Leaving state ActiveEarpieceRoute: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.698 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE, Entering state ActiveSpeakerRoute: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.699 I/Telecom ( 2026): Event: RecordEntry TC@2: AUDIO_ROUTE_SPEAKER, null: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.699 I/Telecom ( 2026): CallAudioRouteStateMachine: setSystemAudioState: changing from [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] to [AudioState isMuted: false, route: SPEAKER, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.699 I/Telecom ( 2026): InCallController: Calling onAudioStateChanged, audioState: [AudioState isMuted: false, route: EARPIECE, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []] -> [AudioState isMuted: false, route: SPEAKER, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER(cad)@ATk
+01-01 20:16:37.699 D/BluetoothInCallService( 2576): onCallAudioStateChanged, audioState == [AudioState isMuted: false, route: SPEAKER, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]
+01-01 20:16:37.699 I/Dialer  ( 2698): ProximitySensor.updateProximitySensorMode - screenOnImmediately: true, dialPadVisible: false, offHook: true, horizontal: false, uiShowing: true, audioRoute: SPEAKER
+01-01 20:16:37.699 I/Dialer  ( 2698): ProximitySensor.turnOffProximitySensor - releasing wake lock
+01-01 20:16:37.703 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - notificationType=1
+01-01 20:16:37.703 I/TelecomFramework( 2353): TelephonyConnectionService: onAudioStateChanged TC@2_1 [AudioState isMuted: false, route: SPEAKER, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]: (ICA.sAR->CARSM.pM_USER_SWITCH_SPEAKER)->CS.cASC->H.CS.cASC(cad/cast)@E-ATk
+01-01 20:16:37.710 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - displaying notification for 1
+01-01 20:16:37.711 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:37.711 I/Dialer  ( 2698): InCallFragment.setAudioState - audioState: [AudioState isMuted: false, route: SPEAKER, supportedRouteMask: EARPIECE, SPEAKER, activeBluetoothDevice: [null], supportedBluetoothDevices: []]
+01-01 20:16:37.755 I/Dialer  ( 2698): CallCardPresenter.sendAccessibilityEventRunnable - still should send: false
+01-01 20:16:37.758 D/InterruptionStateProvider( 2185): No bubble up: not allowed to bubble: 0|com.android.dialer|1|null|10097
+01-01 20:16:37.758 D/InterruptionStateProvider( 2185): No heads up: unimportant notification: 0|com.android.dialer|1|null|10097
+01-01 20:16:37.784 D/PeopleSpaceWidgetMgr( 2185): Sbn doesn't contain valid PeopleTileKey: null/0/com.android.dialer
+01-01 20:16:37.858 I/Telecom ( 2026): CallAudioRouteStateMachine: Message received: SPEAKER_ON=1006, arg1=0: CARSM.mSPCR->CARSM.pM_SPEAKER_ON@ATs
+01-01 20:16:37.858 I/Telecom ( 2026): ActiveSpeakerRoute: Processing message SPEAKER_ON: CARSM.mSPCR->CARSM.pM_SPEAKER_ON@ATs
+01-01 20:16:37.940 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:38.596 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:38.790 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sSH(cap)@AT8
+01-01 20:16:38.791 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sSH(cap)@AT8
+01-01 20:16:38.792 I/Telecom ( 2026): CallsManager: markCallAsActive, isSelfManaged: false: CSW.sA(cap)@AUA
+01-01 20:16:38.792 I/Telecom ( 2026): CallsManager: setCallState DIALING -> ACTIVE, call: [Call id=TC@2, state=DIALING, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sA(cap)@AUA
+01-01 20:16:38.792 I/Telecom ( 2026): Event: RecordEntry TC@2: SET_ACTIVE, active set explicitly: CSW.sA(cap)@AUA
+01-01 20:16:38.792 I/Telecom ( 2026): InCallController: onCanAddCallChanged : true: CSW.sA(cap)@AUA
+01-01 20:16:38.792 I/Telecom ( 2026): TelecomWakeLock: WakeLock already released with id: 26: CSW.sA(cap)@AUA
+01-01 20:16:38.792 I/Telecom ( 2026): InCallWakeLockController: Releasing full wake lock: CSW.sA(cap)@AUA
+01-01 20:16:38.793 I/Telecom ( 2026): IncomingCallNotifier: updateIncomingCall: foundIncomingcall = null: CSW.sA(cap)@AUA
+01-01 20:16:38.793 I/Telecom ( 2026): CallAudioModeStateMachine: Message received: NEW_ACTIVE_OR_DIALING_CALL.: CSW.sA->CAMSM.pM_2001(cap)@AUA
+01-01 20:16:38.793 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sA(cap)@AUA
+01-01 20:16:38.793 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sA(cap)@AUA
+01-01 20:16:38.793 I/Telecom ( 2026): Event: RecordEntry TC@2: CONF_CALLS_CHANGED, : CSW.sCC(cap)@AUE
+01-01 20:16:38.793 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sCC(cap)@AUE
+01-01 20:16:38.794 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sCC(cap)@AUE
+01-01 20:16:38.794 I/BluetoothInCallService( 2576): updateHeadsetWithCallState numActive 1, numHeld 0, callState 6, ringing type 128
+01-01 20:16:38.794 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ sup_hld mut !v2a], prop=[]]: CSW.sSH(cap)@AUI
+01-01 20:16:38.794 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sSH(cap)@AUI
+01-01 20:16:38.794 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ hld sup_hld mut !v2a], prop=[]]: CSW.sCC(cap)@AUM
+01-01 20:16:38.794 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.sCC(cap)@AUM
+01-01 20:16:38.794 I/Telecom ( 2026): Event: RecordEntry TC@2: CAPABILITY_CHANGE, Current: [[ hld sup_hld mut !v2a]], Removed [[]], Added [[ hld]]: CSW.sCC(cap)@AUM
+01-01 20:16:38.795 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.796 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ hld sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AUg
+01-01 20:16:38.797 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AUg
+01-01 20:16:38.797 I/Telecom ( 2026): InCallController: Sending updateCall [Call id=TC@2, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}, handle=tel:*********00, vidst=A, childs(0), has_parent(false), cap=[ hld sup_hld mut !v2a], prop=[]]: CSW.rE(cap)@AUk
+01-01 20:16:38.797 I/Telecom ( 2026): InCallController: Components updated: [ComponentInfo{com.android.dialer/com.android.incallui.InCallServiceImpl}, ComponentInfo{com.android.bluetooth/com.android.bluetooth.telephony.BluetoothInCallService}]: CSW.rE(cap)@AUk
+01-01 20:16:38.812 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.817 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.817 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, ACTIVE, [Capabilities: CAPABILITY_HOLD CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:38.817 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: OUTGOING -> INCALL
+01-01 20:16:38.819 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.829 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - notificationType=1
+01-01 20:16:38.830 I/Dialer  ( 2698): StatusBarNotifier.buildAndSendNotification - displaying notification for 1
+01-01 20:16:38.833 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 3, connectionLabel: 
+01-01 20:16:38.833 I/Dialer  ( 2698): ContactGridManager.updateBottomRow - starting timer with base: 191267
+01-01 20:16:38.833 D/InterruptionStateProvider( 2185): No bubble up: not allowed to bubble: 0|com.android.dialer|1|null|10097
+01-01 20:16:38.834 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.834 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:38.834 D/InterruptionStateProvider( 2185): No heads up: unimportant notification: 0|com.android.dialer|1|null|10097
+01-01 20:16:38.834 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:38.834 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:38.835 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.835 I/Dialer  ( 2698): DialerCall.updateCallTiming - state is already active
+01-01 20:16:38.835 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.835 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, ACTIVE, [Capabilities: CAPABILITY_HOLD CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:38.835 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: INCALL -> INCALL
+01-01 20:16:38.836 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.837 D/PeopleSpaceWidgetMgr( 2185): Sbn doesn't contain valid PeopleTileKey: null/0/com.android.dialer
+01-01 20:16:38.839 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 3, connectionLabel: 
+01-01 20:16:38.841 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.841 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:38.842 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:38.842 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:38.842 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.843 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 3, connectionLabel: 
+01-01 20:16:38.844 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.844 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:38.845 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.845 I/Dialer  ( 2698): DialerCall.updateCallTiming - state is already active
+01-01 20:16:38.853 I/Dialer  ( 2698): ImsVideoCall.isAvailable - null video call
+01-01 20:16:38.853 I/Dialer  ( 2698): CallList.onUpdateCall - [DialerCall_1, ACTIVE, [Capabilities: CAPABILITY_HOLD CAPABILITY_SUPPORT_HOLD CAPABILITY_MUTE CAPABILITY_CANNOT_DOWNGRADE_VIDEO_TO_AUDIO], [Properties:], children:[], parent:null, conferenceable:[], videoState:Audio Only, mSessionModificationState:0, CameraDir:-1]
+01-01 20:16:38.853 I/Dialer  ( 2698): InCallPresenter.onCallListChange - Phone switching state: INCALL -> INCALL
+01-01 20:16:38.854 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.866 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 3, connectionLabel: 
+01-01 20:16:38.867 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.867 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:38.867 I/Dialer  ( 2698): VideoPauseController.onStateChange - hasPrimaryCallChanged: false, videoCanPause: false, isInBackground: false
+01-01 20:16:38.867 I/Dialer  ( 2698): ReturnToCallController.hide - hide() called without calling show()
+01-01 20:16:38.867 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.871 I/Dialer  ( 2698): InCallFragment.setCallState - PrimaryCallState, state: 3, connectionLabel: 
+01-01 20:16:38.872 I/Dialer  ( 2698): DialerCall.isVoipCallNotSupportedBySpeakeasy - callid was empty
+01-01 20:16:38.872 I/Dialer  ( 2698): InCallActivity.showMainInCallFragment - shouldShowAnswerUi: false, shouldShowRttUi: false, shouldShowVideoUi: false, shouldShowSpeakEasyUi: false, didShowAnswerScreen: false, didShowInCallScreen: true, didShowRttCallScreen: false, didShowVideoCallScreen: false, didShowSpeakEasyScreen: false
+01-01 20:16:39.231 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:39.871 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:40.506 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:41.139 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:41.779 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:42.421 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:43.051 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:43.238 I/Dialer  ( 2698): OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+01-01 20:16:43.238 I/Dialer  ( 2698): RetryPolicy - discarding deferred status: configuration_state=4
+01-01 20:16:43.239 I/Dialer  ( 2698): VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+01-01 20:16:43.240 I/Dialer  ( 2698): VvmTaskReceiver - task received
+01-01 20:16:43.240 I/Dialer  ( 2698): VvmTaskReceiver - TaskExecutor already running
+01-01 20:16:43.240 I/Dialer  ( 2698): Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+01-01 20:16:43.240 I/Dialer  ( 2698): RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@29ec489 queued, executing in 5000
+01-01 20:16:43.240 I/Dialer  ( 2698): VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@29ec489 added
+01-01 20:16:43.240 I/Dialer  ( 2698): VvmTaskExecutor - minimal wait time:5000
+01-01 20:16:43.240 I/Dialer  ( 2698): VvmTaskExecutor - sleep for 5000 millis
+01-01 20:16:43.680 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:44.312 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:44.939 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:45.589 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:46.221 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:46.861 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:47.326 D/InterruptionStateProvider( 2185): No bubble up: not allowed to bubble: 0|uk.jj.callguard|41|null|10145
+01-01 20:16:47.326 D/InterruptionStateProvider( 2185): No heads up: unimportant notification: 0|uk.jj.callguard|41|null|10145
+01-01 20:16:47.327 D/PeopleSpaceWidgetMgr( 2185): Sbn doesn't contain valid PeopleTileKey: null/0/uk.jj.callguard
+01-01 20:16:47.494 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:48.125 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:48.241 I/Dialer  ( 2698): VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@29ec489
+01-01 20:16:48.241 I/Dialer  ( 2698): PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+01-01 20:16:48.246 W/ProcessStats( 2026): Tracking association SourceState{73a84ad system/1000 BTopFgs #11743} whose proc state 2 is better than process ProcessState{32563e2 uk.jj.callguard/10145 pkg=uk.jj.callguard} proc state 3 (20 skipped)
+01-01 20:16:48.251 I/Dialer  ( 2698): VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+01-01 20:16:48.251 I/Dialer  ( 2698): OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+01-01 20:16:48.261 W/BroadcastQueue( 2026): Permission Denial: broadcasting Intent { act=com.android.voicemailomtp.sms.REQUEST_SENT flg=0x10 pkg=com.android.dialer } from com.android.dialer (pid=-1, uid=10097) requires com.android.dialer.permission.DIALER_ORIGIN due to registered receiver BroadcastFilter{2df782 10097/u0 ReceiverList{9c0a2cd 2698 com.android.dialer/10097/u0 remote:70f1064}}
+01-01 20:16:48.754 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:49.403 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:50.034 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:50.662 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:51.293 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:51.938 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:52.582 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
+01-01 20:16:53.222 I/Telecom ( 2026): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null
