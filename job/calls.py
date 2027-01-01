@@ -17,9 +17,13 @@ def dump():
             b=list(map(int,re.findall(r'\d+',n.get('bounds')))); out.append((n.get('text') or '',n.get('content-desc') or '',((b[0]+b[2])//2,(b[1]+b[3])//2),n.get('package'),n.get('resource-id')))
     except Exception as e: log('dump failed',e,x[:80])
     return out
-def tap(text,tries=8):
+def unstick(d):
+    w=[x for x in d if x[0]=='Wait']
+    if w: log('   (system dialog closed)'); sh('input','tap',*map(str,w[0][2])); time.sleep(4); return dump()
+    return d
+def tap(text,tries=10):
     for _ in range(tries):
-        for t,d,c,p,i in dump():
+        for t,d,c,p,i in unstick(dump()):
             if t==text or d==text: sh('input','tap',str(c[0]),str(c[1])); time.sleep(1); return True
         time.sleep(1)
     log('NOT FOUND',text,[x[0] for x in dump()][:12]); return False
@@ -69,7 +73,7 @@ def hang(num):
 def kept(name):
     """What CallGuard says about the newest call."""
     sh('am','force-stop','com.google.android.dialer'); sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(5)
-    d=dump(); texts=[x[0] for x in d if x[0]]
+    d=unstick(dump()); texts=[x[0] for x in d if x[0]]
     if any('PIN' in t for t in texts) or any(t=='1' for t in texts):
         keys={t:c for t,dd,c,p,i in d}
         for k in '1234':
@@ -125,7 +129,7 @@ def mic(): return [l.strip()[:200] for l in sh('dumpsys','audio').splitlines() i
 _w=watch
 def watch(sec,name,every=1.5):
     x=_w(sec*.6,name,every); log('   mic:',mic()); return x+_w(sec*.4,name,every)
-log('##### 1.0.6 final'); wake(); setup('new.apk',True)
+sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### 1.0.6 final'); wake(); unstick(dump()); setup('new.apk',True)
 verdict('incoming stranger, banner',incoming('02079460000','f_incoming')); verdict('outgoing stranger',outgoing('02079461234','f_outgoing')); verdict('answered, then another screen',incoming('02079460555','f_home',home=True,sec=18))
 sh('am','start','-a','android.intent.action.CALL','-d','tel:02079460777'); time.sleep(2); emu('gsm','accept','02079460777'); time.sleep(6)
 d=dump(); b=[x for x in d if (x[0]+x[1]).lower().startswith('speaker')]; log('speaker button',b,len(d)); hang('02079460777'); service(False); service()
