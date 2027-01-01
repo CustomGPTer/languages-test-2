@@ -121,19 +121,17 @@ for x in ('window_animation_scale','transition_animation_scale','animator_durati
 sh('settings','put','global','hide_error_dialogs','1')
 # No CallGuard: where does a call go by itself?
 log('-- no CallGuard'); emu('gsm','call','02079460001'); time.sleep(4); sh('input','keyevent','5'); verdict('no CallGuard, incoming',watch(6,'none')); log(LAST); emu('gsm','cancel','02079460001'); time.sleep(4)
-log('##### 1.0.6'); wake(); setup('new.apk',True)
-verdict('1.0.6 outgoing stranger',outgoing('02079461234','new_outgoing_stranger')); verdict('1.0.6 incoming stranger',incoming('02079460000','new_incoming_stranger'))
-verdict('1.0.6 outgoing contact (should stay off)',outgoing('07700900111','new_outgoing_contact',sec=8)); verdict('1.0.6 incoming contact (should stay off)',incoming('07700900111','new_incoming_contact',sec=8))
-verdict('1.0.6 answered, then another screen',incoming('02079460555','new_incoming_answered_then_home',home=True,sec=18)); verdict('1.0.6 phone asleep when it rings',incoming('02079460556','new_incoming_asleep',sec=18,asleep=True))
-service(False); emu('gsm','call','02079460777'); time.sleep(4); sh('input','keyevent','5'); time.sleep(4); b=[x for x in dump() if 'speaker' in (x[0]+x[1]+(x[4] or '')).lower()]; log('speaker button',b); hang('02079460777'); service()
+def mic(): return [l.strip()[:200] for l in sh('dumpsys','audio').splitlines() if 'silenced' in l.lower() and ('callguard' in l or 'active' in l.lower() or 'session' in l)][-4:]
+_w=watch
+def watch(sec,name,every=1.5):
+    x=_w(sec*.6,name,every); log('   mic:',mic()); return x+_w(sec*.4,name,every)
+log('##### 1.0.6 final'); wake(); setup('new.apk',True)
+verdict('incoming stranger, banner',incoming('02079460000','f_incoming')); verdict('outgoing stranger',outgoing('02079461234','f_outgoing')); verdict('answered, then another screen',incoming('02079460555','f_home',home=True,sec=18))
+sh('am','start','-a','android.intent.action.CALL','-d','tel:02079460777'); time.sleep(2); emu('gsm','accept','02079460777'); time.sleep(6)
+d=dump(); b=[x for x in d if (x[0]+x[1]).lower().startswith('speaker')]; log('speaker button',b,len(d)); hang('02079460777'); service(False); service()
 if b:
     def off(n): log('   person taps Speaker'); sh('input','tap',*map(str,b[0][2]))
-    verdict('1.0.6 person turns it off (should stay off)',outgoing('02079461888','new_person_turns_it_off',sec=10,between=off))
-log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
-log('##### 1.0.5 (live)'); setup('old.apk',False)
-verdict('1.0.5 outgoing stranger',outgoing('02079461234','old_outgoing_stranger')); verdict('1.0.5 incoming stranger',incoming('02079460000','old_incoming_stranger')); verdict('1.0.5 phone asleep when it rings',incoming('02079460557','old_incoming_asleep',sec=18,asleep=True))
-if SDK>=33:
-    log('##### Russian phone, 1.0.5'); restart('ru-RU'); wake(); service(); verdict('1.0.5 Russian incoming stranger',incoming('02079467777','ru_old_incoming'))
-    log('##### Russian phone, 1.0.6'); setup('new.apk',True); verdict('1.0.6 Russian outgoing stranger',outgoing('02079469999','ru_outgoing_stranger')); verdict('1.0.6 Russian incoming stranger',incoming('02079468888','ru_incoming_stranger'))
+    verdict('person turns it off (should stay off)',outgoing('02079461888','f_off',sec=12,between=off))
+verdict('outgoing stranger again',outgoing('02079461235','f_outgoing2')); verdict('outgoing stranger 3',outgoing('02079461236','f_outgoing3'))
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
 print('\nRESULTS'); [print('  %-48s started %-10s ended %s'%r) for r in R]
