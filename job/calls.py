@@ -7,7 +7,8 @@ def adb(*a,t=300): return subprocess.run(['adb',*a],capture_output=True,text=Tru
 def emu(*a): r=adb('emu',*a); return (r.stdout+r.stderr).strip()
 def log(*a): print(time.strftime('%H:%M:%S'),*a,flush=True)
 def dump():
-    sh('uiautomator','dump','/sdcard/u.xml'); x=sh('cat','/sdcard/u.xml'); out=[]
+    sh('rm','-f','/sdcard/u.xml'); e=sh('uiautomator dump /sdcard/u.xml 2>&1'); x=sh('cat','/sdcard/u.xml'); out=[]
+    if '<' not in x: log('dump:',e.strip()[:160]); return out
     try:
         for n in ET.fromstring(x[x.index('<'):]).iter('node'):
             b=list(map(int,re.findall(r'\d+',n.get('bounds')))); out.append((n.get('text') or '',n.get('content-desc') or '',((b[0]+b[2])//2,(b[1]+b[3])//2),n.get('package'),n.get('resource-id')))
@@ -28,10 +29,12 @@ def route():
     ty=re.search(r'type:(\w+)',dev); ty=ty.group(1) if ty else dev[:60]
     sp=re.search(r'mForcedUseForComm\w*:?\s*(\S+)',a)
     tr=re.search(r'(?:CallAudioState|audioState|AudioState)[^\n]*?route:? ?(\w+)',t)
+    global LAST; LAST='\n'.join(l.strip() for l in a.splitlines() if re.search('ommunication|speakerphone',l,re.I))[:900]
     return f'{ty or "-"} | forced={sp.group(1) if sp else "-"} | telecom={tr.group(1) if tr else "-"}'
 def service(on=True):
     sh('settings','put','secure','enabled_accessibility_services',SVC if on else '""'); sh('settings','put','secure','accessibility_enabled','1' if on else '0'); time.sleep(3)
 def setup(apk,new):
+    service(False)
     adb('uninstall',PKG); r=adb('install','-r',apk); log('install',apk,r.stdout.strip()[-60:],r.stderr.strip()[-200:])
     for g in ('RECORD_AUDIO','READ_PHONE_STATE','READ_CALL_LOG','READ_CONTACTS','POST_NOTIFICATIONS','READ_MEDIA_AUDIO','READ_EXTERNAL_STORAGE'): sh('pm','grant',PKG,'android.permission.'+g)
     sh('cmd','locale','set-app-locales',PKG,'--user','0','--locales','en-GB')
@@ -90,27 +93,37 @@ def contact(name,num):
     sh('content','insert','--uri',D,'--bind',f'raw_contact_id:i:{i}','--bind','mimetype:s:vnd.android.cursor.item/name','--bind',f'data1:s:{name}')
     sh('content','insert','--uri',D,'--bind',f'raw_contact_id:i:{i}','--bind','mimetype:s:vnd.android.cursor.item/phone_v2','--bind',f'data1:s:{num}','--bind','data2:i:2')
     log('contact',sh('content','query','--uri','content://com.android.contacts/data/phones','--projection','display_name:data1').strip()[:200])
-log('Android',SDK,sh('getprop','ro.product.cpu.abilist').strip(),sh('cmd','role','get-role-holders','android.app.role.DIALER').strip(),sh('getprop','persist.sys.locale').strip())
+def restart(loc=None):
+    if loc: sh('setprop','persist.sys.locale',loc)
+    sh('stop'); sh('killall audioserver'); time.sleep(4); sh('start'); time.sleep(8)
+    for _ in range(60):
+        if sh('getprop','sys.boot_completed').strip()=='1' and 'package:' in sh('pm','path','com.android.phone'): break
+        time.sleep(2)
+    time.sleep(18); sh('input','keyevent','82'); sh('svc','power','stayon','true'); log('locale',sh('getprop','persist.sys.locale').strip())
+def verdict(n,s): log('   ==>',n,'SPEAKER CAME ON' if 'speaker' in s[-4:] and s[-1]=='speaker' else 'speaker stayed off: '+s[-1]); R.append((n,s[0],s[-1]))
+R=[]
+log('Android',SDK,sh('getprop','ro.product.cpu.abilist').strip(),sh('cmd','role','get-role-holders','android.app.role.DIALER').strip())
+import runpy; runpy.run_path('earpiece.py'); restart()
+log('earpiece known to the phone:',len(re.findall('EARPIECE',sh('dumpsys','media.audio_policy'))),'telecom:',re.findall(r'[^\n]*EARPIECE[^\n]*',sh('dumpsys','telecom'))[:2])
 contact('Mum','07700900111')
-for s in ('window_animation_scale','transition_animation_scale','animator_duration_scale'): sh('settings','put','global',s,'0')
-sh('settings','put','global','hide_error_dialogs','1'); sh('svc','power','stayon','true'); sh('input','keyevent','82')
+for x in ('window_animation_scale','transition_animation_scale','animator_duration_scale'): sh('settings','put','global',x,'0')
+sh('settings','put','global','hide_error_dialogs','1')
+# No CallGuard: where does a call go by itself?
+log('-- no CallGuard'); emu('gsm','call','02079460001'); time.sleep(4); sh('input','keyevent','5'); verdict('no CallGuard, incoming',watch(6,'none')); log(LAST); emu('gsm','cancel','02079460001'); time.sleep(4)
 log('##### 1.0.5 (live)'); setup('old.apk',False)
-outgoing('02079461234','old_outgoing_stranger'); incoming('02079460000','old_incoming_stranger')
+verdict('1.0.5 outgoing stranger',outgoing('02079461234','old_outgoing_stranger')); verdict('1.0.5 incoming stranger',incoming('02079460000','old_incoming_stranger'))
 log('##### 1.0.6'); setup('new.apk',True)
-outgoing('02079461234','new_outgoing_stranger'); incoming('02079460000','new_incoming_stranger')
-outgoing('07700900111','new_outgoing_contact',sec=8); incoming('07700900111','new_incoming_contact',sec=8)
-incoming('02079460555','new_incoming_answered_then_home',home=True,sec=18)
-# The person turns the speaker off: find the button once (this pauses CallGuard's service), then use it in a fresh call.
-emu('gsm','call','02079460777'); time.sleep(4); sh('input','keyevent','5'); time.sleep(5); b=[x for x in dump() if 'speaker' in (x[0]+x[1]+(x[4] or '')).lower()]; log('speaker button',b); hang('02079460777'); service(False); service()
+verdict('1.0.6 outgoing stranger',outgoing('02079461234','new_outgoing_stranger')); verdict('1.0.6 incoming stranger',incoming('02079460000','new_incoming_stranger'))
+verdict('1.0.6 outgoing contact (should stay off)',outgoing('07700900111','new_outgoing_contact',sec=8)); verdict('1.0.6 incoming contact (should stay off)',incoming('07700900111','new_incoming_contact',sec=8))
+verdict('1.0.6 answered, then another screen',incoming('02079460555','new_incoming_answered_then_home',home=True,sec=18))
+service(False); emu('gsm','call','02079460777'); time.sleep(4); sh('input','keyevent','5'); time.sleep(4); b=[x for x in dump() if 'speaker' in (x[0]+x[1]+(x[4] or '')).lower()]; log('speaker button',b); hang('02079460777'); service()
 if b:
     def off(n): log('   person taps Speaker'); sh('input','tap',*map(str,b[0][2]))
-    outgoing('02079461888','new_person_turns_it_off',sec=10,between=off)
+    verdict('1.0.6 person turns it off (should stay off)',outgoing('02079461888','new_person_turns_it_off',sec=10,between=off))
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
-if SDK>=33 or True:
-    log('##### 1.0.6 on a Russian phone'); sh('setprop','persist.sys.locale','ru-RU'); sh('stop'); time.sleep(3); sh('start'); time.sleep(5)
-    for _ in range(60):
-        if sh('getprop','sys.boot_completed').strip()=='1' and 'package:' in sh('pm','path',PKG): break
-        time.sleep(2)
-    time.sleep(15); sh('input','keyevent','82'); service(); log(sh('getprop','persist.sys.locale').strip())
-    outgoing('02079469999','ru_outgoing_stranger'); incoming('02079468888','ru_incoming_stranger')
+log('##### Russian phone, 1.0.6'); restart('ru-RU'); service()
+verdict('1.0.6 Russian outgoing stranger',outgoing('02079469999','ru_outgoing_stranger')); verdict('1.0.6 Russian incoming stranger',incoming('02079468888','ru_incoming_stranger'))
+if SDK>=33:
+    log('##### Russian phone, 1.0.5'); setup('old.apk',False); verdict('1.0.5 Russian incoming stranger',incoming('02079467777','ru_old_incoming'))
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
+print('\nRESULTS'); [print('  %-48s started %-10s ended %s'%r) for r in R]
