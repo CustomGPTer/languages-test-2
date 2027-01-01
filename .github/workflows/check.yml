@@ -1,0 +1,25 @@
+name: Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: t }
+      - run: git clone -q --depth 1 https://github.com/CustomGPTer/callguard src
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-21-jdk-headless
+          echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "/usr/lib/jvm/java-21-openjdk-amd64/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+      - working-directory: src/CallGuard
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties; chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease | tail -3
+      - run: |
+          cat t/job/new.apk.part-* > new.apk; git -C src log -1 --format='%h %s'; sha256sum new.apk
+          python3 src/.github/verify_apk.py new.apk src/CallGuard/app/build/outputs/apk/release/app-release-unsigned.apk
