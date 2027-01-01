@@ -1,0 +1,116 @@
+import subprocess,time,re,sys,os,xml.etree.ElementTree as ET
+OUT='../out/'; PKG='uk.jj.callguard'; SVC=PKG+'/'+PKG+'.capture.GuardService'
+def sh(*a,t=60):
+    try: return subprocess.run(['adb','shell',*a],capture_output=True,text=True,timeout=t).stdout
+    except subprocess.TimeoutExpired: return ''
+def adb(*a,t=300): return subprocess.run(['adb',*a],capture_output=True,text=True,timeout=t)
+def emu(*a): r=adb('emu',*a); return (r.stdout+r.stderr).strip()
+def log(*a): print(time.strftime('%H:%M:%S'),*a,flush=True)
+def dump():
+    sh('uiautomator','dump','/sdcard/u.xml'); x=sh('cat','/sdcard/u.xml'); out=[]
+    try:
+        for n in ET.fromstring(x[x.index('<'):]).iter('node'):
+            b=list(map(int,re.findall(r'\d+',n.get('bounds')))); out.append((n.get('text') or '',n.get('content-desc') or '',((b[0]+b[2])//2,(b[1]+b[3])//2),n.get('package'),n.get('resource-id')))
+    except Exception as e: log('dump failed',e,x[:80])
+    return out
+def tap(text,tries=8):
+    for _ in range(tries):
+        for t,d,c,p,i in dump():
+            if t==text or d==text: sh('input','tap',str(c[0]),str(c[1])); time.sleep(1); return True
+        time.sleep(1)
+    log('NOT FOUND',text,[x[0] for x in dump()][:12]); return False
+def shot(n): subprocess.run(f'adb exec-out screencap -p > {OUT}{n}.png',shell=True,timeout=60)
+SDK=int(sh('getprop','ro.build.version.sdk') or 0)
+def route():
+    a=sh('dumpsys','audio'); t=sh('dumpsys','telecom')
+    m=re.search(r'mActiveCommunicationDevice:?\s*(.*)',a) or re.search(r'Active communication device:?\s*(.*)',a,re.I)
+    dev=(m.group(1) if m else '')
+    ty=re.search(r'type:(\w+)',dev); ty=ty.group(1) if ty else dev[:60]
+    sp=re.search(r'mForcedUseForComm\w*:?\s*(\S+)',a)
+    tr=re.search(r'(?:CallAudioState|audioState|AudioState)[^\n]*?route:? ?(\w+)',t)
+    return f'{ty or "-"} | forced={sp.group(1) if sp else "-"} | telecom={tr.group(1) if tr else "-"}'
+def service(on=True):
+    sh('settings','put','secure','enabled_accessibility_services',SVC if on else '""'); sh('settings','put','secure','accessibility_enabled','1' if on else '0'); time.sleep(3)
+def setup(apk,new):
+    adb('uninstall',PKG); r=adb('install','-r',apk); log('install',apk,r.stdout.strip()[-60:],r.stderr.strip()[-200:])
+    for g in ('RECORD_AUDIO','READ_PHONE_STATE','READ_CALL_LOG','READ_CONTACTS','POST_NOTIFICATIONS','READ_MEDIA_AUDIO','READ_EXTERNAL_STORAGE'): sh('pm','grant',PKG,'android.permission.'+g)
+    sh('cmd','locale','set-app-locales',PKG,'--user','0','--locales','en-GB')
+    sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(6)
+    tap('Get started'); tap('Next')
+    for _ in range(2):
+        keys={t:c for t,d,c,p,i in dump()}
+        for k in '1234':
+            if k in keys: sh('input','tap',*map(str,keys[k])); time.sleep(.3)
+        time.sleep(1.5)
+    for _ in range(5 if new else 4): tap('Next')
+    tap('Open CallGuard'); time.sleep(2); log('home:',[x[0] for x in dump() if x[0]][:9]); service()
+def watch(sec,name,every=1.5):
+    seen=[]; t0=time.time()
+    while time.time()-t0<sec:
+        r=route(); seen.append(r.split(' |')[0])
+        if len(seen)==1 or seen[-1]!=seen[-2]: log('   %4.1fs %s'%(time.time()-t0,r))
+        time.sleep(every)
+    shot(name); return seen
+def hang(num):
+    emu('gsm','cancel',num); time.sleep(1); sh('input','keyevent','6'); time.sleep(9)
+def kept(name):
+    """What CallGuard says about the newest call."""
+    sh('am','force-stop','com.google.android.dialer'); sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(5)
+    d=dump(); texts=[x[0] for x in d if x[0]]
+    if any('PIN' in t for t in texts) or any(t=='1' for t in texts):
+        keys={t:c for t,dd,c,p,i in d}
+        for k in '1234':
+            if k in keys: sh('input','tap',*map(str,keys[k])); time.sleep(.3)
+        time.sleep(3); d=dump(); texts=[x[0] for x in d if x[0]]
+    log('   home says:',texts[:7]); n=[t for t in texts if t.startswith('Kept calls')]; log('   ',n)
+    for t,dd,c,p,i in d:
+        if re.search(r'\d{3,}',t) and '159' not in t and ('·' not in t):
+            sh('input','tap',*map(str,c)); time.sleep(3)
+            a=[x[0] for x in dump() if x[0]]; log('   call page:',a[:6],'| one-side card:',any('Only your side' in x for x in a))
+            for _ in range(7): sh('input','swipe','500','1900','500','500','200')
+            time.sleep(1); b=[x[0] for x in dump() if x[0]]
+            for k,x in enumerate(b):
+                if x.upper()=='RECORDED BY': log('   RECORDED BY:',b[k+1])
+            break
+    else: log('   no kept call on screen')
+    sh('am','force-stop','x'); sh('input','keyevent','4'); sh('input','keyevent','3'); service(); time.sleep(2)
+def incoming(num,name,home=False,sec=14):
+    log(f'-- {name}: {num} rings'); log('  ',emu('gsm','call',num)); time.sleep(4); sh('input','keyevent','5')
+    if home: time.sleep(.5); sh('input','keyevent','3')
+    s=watch(sec,name); hang(num); kept(name); return s
+def outgoing(num,name,sec=14,between=None):
+    log(f'-- {name}: ringing {num}'); log('  ',sh('am','start','-a','android.intent.action.CALL','-d','tel:'+num).strip()[:120]); time.sleep(2); log('  ',emu('gsm','list')[:100]); emu('gsm','accept',num)
+    s=watch(sec,name)
+    if between: between(name); s+=watch(8,name+'_after')
+    hang(num); kept(name); return s
+def contact(name,num):
+    sh('content','insert','--uri','content://com.android.contacts/raw_contacts','--bind','account_type:n:','--bind','account_name:n:')
+    r=sh('content','query','--uri','content://com.android.contacts/raw_contacts','--projection','_id'); i=re.findall(r'_id=(\d+)',r)[-1]
+    D='content://com.android.contacts/data'
+    sh('content','insert','--uri',D,'--bind',f'raw_contact_id:i:{i}','--bind','mimetype:s:vnd.android.cursor.item/name','--bind',f'data1:s:{name}')
+    sh('content','insert','--uri',D,'--bind',f'raw_contact_id:i:{i}','--bind','mimetype:s:vnd.android.cursor.item/phone_v2','--bind',f'data1:s:{num}','--bind','data2:i:2')
+    log('contact',sh('content','query','--uri','content://com.android.contacts/data/phones','--projection','display_name:data1').strip()[:200])
+log('Android',SDK,sh('getprop','ro.product.cpu.abilist').strip(),sh('cmd','role','get-role-holders','android.app.role.DIALER').strip(),sh('getprop','persist.sys.locale').strip())
+contact('Mum','07700900111')
+for s in ('window_animation_scale','transition_animation_scale','animator_duration_scale'): sh('settings','put','global',s,'0')
+sh('settings','put','global','hide_error_dialogs','1'); sh('svc','power','stayon','true'); sh('input','keyevent','82')
+log('##### 1.0.5 (live)'); setup('old.apk',False)
+outgoing('02079461234','old_outgoing_stranger'); incoming('02079460000','old_incoming_stranger')
+log('##### 1.0.6'); setup('new.apk',True)
+outgoing('02079461234','new_outgoing_stranger'); incoming('02079460000','new_incoming_stranger')
+outgoing('07700900111','new_outgoing_contact',sec=8); incoming('07700900111','new_incoming_contact',sec=8)
+incoming('02079460555','new_incoming_answered_then_home',home=True,sec=18)
+# The person turns the speaker off: find the button once (this pauses CallGuard's service), then use it in a fresh call.
+emu('gsm','call','02079460777'); time.sleep(4); sh('input','keyevent','5'); time.sleep(5); b=[x for x in dump() if 'speaker' in (x[0]+x[1]+(x[4] or '')).lower()]; log('speaker button',b); hang('02079460777'); service(False); service()
+if b:
+    def off(n): log('   person taps Speaker'); sh('input','tap',*map(str,b[0][2]))
+    outgoing('02079461888','new_person_turns_it_off',sec=10,between=off)
+log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
+if SDK>=33 or True:
+    log('##### 1.0.6 on a Russian phone'); sh('setprop','persist.sys.locale','ru-RU'); sh('stop'); time.sleep(3); sh('start'); time.sleep(5)
+    for _ in range(60):
+        if sh('getprop','sys.boot_completed').strip()=='1' and 'package:' in sh('pm','path',PKG): break
+        time.sleep(2)
+    time.sleep(15); sh('input','keyevent','82'); service(); log(sh('getprop','persist.sys.locale').strip())
+    outgoing('02079469999','ru_outgoing_stranger'); incoming('02079468888','ru_incoming_stranger')
+log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
