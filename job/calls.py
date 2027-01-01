@@ -49,7 +49,9 @@ def setup(apk,new):
             if k in keys: sh('input','tap',*map(str,keys[k])); time.sleep(.3)
         time.sleep(1.5)
     for _ in range(5 if new else 4): tap('Next')
-    tap('Open CallGuard'); time.sleep(2); log('home:',[x[0] for x in dump() if x[0]][:9]); service()
+    tap('Open CallGuard'); time.sleep(2)
+    if new: tap('Not now')
+    time.sleep(1); log('home:',[x[0] for x in dump() if x[0]][:9]); service()
 def watch(sec,name,every=1.5):
     seen=[]; t0=time.time()
     while time.time()-t0<sec:
@@ -58,8 +60,12 @@ def watch(sec,name,every=1.5):
         time.sleep(every)
     shot(name); return seen
 def wake(): sh('input','keyevent','224'); sh('wm','dismiss-keyguard'); time.sleep(1)
+def oncall(): return bool(re.search(r'mCallState=[12]',sh('dumpsys','telephony.registry')))
 def hang(num):
-    emu('gsm','cancel',num); time.sleep(10); wake()
+    emu('gsm','cancel',num); time.sleep(2)
+    if oncall(): sh('input','keyevent','6'); time.sleep(2)
+    if oncall(): log('   STILL ON A CALL')
+    time.sleep(8); wake()
 def kept(name):
     """What CallGuard says about the newest call."""
     sh('am','force-stop','com.google.android.dialer'); sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(5)
@@ -69,7 +75,7 @@ def kept(name):
         for k in '1234':
             if k in keys: sh('input','tap',*map(str,keys[k])); time.sleep(.3)
         time.sleep(3); d=dump(); texts=[x[0] for x in d if x[0]]
-    log('   home says:',texts[:7]); n=[t for t in texts if t.startswith('Kept calls')]; log('   ',n)
+    log('   home says:',texts[:7]); n=[t for t in texts if t.lower().startswith('kept calls')]; log('   ',n)
     for t,dd,c,p,i in d:
         if re.search(r'\d{3,}',t) and '159' not in t and ('·' not in t):
             sh('input','tap',*map(str,c)); time.sleep(3)
