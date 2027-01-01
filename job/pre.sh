@@ -1,0 +1,1 @@
+U list; U tap 'Website address'; sleep 1; U text 'bbc.co.uk'; sleep 1; T shell input keyevent 66; sleep 2; U tap '^Find captures$'; sleep 25; shot 01-live-find; U list; T shell input keyevent 4; sleep 2; T shell input keyevent 4; sleep 2
