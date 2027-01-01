@@ -1,0 +1,1 @@
+U tap '^Skip$'; sleep 1; U tap '^Blank$'; sleep 2; U seek '^Create$'; sleep 4; U tap '^Add text$'; sleep 3; U text 'Hello'; sleep 2; T shell input keyevent 4; sleep 1; T shell input keyevent 4; sleep 3
