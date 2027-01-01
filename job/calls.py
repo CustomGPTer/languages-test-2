@@ -129,13 +129,24 @@ def mic(): return [l.strip()[:200] for l in sh('dumpsys','audio').splitlines() i
 _w=watch
 def watch(sec,name,every=1.5):
     x=_w(sec*.6,name,every); log('   mic:',mic()); return x+_w(sec*.4,name,every)
-sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### 1.0.6 final'); wake(); unstick(dump()); setup('new.apk',True)
-verdict('incoming stranger, banner',incoming('02079460000','f_incoming')); verdict('outgoing stranger',outgoing('02079461234','f_outgoing')); verdict('answered, then another screen',incoming('02079460555','f_home',home=True,sec=18))
-sh('am','start','-a','android.intent.action.CALL','-d','tel:02079460777'); time.sleep(2); emu('gsm','accept','02079460777'); time.sleep(6)
-d=dump(); b=[x for x in d if (x[0]+x[1]).lower().startswith('speaker')]; log('speaker button',b,len(d)); hang('02079460777'); service(False); service()
-if b:
-    def off(n): log('   person taps Speaker'); sh('input','tap',*map(str,b[0][2]))
-    verdict('person turns it off (should stay off)',outgoing('02079461888','f_off',sec=12,between=off))
-verdict('outgoing stranger again',outgoing('02079461235','f_outgoing2')); verdict('outgoing stranger 3',outgoing('02079461236','f_outgoing3'))
+sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### many calls'); wake(); unstick(dump()); setup('new.apk',True)
+sh('logcat','-G','16M'); sh('setprop','log.tag.Telecom','VERBOSE')
+KEEP=r'Telecom|CallAudio|AudioRoute|InCall|Dialer|dialer|ommunicationDevice|AudioDeviceBroker|callguard|Accessib'
+def many(n,kind):
+    ok=0
+    for k in range(n):
+        num='0207946%04d'%(2000+k+(500 if kind=='in' else 0)); sh('logcat','-c'); name=f'{kind}{k}'
+        if kind=='out': sh('am','start','-a','android.intent.action.CALL','-d','tel:'+num); time.sleep(2); emu('gsm','accept',num)
+        else: emu('gsm','call',num); time.sleep(4); sh('input','keyevent','5')
+        t0=time.time(); seen=[]
+        while time.time()-t0<16: seen.append((round(time.time()-t0,1),route().split(' |')[0])); time.sleep(.6)
+        good=seen[-1][1]=='speaker'; ok+=good; ch=[x for j,x in enumerate(seen) if j==0 or x[1]!=seen[j-1][1]]
+        log(f'   {name}: {"ON " if good else "OFF"}',ch)
+        if not good or k==0:
+            l=sh('logcat','-d','-v','time',t=90); open(OUT+name+'.logcat','w').write('\n'.join(x for x in l.splitlines() if re.search(KEEP,x))[:3_000_000]); shot(name)
+        emu('gsm','cancel',num); time.sleep(1.5)
+        if oncall(): sh('input','keyevent','6'); time.sleep(1)
+        time.sleep(5); wake(); sh('input','keyevent','3'); time.sleep(1)
+    log('   ==>',kind,ok,'of',n)
+many(14,'out'); many(5,'in')
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
-print('\nRESULTS'); [print('  %-48s started %-10s ended %s'%r) for r in R]
