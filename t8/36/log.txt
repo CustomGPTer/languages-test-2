@@ -1,0 +1,46 @@
+20:04:46 Android 36 x86_64,arm64-v8a com.google.android.dialer
+policy files ['/vendor/etc/bluetooth_audio_policy_configuration_7_0.xml', '/vendor/etc/audio_effects.xml', '/vendor/etc/r_submix_audio_policy_configuration.xml', '/vendor/etc/primary_audio_policy_configuration.xml']
+skip /vendor/etc/bluetooth_audio_policy_configuration_7_0.xml False
+skip /vendor/etc/audio_effects.xml False
+skip /vendor/etc/r_submix_audio_policy_configuration.xml False
+edited /vendor/etc/primary_audio_policy_configuration.xml 1
+20:05:25 locale 
+20:05:25 earpiece known to the phone: 19 telecom: []
+20:05:34 contact Row: 0 display_name=Mum, data1=07700900111
+20:05:34 -- no CallGuard
+20:05:39     0.4s earpiece | forced=- | telecom=s_never_updated_after_set_system_audio_state
+20:05:46    ==> no CallGuard, incoming speaker stayed off: earpiece
+20:05:46 Communication route clients:
+[CommunicationRouteClient: mAttributionSource: AttributionSource { uid = 1000, packageName = com.android.server.telecom, attributionTag = null, token = android.os.Binder@60dd8a, deviceId = 0, next = null } mDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[] mIsPrivileged: true mPlaybackActive: false mRecordingActive: false mDisabled: false]
+Computed Preferred communication device: AudioDeviceAttributes: role:output type:earpiece addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[]
+Applied Preferred communication device: AudioDeviceAttributes: role:output type:earpiece addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[]
+Active communication device: AudioDeviceAttributes: role:output type:earpiece addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[]
+mCommunicationStrategyId: 0
+01-01
+20:06:30 ##### many calls
+20:06:38 install new.apk Performing Streamed Install
+Success 
+20:07:27 home: ['CallGuard', 'Needs a quick fix', 'The call keeper is off.', 'Fix it now', 'Had a worrying call?', 'Hang up. Then get help.', 'What to do now', 'Call my bank on 159', 'KEPT CALLS']
+20:07:48    out0: ON  [(0.0, 'earpiece'), (1.0, 'speaker')]
+Traceback (most recent call last):
+  File "/home/runner/work/languages-test-2/languages-test-2/job/calls.py", line 151, in <module>
+    many(14,'out'); many(5,'in')
+    ~~~~^^^^^^^^^^
+  File "/home/runner/work/languages-test-2/languages-test-2/job/calls.py", line 146, in many
+    l=sh('logcat','-d','-v','time',t=90); open(OUT+name+'.logcat','w').write('\n'.join(x for x in l.splitlines() if re.search(KEEP,x))[:3_000_000]); shot(name)
+  File "/home/runner/work/languages-test-2/languages-test-2/job/calls.py", line 4, in sh
+    try: return subprocess.run(['adb','shell',*a],capture_output=True,text=True,timeout=t).stdout
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2194, in _communicate
+    stdout = self._translate_newlines(stdout,
+                                      self.stdout.encoding,
+                                      self.stdout.errors)
+  File "/usr/lib/python3.14/subprocess.py", line 1099, in _translate_newlines
+    data = data.decode(encoding, errors)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc0 in position 349742: invalid start byte

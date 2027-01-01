@@ -1,0 +1,16 @@
+20:04:12 Android 35 x86_64,arm64-v8a com.google.android.dialer
+policy files ['/vendor/etc/audio_effects.xml', '/vendor/etc/r_submix_audio_policy_configuration.xml', '/vendor/etc/primary_audio_policy_configuration.xml', '/vendor/etc/bluetooth_audio_policy_configuration_7_0.xml']
+skip /vendor/etc/audio_effects.xml False
+skip /vendor/etc/r_submix_audio_policy_configuration.xml False
+edited /vendor/etc/primary_audio_policy_configuration.xml 1
+skip /vendor/etc/bluetooth_audio_policy_configuration_7_0.xml False
+20:04:48 locale 
+20:04:48 earpiece known to the phone: 19 telecom: []
+Traceback (most recent call last):
+  File "/home/runner/work/languages-test-2/languages-test-2/job/calls.py", line 123, in <module>
+    contact('Mum','07700900111')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/languages-test-2/languages-test-2/job/calls.py", line 106, in contact
+    r=sh('content','query','--uri','content://com.android.contacts/raw_contacts','--projection','_id'); i=re.findall(r'_id=(\d+)',r)[-1]
+                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range

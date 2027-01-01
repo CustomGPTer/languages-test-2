@@ -1,9 +1,9 @@
 import subprocess,time,re,sys,os,xml.etree.ElementTree as ET
 BAD=0; OUT='../out/'; PKG='uk.jj.callguard'; SVC=PKG+'/'+PKG+'.capture.GuardService'
 def sh(*a,t=60):
-    try: return subprocess.run(['adb','shell',*a],capture_output=True,text=True,timeout=t).stdout
+    try: return subprocess.run(['adb','shell',*a],capture_output=True,text=True,errors='replace',timeout=t).stdout
     except subprocess.TimeoutExpired: return ''
-def adb(*a,t=300): return subprocess.run(['adb',*a],capture_output=True,text=True,timeout=t)
+def adb(*a,t=300): return subprocess.run(['adb',*a],capture_output=True,text=True,errors='replace',timeout=t)
 def emu(*a): r=adb('emu',*a); return (r.stdout+r.stderr).strip()
 def log(*a): print(time.strftime('%H:%M:%S'),*a,flush=True)
 def dump():
@@ -120,7 +120,8 @@ R=[]
 log('Android',SDK,sh('getprop','ro.product.cpu.abilist').strip(),sh('cmd','role','get-role-holders','android.app.role.DIALER').strip())
 import runpy; runpy.run_path('earpiece.py'); restart()
 log('earpiece known to the phone:',len(re.findall('EARPIECE',sh('dumpsys','media.audio_policy'))),'telecom:',re.findall(r'[^\n]*EARPIECE[^\n]*',sh('dumpsys','telecom'))[:2])
-contact('Mum','07700900111')
+try: contact('Mum','07700900111')
+except Exception as e: log('contact not added',e)
 for x in ('window_animation_scale','transition_animation_scale','animator_duration_scale'): sh('settings','put','global',x,'0')
 sh('settings','put','global','hide_error_dialogs','1')
 # No CallGuard: where does a call go by itself?
