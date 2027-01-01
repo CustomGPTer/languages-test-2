@@ -133,24 +133,33 @@ def watch(sec,name,every=1.5):
 sh('settings','put','global','hide_error_dialogs','1'); time.sleep(40); log('##### many calls, phone app starting cold'); wake(); unstick(dump()); setup('new.apk',True)
 sh('logcat','-G','16M'); sh('setprop','log.tag.Telecom','VERBOSE')
 KEEP=r'Telecom|CallAudio|AudioRoute|InCall|Dialer|dialer|ommunicationDevice|AudioDeviceBroker|callguard|Accessib'
-def many(n,kind):
+CORES=int(sh('nproc').strip() or 4)
+def many(n,kind,tag,load=True):
     ok=0
     for k in range(n):
-        num='0207946%04d'%(2000+k+(500 if kind=='in' else 0)); name=f'{kind}{k}'
-        for q in ('com.google.android.dialer','com.android.dialer'): sh('am','force-stop',q)
-        if k%2: service(); time.sleep(2)
-        sh('logcat','-c')
+        num='0207946%04d'%(2000+k+(500 if kind=='in' else 0)); name=f'{tag}_{kind}{k}'
+        sh('am','force-stop','com.google.android.dialer'); sh('logcat','-c'); nice=(0,-8,-15)[k%3]
+        if load: sh(f'for i in $(seq {CORES*2}); do (nohup timeout 26 nice -n {nice} dd if=/dev/zero of=/dev/null bs=64k >/dev/null 2>&1 &) ; done')
         if kind=='out': sh('am','start','-a','android.intent.action.CALL','-d','tel:'+num); time.sleep(2); emu('gsm','accept',num)
         else: emu('gsm','call',num); time.sleep(4); sh('input','keyevent','5')
         t0=time.time(); seen=[]
-        while time.time()-t0<16: seen.append((round(time.time()-t0,1),route().split(' |')[0])); time.sleep(.6)
+        while time.time()-t0<32: seen.append((round(time.time()-t0,1),route().split(' |')[0])); time.sleep(.6)
         good=seen[-1][1]=='speaker'; ok+=good; ch=[x for j,x in enumerate(seen) if j==0 or x[1]!=seen[j-1][1]]
-        log(f'   {name}: {"ON " if good else "OFF"}',ch)
-        if not good or k==0:
-            l=sh('logcat','-d','-v','time',t=90); open(OUT+name+'.logcat','w').write('\n'.join(x for x in l.splitlines() if re.search(KEEP,x))[:3_000_000]); shot(name)
+        l=sh('logcat','-d','-v','time',t=90); clicks=len(re.findall(r'onButtonClicked|IN_CALL_SCREEN_TURN_O',l))
+        log(f'   {name}: {"ON " if good else "OFF"} load {nice} presses {clicks}',ch)
+        if not good or clicks>1: open(OUT+name+'.logcat','w').write('\n'.join(x for x in l.splitlines() if re.search(KEEP,x))[:3_000_000]); shot(name)
         emu('gsm','cancel',num); time.sleep(1.5)
         if oncall(): sh('input','keyevent','6'); time.sleep(1)
         time.sleep(5); wake(); sh('input','keyevent','3'); time.sleep(1)
-    log('   ==>',kind,ok,'of',n)
-many(20,'out'); many(6,'in')
+    log('   ==>',tag,kind,ok,'of',n)
+many(9,'out','new'); many(3,'in','new')
+log('##### normal checks on the new build')
+verdict('incoming stranger, banner',incoming('02079460000','f_incoming')); verdict('outgoing stranger',outgoing('02079461234','f_outgoing'))
+sh('am','start','-a','android.intent.action.CALL','-d','tel:02079460777'); time.sleep(2); emu('gsm','accept','02079460777'); time.sleep(6)
+d=dump(); b=[x for x in d if (x[0]+x[1]).lower().startswith('speaker')]; hang('02079460777'); service(False); service()
+if b:
+    def off(n): log('   person taps Speaker'); sh('input','tap',*map(str,b[0][2]))
+    verdict('person turns it off (should stay off)',outgoing('02079461888','f_off',sec=12,between=off))
+verdict('contact rings (should stay off)',incoming('07700900111','f_contact')); verdict('ringing a contact (should stay off)',outgoing('07700900111','f_contact2'))
+log('##### the build before'); setup('before.apk',True); many(9,'out','before'); many(3,'in','before')
 log('crashes:',sh('logcat','-d','-b','crash')[-1500:])
