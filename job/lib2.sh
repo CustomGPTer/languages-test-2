@@ -1,0 +1,2 @@
+begin() { start; sleep 8; U tap '^Get started'; sleep 2; U tap 'I understand my IP'; sleep 1; U tap '^Continue$'; sleep 2; U tap '^Set it up$'; sleep 3; full begin; U list; U seek '^Go to the map$' || T shell input keyevent 4; sleep 5; }
+turn() { T shell settings put system accelerometer_rotation 0; T shell settings put system user_rotation $1; if [ "$API" -ge 31 ]; then T shell wm user-rotation lock $1; else T shell wm set-user-rotation lock $1; fi; sleep 3; echo "  turned: $(T shell dumpsys window displays | grep -oE ' cur=[0-9x]+' | sort -u | tr '\n' ' ')" >> $L; }
