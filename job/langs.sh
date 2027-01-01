@@ -1,0 +1,1 @@
+if [ "$API" -ge 33 ]; then for l in fr es it pt-BR ru tr hi id zh-Hans; do T shell cmd locale set-app-locales $P --user 0 --locales "$l"; start; sleep 7; U tap 'Project 1'; sleep 5; shot "30-lang-$l"; U list; crash "lang-$l"; T shell am force-stop $P; done; T shell cmd locale set-app-locales $P --user 0 --locales ""; fi
