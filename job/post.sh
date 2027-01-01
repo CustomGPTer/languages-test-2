@@ -1,0 +1,5 @@
+echo "### after update" >> $OUT/steps.txt; U list; U tap '^Open |^Untitled|^Project'; sleep 5; shot 12-opened; U list; crash open-project
+for i in 1 2 3; do T shell input keyevent 4; sleep 2; done; start; sleep 4; U tap '^Settings$'; sleep 2; shot 13-settings; U list; U seek '^Language$'; sleep 2; shot 14-languages; U list; U tap '^Deutsch$'; sleep 3; shot 15-settings-de; U list; crash german
+T shell input keyevent 4; sleep 2; shot 16-home-de; U list; U tap 'Untitled|Hello|Ohne|ffnen|^Projekt '; sleep 5; shot 17-editor-de; U list; U tap 'Exportieren|^Export|Teilen|Speichern'; sleep 3; shot 18-export-de; U list; U tap '^Speichern|^In Galerie|^Sichern'; sleep 8; shot 19-exported; U list; crash export
+for i in 1 2 3; do T shell input keyevent 4; sleep 2; done; start; sleep 4; U tap '^Einstellungen$'; sleep 2; U seek '^Sprache$'; sleep 2; U tap '^English$'; sleep 2; shot 20-back-en; U list; T shell input keyevent 4; sleep 1
+T shell settings put system user_rotation 1; sleep 4; shot 21-landscape; crash rotate; T shell settings put system user_rotation 0; sleep 3
