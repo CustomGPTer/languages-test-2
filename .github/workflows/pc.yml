@@ -1,7 +1,7 @@
 name: pc
 on:
   push:
-    branches: [chat-onepad]
+    branches: [chat-tvlink]
     paths: ["win/**"]
 permissions: {contents: write}
 jobs:
@@ -10,19 +10,13 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {os: windows-11-arm, kind: onepad, name: onepad-a}
-          - {os: windows-11-arm, kind: onepad, name: onepad-b}
-          - {os: windows-11-arm, kind: onepad, name: onepad-c}
+      matrix: {os: [windows-latest, windows-11-arm]}
     steps:
       - uses: actions/checkout@v4
       - shell: pwsh
-        timeout-minutes: 25
-        env: {WHICH: "New", NAME: "${{ matrix.name }}", LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"}
-        run: ./win/${{ matrix.kind }}/run.ps1
+        run: ./win/run.ps1
       - if: always()
         shell: bash
         run: |
           mkdir -p out; tar czf res.tgz -C out .; mkdir r; cd r; git init -q; git config user.name "Jonathan Jackson"; git config user.email 215191807+CustomGPTer@users.noreply.github.com
-          cp ../res.tgz res.tgz.part-aa; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-onepad-${{ matrix.name }}
+          cp ../res.tgz res.tgz.part-aa; git add .; git commit -qm "Results"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/results-tvlink-${{ matrix.os }}
