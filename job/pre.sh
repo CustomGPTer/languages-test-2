@@ -1,0 +1,1 @@
+U tap 'Website address'; sleep 1; U text 'bbc.co.uk'; sleep 1; T shell input keyevent 4; sleep 2; U tap '^Latest capture$'; sleep 30; shot 01-live-latest; U list; T shell input keyevent 4; sleep 2; T shell input keyevent 4; sleep 2; T shell input keyevent 4; sleep 2
