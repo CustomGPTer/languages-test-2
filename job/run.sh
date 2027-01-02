@@ -21,6 +21,7 @@ while IFS="|" read -r N P URL ORI <&3; do
   T logcat -c; T logcat -b crash -c
   if [ "$URL" != "-" ]; then
     curl -sL -o old.apk "$URL"; timeout 300 adb install -r old.apk >> $L 2>&1; start; sleep 9; shot $N-0-live; crash live
+    [ -f pre-$N.sh ] && { . ./pre-$N.sh; crash pre; }
     T shell am force-stop $P
   fi
   timeout 400 adb install -r $N.apk >> $L 2>&1
