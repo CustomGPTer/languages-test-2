@@ -6,3 +6,5 @@ add "Call the bank today #Bank"
 add "Buy paint #Shop"
 sleep 2; U tap '^Browse$'; sleep 3; shot $N-0a-live-browse; U list
 T shell input swipe 540 1700 540 500 300; sleep 2; shot $N-0b-live-browse2; U list
+ready() { T shell am force-stop $P; start; t0=$(date +%s); for k in $(seq 1 25); do U has 'Tap the circle' && break; done; echo "  $1: tasks on screen after about $(( $(date +%s)-t0 ))s" >> $L; }
+ready live1; ready live2

@@ -1,3 +1,5 @@
+ready new1; ready new2
+U tap '^Browse$'; sleep 2; shot $N-a0-browse; U tap '^Today$'; sleep 1
 top() { T shell input swipe 540 700 540 2000 150; T shell input swipe 540 700 540 2000 150; sleep 2; }
 U tap '^Browse$'; sleep 3; full $N-a-browse; U list; crash updated
 U tap '^All tasks$'; sleep 3; shot $N-b-all; U list; U tap '^Back$'; sleep 2
@@ -5,7 +7,7 @@ U seek '^Filters$'; sleep 2; U seek '^Labels$'; sleep 2; U seek '^money$'; sleep
 for t in Focus Progress 'Tasks from text' 'Add a shared project' Completed Bin; do U seek "^$t"; sleep 3; shot "$N-d-${t// /}"; T shell input keyevent 4; sleep 2; done; crash tools
 # a project gets an emoji, with the keyboard up and down
 top; U seek '^Bank$'; sleep 3; U tap '^Options$'; sleep 2; U tap '^Edit project$'; sleep 3; full $N-e1-dialog; U tap 'Choose an emoji'; sleep 2; full $N-e2-choose; U list
-U tap 'Type any emoji'; sleep 3; full $N-e3-typing; U list; U tap '^Done$'; sleep 2; shot $N-e4-done; U tap '^Choose an emoji$|^Change$'; sleep 2; U tap '127974'; sleep 2; full $N-e5-chosen; U tap '^Save$'; sleep 2; full $N-e6-saved; U list; crash emoji
+T shell input tap 540 $(( $(python3 ui.py has '^Done$' | grep -oE '\[[0-9, ]+\]' | tr -d '[] ' | cut -d, -f4) + 110 )); sleep 3; full $N-e3-typing; U list; U tap '^Done$'; sleep 2; shot $N-e4-done; U tap '^Choose an emoji$|^Change$'; sleep 2; U tap '127974'; sleep 2; full $N-e5-chosen; U tap '^Save$'; sleep 2; full $N-e6-saved; U list; crash emoji
 U tap '^Options$'; sleep 2; U tap 'Pin to bottom bar'; sleep 2; U tap '^Back$'; sleep 2; top; full $N-f1-browse-emoji; U list
 U tap '^New project$'; sleep 3; T shell input text Insurance; sleep 1; U tap 'Choose an emoji'; sleep 2; U tap '☂'; sleep 1; full $N-f2-new; U tap '^Create$'; sleep 3; shot $N-f3-created; U tap '^Back$'; sleep 2; full $N-f4-browse2; U list; crash newproject
 U seek '^Bank$'; sleep 2; U tap '^Options$'; sleep 2; U tap '^Edit project$'; sleep 3; U tap '^Remove$'; sleep 2; shot $N-f5-removed; U tap '^Cancel$'; sleep 2; U tap '^Back$'; sleep 2
