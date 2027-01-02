@@ -34,7 +34,7 @@ elif c=='gold':
         k=sorted(rows); y=k[len(k)//2]; adb(f'input tap {rows[y]} {y}')
 elif c=='seek':
     for i in range(12):
-        h=[(t,b) for t,k,b,q in nodes() if re.search(sys.argv[2],t,re.I) and b[3]-b[1]>20]
+        h=[(t,b) for t,k,b,q in nodes() if re.search(sys.argv[2],t,re.I) and b[3]-b[1]>20 and b[3]<int(__import__('os').environ.get('BAR','2030'))]
         if h: t,b=h[0]; print('seek',i,t,b); adb(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); break
         adb('input swipe 540 1500 540 900 300'); time.sleep(.7)
     else: print('seek',sys.argv[2],'NOT FOUND'); sys.exit(1)
